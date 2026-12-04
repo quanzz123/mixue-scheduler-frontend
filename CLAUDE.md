@@ -14,7 +14,7 @@ Mọi thành viên (và AI agent) cần tuân thủ trước khi tạo PR.
 | Table         | TanStack Table (`src/components/data-table`)           |
 | State         | Zustand (global, tối thiểu), `nuqs` (state trên URL)   |
 | Icon          | `@tabler/icons-react`                                  |
-| Toolchain     | Bun, Vite, TypeScript (strict), oxlint, oxfmt          |
+| Toolchain     | Yarn, Vite, TypeScript (strict), oxlint, oxfmt          |
 
 ## 2. Cấu trúc thư mục
 
@@ -95,7 +95,7 @@ Quy tắc:
 ## 8. UI components
 
 - Ưu tiên component có sẵn trong `src/components/ui` trước khi tự viết.
-- Thêm component shadcn bằng CLI (`bunx shadcn@latest add <name>`), cấu hình tại `components.json`.
+- Thêm component shadcn bằng CLI (`npx shadcn@latest add <name>`), cấu hình tại `components.json`.
 - **Không chỉnh sửa trực tiếp** `src/components/ui/**` trừ khi bắt buộc; nếu cần, bọc (wrap) ở `src/components` hoặc feature.
 - Icon chỉ dùng từ `@tabler/icons-react` (hoặc `src/components/icons.tsx` cho icon tuỳ biến).
 - Toast dùng `sonner`; hộp thoại xác nhận dùng `alert-modal`.
@@ -105,7 +105,7 @@ Quy tắc:
 - Dấu nháy đơn (`'`), JSX cũng dùng nháy đơn; có dấu `;`.
 - Thụt lề 2 spaces, `LF`, **không** trailing comma.
 - `arrowParens: always`.
-- Không tranh luận style trong review — chạy `bun run format` để tự động chuẩn hoá.
+- Không tranh luận style trong review — chạy `yarn format` để tự động chuẩn hoá.
 
 ## 10. Bảo mật & môi trường
 
@@ -126,15 +126,15 @@ Quy tắc:
   - Các type: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - Mỗi PR một mục đích, nhỏ gọn, dễ review; mô tả rõ thay đổi và cách kiểm thử (kèm ảnh/video nếu đổi UI).
 - Không commit code chết, `console.log`, file tạm.
-- Lockfile (`bun.lock`) chỉ thay đổi khi thực sự thêm/sửa dependency.
+- Lockfile (`yarn.lock`) chỉ thay đổi khi thực sự thêm/sửa dependency.
 
 ## 12. Checklist trước khi tạo PR
 
 ```bash
-bun run format        # chuẩn hoá code
-bun run lint          # oxlint + kiểm tra API deprecated
-bun run typecheck     # tsc --noEmit
-bun run build         # build production
+yarn format        # chuẩn hoá code
+yarn lint          # oxlint + kiểm tra API deprecated
+yarn typecheck     # tsc --noEmit
+yarn build         # build production
 ```
 
 - [ ] Không còn lỗi lint / type, không thêm warning mới
@@ -145,6 +145,6 @@ bun run build         # build production
 
 ## 13. Dependencies
 
-- Dùng **Bun** làm package manager (`bun add`, `bun remove`); không dùng npm/yarn/pnpm.
+- Dùng **Yarn** làm package manager (`yarn add`, `yarn remove`); không dùng npm/bun/pnpm.
 - Cân nhắc kỹ trước khi thêm thư viện mới: kiểm tra dung lượng, bảo trì, và xem thư viện hiện có đã đáp ứng chưa.
 - Renovate tự động cập nhật phụ thuộc; review kỹ breaking change trước khi merge.
