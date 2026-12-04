@@ -9,6 +9,7 @@ import {
   IconBrandGithub,
   IconBrandTwitter,
   IconBrightness,
+  IconBuildingStore,
   IconCalendar,
   IconCheck,
   IconChecks,
@@ -140,6 +141,7 @@ export const Icons = {
   employee: IconUserX,
   userPen: IconUserEdit,
   teams: IconUsers,
+  store: IconBuildingStore,
 
   // Brand
   github: IconBrandGithub,

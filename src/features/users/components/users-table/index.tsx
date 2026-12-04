@@ -2,6 +2,7 @@ import { useDeferredValue } from 'react';
 import { DataTable } from '@/components/data-table/data-table';
 import { DataTableToolbar } from '@/components/data-table/data-table-toolbar';
 import { useDataTable } from '@/hooks/use-data-table';
+import { UserDetail } from '../user-detail-panel';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useQueryStates } from 'nuqs';
 import { usersQueryOptions } from '../../api/queries';
@@ -30,7 +31,7 @@ export function UsersTable() {
   });
 
   return (
-    <DataTable table={table}>
+    <DataTable table={table} renderRowDetail={(user) => <UserDetail user={user} />}>
       <DataTableToolbar table={table} />
     </DataTable>
   );

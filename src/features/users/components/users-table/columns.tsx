@@ -48,7 +48,7 @@ export const columns: ColumnDef<DataTableFeatures, User>[] = [
   {
     id: 'isActive',
     accessorKey: 'isActive',
-    header: 'TRẠNG THÁI',
+    header: 'Trạng thái',
     cell: ({ row }) =>
       row.original.isActive ? <Badge>Hoạt động</Badge> : <Badge variant='secondary'>Đã khóa</Badge>
   },

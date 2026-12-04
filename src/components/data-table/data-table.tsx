@@ -34,11 +34,17 @@ import {
 interface DataTableProps<TData extends RowData> extends React.ComponentProps<'div'> {
   table: ReactTable<DataTableFeatures, TData, unknown>;
   actionBar?: React.ReactNode;
+  /**
+   * Makes rows expandable: clicking a row (or pressing Enter/Space on it) opens the returned
+   * content in a panel right below it. One row is open at a time.
+   */
+  renderRowDetail?: (data: TData) => React.ReactNode;
 }
 
 export function DataTable<TData extends RowData>({
   table,
   actionBar,
+  renderRowDetail,
   children,
   className,
   'aria-label': ariaLabel,
@@ -62,7 +68,7 @@ export function DataTable<TData extends RowData>({
           <ScrollArea className='h-full w-full [&_[data-slot=table-container]]:overflow-visible'>
             <DataTableLayout table={table} aria-label={ariaLabel} aria-labelledby={ariaLabelledBy}>
               <DataTableHeader table={table} />
-              <DataTableBody table={table} />
+              <DataTableBody table={table} renderRowDetail={renderRowDetail} />
             </DataTableLayout>
             <ScrollBar orientation='horizontal' />
           </ScrollArea>
@@ -170,9 +176,18 @@ function DataTableHeadCell<TData extends RowData>({
 
 interface DataTableBodyProps<TData extends RowData> {
   table: ReactTable<DataTableFeatures, TData, unknown>;
+  renderRowDetail?: (data: TData) => React.ReactNode;
 }
 
-function DataTableBody<TData extends RowData>({ table }: DataTableBodyProps<TData>) {
+function DataTableBody<TData extends RowData>({
+  table,
+  renderRowDetail
+}: DataTableBodyProps<TData>) {
+  const [expandedId, setExpandedId] = React.useState<string | null>(null);
+  const toggle = React.useCallback(
+    (id: string) => setExpandedId((current) => (current === id ? null : id)),
+    []
+  );
   const rows = table.getRowModel().rows;
 
   if (!rows.length) {
@@ -196,20 +211,58 @@ function DataTableBody<TData extends RowData>({ table }: DataTableBodyProps<TDat
 
   return (
     <TableBody>
-      {rows.map((row) => (
-        <DataTableRow key={row.id} row={row} />
-      ))}
+      {rows.map((row) => {
+        const expanded = !!renderRowDetail && expandedId === row.id;
+        return (
+          <React.Fragment key={row.id}>
+            <DataTableRow
+              row={row}
+              expandable={!!renderRowDetail}
+              expanded={expanded}
+              onToggle={toggle}
+            />
+            {expanded ? (
+              <TableRow className='hover:bg-transparent'>
+                <TableCell colSpan={row.getVisibleCells().length || 1} className='bg-muted/30 p-4'>
+                  {renderRowDetail(row.original)}
+                </TableCell>
+              </TableRow>
+            ) : null}
+          </React.Fragment>
+        );
+      })}
     </TableBody>
   );
 }
 
 interface DataTableRowProps<TData extends RowData> {
   row: Row<DataTableFeatures, TData>;
+  expandable: boolean;
+  expanded: boolean;
+  onToggle: (id: string) => void;
 }
+
+// Clicks on these (or anything inside them) belong to the control, not the row.
+const INTERACTIVE_SELECTOR =
+  'a,button,input,select,textarea,label,[role=checkbox],[role=menuitem],[data-row-click-ignore]';
 
 const DataTableRow = React.memo(DataTableRowImpl) as typeof DataTableRowImpl;
 
-function DataTableRowImpl<TData extends RowData>({ row }: DataTableRowProps<TData>) {
+function DataTableRowImpl<TData extends RowData>({
+  row,
+  expandable,
+  expanded,
+  onToggle
+}: DataTableRowProps<TData>) {
+  const handleActivate = (event: React.SyntheticEvent<HTMLTableRowElement>) => {
+    const target = event.target as HTMLElement;
+    // React events bubble through portals (dialogs, menus opened from a cell):
+    // only react to targets that are really inside this row.
+    if (!event.currentTarget.contains(target)) return;
+    if (target.closest(INTERACTIVE_SELECTOR)) return;
+    onToggle(row.id);
+  };
+
   return (
     <Subscribe
       source={row.table.store}
@@ -221,7 +274,23 @@ function DataTableRowImpl<TData extends RowData>({ row }: DataTableRowProps<TDat
       })}
     >
       {({ isSelected }) => (
-        <TableRow data-state={isSelected ? 'selected' : undefined} className='group/row'>
+        <TableRow
+          data-state={isSelected ? 'selected' : undefined}
+          aria-expanded={expandable ? expanded : undefined}
+          className={cn('group/row', expandable && 'cursor-pointer')}
+          tabIndex={expandable ? 0 : undefined}
+          onClick={expandable ? handleActivate : undefined}
+          onKeyDown={
+            expandable
+              ? (event) => {
+                  if (event.key !== 'Enter' && event.key !== ' ') return;
+                  if (event.target !== event.currentTarget) return;
+                  event.preventDefault();
+                  handleActivate(event);
+                }
+              : undefined
+          }
+        >
           {row.getVisibleCells().map((cell) => (
             <DataTableCell key={cell.id} cell={cell} pinned={cell.column.getIsPinned()} />
           ))}
