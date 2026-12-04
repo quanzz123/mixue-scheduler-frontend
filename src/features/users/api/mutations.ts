@@ -1,22 +1,27 @@
 import { mutationOptions } from '@tanstack/react-query';
-import { createUser, updateUser, deleteUser } from './service';
+import { createUser, updateUser, deleteUser, setUserActive } from './service';
 import { userKeys } from './queries';
-import type { UserMutationPayload } from './types';
+import type { UpdateUserValues, UserFormValues } from '../schemas/user';
+
+const invalidateUsers = (context: { client: { invalidateQueries: (f: object) => unknown } }) =>
+  context.client.invalidateQueries({ queryKey: userKeys.all });
 
 export const createUserMutation = mutationOptions({
-  mutationFn: (data: UserMutationPayload) => createUser({ data }),
-  onSuccess: (_data, _variables, _onMutateResult, context) =>
-    context.client.invalidateQueries({ queryKey: userKeys.all })
+  mutationFn: (data: UserFormValues) => createUser({ data }),
+  onSuccess: (_data, _variables, _onMutateResult, context) => invalidateUsers(context)
 });
 
 export const updateUserMutation = mutationOptions({
-  mutationFn: (data: { id: number; values: UserMutationPayload }) => updateUser({ data }),
-  onSuccess: (_data, _variables, _onMutateResult, context) =>
-    context.client.invalidateQueries({ queryKey: userKeys.all })
+  mutationFn: (data: { id: string; values: UpdateUserValues }) => updateUser({ data }),
+  onSuccess: (_data, _variables, _onMutateResult, context) => invalidateUsers(context)
+});
+
+export const setUserActiveMutation = mutationOptions({
+  mutationFn: (data: { id: string; active: boolean }) => setUserActive({ data }),
+  onSuccess: (_data, _variables, _onMutateResult, context) => invalidateUsers(context)
 });
 
 export const deleteUserMutation = mutationOptions({
-  mutationFn: (id: number) => deleteUser({ data: id }),
-  onSuccess: (_data, _variables, _onMutateResult, context) =>
-    context.client.invalidateQueries({ queryKey: userKeys.all })
+  mutationFn: (id: string) => deleteUser({ data: id }),
+  onSuccess: (_data, _variables, _onMutateResult, context) => invalidateUsers(context)
 });

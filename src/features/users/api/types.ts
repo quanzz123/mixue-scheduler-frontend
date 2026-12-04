@@ -1,38 +1,29 @@
+import type { Role } from '@/features/auth/api/types';
+
+export type { Role };
+
+/** User as returned by the backend (`GET /users`, `GET /users/:id`). */
 export type User = {
-  id: number;
-  first_name: string;
-  last_name: string;
-  email: string;
+  id: string;
+  fullName: string;
   phone: string;
-  status: string;
-  role: string;
-  created_at: string;
-  updated_at: string;
+  role: Role;
+  maxHoursPerWeek?: number | null;
+  isActive: boolean;
+  createdAt?: string;
+  updatedAt?: string;
 };
 
+/** Table state mapped to the backend's `limit`/`offset` query. */
 export type UserFilters = {
   page?: number;
   limit?: number;
-  roles?: string;
+  role?: Role;
   search?: string;
-  sort?: string;
+  isActive?: boolean;
 };
 
 export type UsersResponse = {
-  success: boolean;
-  time: string;
-  message: string;
-  total_users: number;
-  offset: number;
-  limit: number;
-  users: User[];
-};
-
-export type UserMutationPayload = {
-  first_name: string;
-  last_name: string;
-  email: string;
-  phone: string;
-  role: string;
-  status: string;
+  items: User[];
+  meta: { total: number; limit: number; offset: number };
 };
