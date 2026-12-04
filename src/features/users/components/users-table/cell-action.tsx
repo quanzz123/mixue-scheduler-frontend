@@ -12,8 +12,10 @@ import { deleteUserMutation, setUserActiveMutation } from '../../api/mutations';
 import type { User } from '../../api/types';
 import { Icons } from '@/components/icons';
 import { useState } from 'react';
+import { useRouteContext } from '@tanstack/react-router';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { ResetPasswordDialog } from '../reset-password-dialog';
 import { UserFormSheet } from '../user-form-sheet';
 
 interface CellActionProps {
@@ -23,6 +25,11 @@ interface CellActionProps {
 export function CellAction({ data }: CellActionProps) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
+  const [activeOpen, setActiveOpen] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const { user: currentUser } = useRouteContext({ from: '/dashboard' });
+  // The backend refuses to let an admin lock their own account.
+  const isSelf = currentUser.id === data.id;
 
   const deleteMutation = useMutation(deleteUserMutation);
   const activeMutation = useMutation(setUserActiveMutation);
@@ -31,8 +38,10 @@ export function CellAction({ data }: CellActionProps) {
     activeMutation.mutate(
       { id: data.id, active: !data.isActive },
       {
-        onSuccess: () =>
-          toast.success(data.isActive ? 'Đã khóa tài khoản' : 'Đã kích hoạt tài khoản'),
+        onSuccess: () => {
+          toast.success(data.isActive ? 'Đã khóa tài khoản' : 'Đã kích hoạt tài khoản');
+          setActiveOpen(false);
+        },
         onError: (error) => toast.error(error.message || 'Thao tác thất bại')
       }
     );
@@ -55,6 +64,20 @@ export function CellAction({ data }: CellActionProps) {
         }
         loading={deleteMutation.isPending}
       />
+      <AlertModal
+        isOpen={activeOpen}
+        onClose={() => setActiveOpen(false)}
+        onConfirm={toggleActive}
+        loading={activeMutation.isPending}
+        title={data.isActive ? 'Khóa tài khoản?' : 'Kích hoạt tài khoản?'}
+        description={
+          data.isActive
+            ? `${data.fullName} sẽ không thể đăng nhập cho đến khi được kích hoạt lại.`
+            : `${data.fullName} sẽ có thể đăng nhập trở lại.`
+        }
+        confirmLabel={data.isActive ? 'Khóa' : 'Kích hoạt'}
+      />
+      <ResetPasswordDialog user={data} open={resetOpen} onOpenChange={setResetOpen} />
       <UserFormSheet user={data} open={editOpen} onOpenChange={setEditOpen} />
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger render={<Button variant='ghost' className='h-8 w-8 p-0' />}>
@@ -68,7 +91,10 @@ export function CellAction({ data }: CellActionProps) {
           <DropdownMenuItem onClick={() => setEditOpen(true)}>
             <Icons.edit className='mr-2 h-4 w-4' /> Cập nhật
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={toggleActive} disabled={activeMutation.isPending}>
+          <DropdownMenuItem onClick={() => setResetOpen(true)}>
+            <Icons.lock className='mr-2 h-4 w-4' /> Đặt lại mật khẩu
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setActiveOpen(true)} disabled={isSelf && data.isActive}>
             <Icons.check className='mr-2 h-4 w-4' />{' '}
             {data.isActive ? 'Khóa tài khoản' : 'Kích hoạt'}
           </DropdownMenuItem>

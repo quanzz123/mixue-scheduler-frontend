@@ -20,8 +20,8 @@ export const Route = createFileRoute('/dashboard/users')({
 function UsersPage() {
   return (
     <PageContainer
-      pageTitle='Users'
-      pageDescription='Manage users (React Query + search params table pattern.)'
+      pageTitle='Nhân viên'
+      pageDescription='Quản lí nhân viên'
       infoContent={usersInfoContent}
       pageHeaderAction={<UserFormSheetTrigger />}
     >

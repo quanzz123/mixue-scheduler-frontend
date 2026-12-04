@@ -34,7 +34,7 @@ export const columns: ColumnDef<DataTableFeatures, User>[] = [
     accessorKey: 'role',
     ...getColumnOptions(usersColumnConfigs.role),
     header: ({ column }: { column: Column<DataTableFeatures, User, unknown> }) => (
-      <DataTableColumnHeader column={column} label='Role' />
+      <DataTableColumnHeader column={column} label='Vai trò' />
     ),
     cell: ({ cell }) => {
       return <Badge variant='outline'>{ROLE_LABELS[cell.getValue<User['role']>()]}</Badge>;

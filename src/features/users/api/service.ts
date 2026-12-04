@@ -10,7 +10,7 @@ import { createServerFn } from '@tanstack/react-start';
 import * as z from 'zod';
 import { authMiddleware } from '@/features/auth/api/middleware';
 import { apiFetch } from '@/lib/api.server';
-import { createUserSchema, updateUserSchema } from '../schemas/user';
+import { createUserSchema, resetPasswordSchema, updateUserSchema } from '../schemas/user';
 import type { User, UsersResponse } from './types';
 
 const userFiltersSchema = z.object({
@@ -61,3 +61,10 @@ export const deleteUser = createServerFn({ method: 'POST' })
     await apiFetch<unknown>(`/users/${id}`, { method: 'DELETE' });
     return { id };
   });
+
+export const resetUserPassword = createServerFn({ method: 'POST' })
+  .middleware([authMiddleware])
+  .validator(z.object({ id: idSchema, values: resetPasswordSchema }))
+  .handler(({ data }) =>
+    apiFetch<User>(`/users/${data.id}/reset-password`, { method: 'PATCH', body: data.values })
+  );

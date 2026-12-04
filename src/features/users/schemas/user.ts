@@ -20,3 +20,10 @@ export const userSchema = createUserSchema;
 
 export type UserFormValues = z.infer<typeof createUserSchema>;
 export type UpdateUserValues = z.infer<typeof updateUserSchema>;
+
+/** `PATCH /users/:id/reset-password` takes only `newPassword` (≥ 8 characters). */
+export const resetPasswordSchema = z.object({
+  newPassword: z.string().min(8, 'Mật khẩu tối thiểu 8 ký tự')
+});
+
+export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;
