@@ -60,10 +60,18 @@ export const deleteStore = createServerFn({ method: 'POST' })
 /** Staff currently assigned to a store (up to the backend's page limit of 100). */
 export const getStoreStaff = createServerFn({ method: 'GET' })
   .middleware([authMiddleware])
-  .validator(z.object({ storeId: idSchema }))
-  .handler(({ data }) =>
-    apiFetch<StoreStaffResponse>(`/stores/${data.storeId}/staff`, {
-      query: { limit: 100, offset: 0 }
+  .validator(
+    z.object({
+      storeId: idSchema,
+      search: z.string().optional(),
+      role: z.enum(['ADMIN', 'SHIFT_LEADER', 'PART_TIME']).optional(),
+      isActive: z.boolean().optional(),
+      isPrimary: z.boolean().optional()
+    })
+  )
+  .handler(({ data: { storeId, ...filters } }) =>
+    apiFetch<StoreStaffResponse>(`/stores/${storeId}/staff`, {
+      query: { ...filters, limit: 100, offset: 0 }
     })
   );
 

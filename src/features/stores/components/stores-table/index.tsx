@@ -2,11 +2,11 @@ import { useDeferredValue } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useQueryStates } from 'nuqs';
 import { DataTable } from '@/components/data-table/data-table';
-import { DataTableToolbar } from '@/components/data-table/data-table-toolbar';
 import { useDataTable } from '@/hooks/use-data-table';
 import { storesQueryOptions } from '../../api/queries';
 import { StoreDetail } from '../store-detail-panel';
 import { columns } from './columns';
+import { StoresToolbar } from '../stores-toolbar';
 import { getStoreFilters, storesSearchParams } from './search-params';
 
 export function StoresTable() {
@@ -32,7 +32,7 @@ export function StoresTable() {
 
   return (
     <DataTable table={table} renderRowDetail={(store) => <StoreDetail store={store} />}>
-      <DataTableToolbar table={table} />
+      <StoresToolbar table={table} />
     </DataTable>
   );
 }

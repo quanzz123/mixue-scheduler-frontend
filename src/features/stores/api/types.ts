@@ -49,3 +49,11 @@ export type AssignableUser = {
   role: Role;
   isActive: boolean;
 };
+
+/** Filters of `GET /stores/:storeId/staff`; the backend applies them all together. */
+export type StoreStaffFilters = {
+  search?: string;
+  role?: Role;
+  isActive?: boolean;
+  isPrimary?: boolean;
+};

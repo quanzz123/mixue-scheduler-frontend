@@ -1,11 +1,12 @@
 import { queryOptions } from '@tanstack/react-query';
 import { getAssignableUsers, getStoreStaff, getStores } from './service';
-import type { StoreFilters } from './types';
+import type { StoreFilters, StoreStaffFilters } from './types';
 
 export const storeKeys = {
   all: ['stores'] as const,
   list: (filters: StoreFilters) => [...storeKeys.all, 'list', filters] as const,
-  staff: (storeId: string) => [...storeKeys.all, 'staff', storeId] as const,
+  staff: (storeId: string, filters: StoreStaffFilters = {}) =>
+    [...storeKeys.all, 'staff', storeId, filters] as const,
   assignableUsers: () => [...storeKeys.all, 'assignable-users'] as const
 };
 
@@ -15,10 +16,10 @@ export const storesQueryOptions = (filters: StoreFilters) =>
     queryFn: () => getStores({ data: filters })
   });
 
-export const storeStaffQueryOptions = (storeId: string) =>
+export const storeStaffQueryOptions = (storeId: string, filters: StoreStaffFilters = {}) =>
   queryOptions({
-    queryKey: storeKeys.staff(storeId),
-    queryFn: () => getStoreStaff({ data: { storeId } })
+    queryKey: storeKeys.staff(storeId, filters),
+    queryFn: () => getStoreStaff({ data: { storeId, ...filters } })
   });
 
 export const assignableUsersQueryOptions = () =>
