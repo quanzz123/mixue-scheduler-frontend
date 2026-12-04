@@ -187,7 +187,7 @@ cp env.example.txt .env
 yarn dev
 ```
 
-You should now be able to access the application at http://localhost:3000. Sign in with the demo account (**demo@example.com / demo1234**, prefilled on the sign-in page).
+You should now be able to access the application at http://localhost:5173. Set `API_URL` in `.env.local` to the backend (see `env.example.txt`) and sign in with a backend account (phone + password).
 
 `vite dev` works without any environment variables. Production builds require `SESSION_SECRET` (at least 32 characters, e.g. `openssl rand -base64 32`).
 

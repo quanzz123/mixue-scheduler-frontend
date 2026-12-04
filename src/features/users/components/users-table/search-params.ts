@@ -2,12 +2,12 @@ import { createLoader, type inferParserType } from 'nuqs';
 import { getDataTableQuery, getDataTableSearchParams } from '@/lib/data-table-parsers';
 import type { DataTableColumnConfigs } from '@/lib/data-table-types';
 import { toURLSearchParams } from '@/lib/search-params';
-import type { UserFilters } from '../../api/types';
+import type { Role, UserFilters } from '../../api/types';
 
 /** Filterable/sortable columns, shared by the column defs, the URL parsers and the API query. */
 export const usersColumnConfigs = {
   name: { variant: 'text' },
-  role: { variant: 'multiSelect', isSortable: false }
+  role: { variant: 'select', isSortable: false }
 } as const satisfies DataTableColumnConfigs;
 
 /** nuqs parsers for the users table URL state (page, perPage, sort, filters). */
@@ -17,20 +17,19 @@ const loadUsersSearchParams = createLoader(usersSearchParams);
 
 /** Maps the parsed URL state to the users API filters. */
 export function getUserFilters(search: Parameters<typeof getUsersQuery>[0]): UserFilters {
-  const { page, perPage, filters, sorting } = getUsersQuery(search);
-  // The mock API supports a text search and an "is any of" list, so only the
-  // toolbar's plain operators (iLike, inArray) are mapped.
+  const { page, perPage, filters } = getUsersQuery(search);
+  // The backend supports a text search and a single role (no sorting), so only
+  // the toolbar's plain operators (iLike, inArray) are mapped.
   const name = filters.find((filter) => filter.id === 'name' && filter.operator === 'iLike')?.value;
-  const roles = filters
+  const role = filters
     .filter((filter) => filter.id === 'role' && filter.operator === 'inArray')
-    .flatMap((filter) => filter.value);
+    .flatMap((filter) => filter.value)[0] as Role | undefined;
 
   return {
     page,
     limit: perPage,
     ...(typeof name === 'string' && name && { search: name }),
-    ...(roles.length > 0 && { roles: roles.join(',') }),
-    ...(sorting.length > 0 && { sort: JSON.stringify(sorting) })
+    ...(role && { role })
   };
 }
 

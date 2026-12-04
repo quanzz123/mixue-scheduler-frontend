@@ -8,7 +8,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { deleteUserMutation } from '../../api/mutations';
+import { deleteUserMutation, setUserActiveMutation } from '../../api/mutations';
 import type { User } from '../../api/types';
 import { Icons } from '@/components/icons';
 import { useState } from 'react';
@@ -25,6 +25,17 @@ export function CellAction({ data }: CellActionProps) {
   const [editOpen, setEditOpen] = useState(false);
 
   const deleteMutation = useMutation(deleteUserMutation);
+  const activeMutation = useMutation(setUserActiveMutation);
+
+  const toggleActive = () =>
+    activeMutation.mutate(
+      { id: data.id, active: !data.isActive },
+      {
+        onSuccess: () =>
+          toast.success(data.isActive ? 'Đã khóa tài khoản' : 'Đã kích hoạt tài khoản'),
+        onError: (error) => toast.error(error.message || 'Thao tác thất bại')
+      }
+    );
 
   return (
     <>
@@ -34,11 +45,11 @@ export function CellAction({ data }: CellActionProps) {
         onConfirm={() =>
           deleteMutation.mutate(data.id, {
             onSuccess: () => {
-              toast.success('User deleted successfully');
+              toast.success('Đã xóa nhân viên');
               setDeleteOpen(false);
             },
-            onError: () => {
-              toast.error('Failed to delete user');
+            onError: (error) => {
+              toast.error(error.message || 'Xóa nhân viên thất bại');
             }
           })
         }
@@ -52,13 +63,17 @@ export function CellAction({ data }: CellActionProps) {
         </DropdownMenuTrigger>
         <DropdownMenuContent align='end'>
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>Thao tác</DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuItem onClick={() => setEditOpen(true)}>
-            <Icons.edit className='mr-2 h-4 w-4' /> Update
+            <Icons.edit className='mr-2 h-4 w-4' /> Cập nhật
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={toggleActive} disabled={activeMutation.isPending}>
+            <Icons.check className='mr-2 h-4 w-4' />{' '}
+            {data.isActive ? 'Khóa tài khoản' : 'Kích hoạt'}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setDeleteOpen(true)}>
-            <Icons.trash className='mr-2 h-4 w-4' /> Delete
+            <Icons.trash className='mr-2 h-4 w-4' /> Xóa
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

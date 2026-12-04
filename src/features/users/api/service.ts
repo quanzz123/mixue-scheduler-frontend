@@ -57,4 +57,7 @@ export const setUserActive = createServerFn({ method: 'POST' })
 export const deleteUser = createServerFn({ method: 'POST' })
   .middleware([authMiddleware])
   .validator(idSchema)
-  .handler(({ data: id }) => apiFetch<unknown>(`/users/${id}`, { method: 'DELETE' }));
+  .handler(async ({ data: id }) => {
+    await apiFetch<unknown>(`/users/${id}`, { method: 'DELETE' });
+    return { id };
+  });

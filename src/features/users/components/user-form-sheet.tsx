@@ -16,14 +16,8 @@ import { useMutation } from '@tanstack/react-query';
 import { createUserMutation, updateUserMutation } from '../api/mutations';
 import type { User } from '../api/types';
 import { toast } from 'sonner';
-import { userSchema, type UserFormValues } from '../schemas/user';
+import { createUserSchema, updateUserSchema, type UserFormValues } from '../schemas/user';
 import { ROLE_OPTIONS } from './users-table/options';
-
-const STATUS_OPTIONS = [
-  { value: 'Active', label: 'Active' },
-  { value: 'Inactive', label: 'Inactive' },
-  { value: 'Invited', label: 'Invited' }
-];
 
 interface UserFormSheetProps {
   user?: User;
@@ -41,36 +35,39 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
 
   const form = useAppForm({
     defaultValues: {
-      first_name: user?.first_name ?? '',
-      last_name: user?.last_name ?? '',
-      email: user?.email ?? '',
+      fullName: user?.fullName ?? '',
       phone: user?.phone ?? '',
-      role: user?.role ?? '',
-      status: user?.status ?? 'Active'
+      role: user?.role ?? 'PART_TIME',
+      maxHoursPerWeek: user?.maxHoursPerWeek ?? undefined,
+      password: ''
     } as UserFormValues,
     validators: {
-      onSubmit: userSchema
+      // Editing has no password field, so validate with the update schema (the
+      // cast only satisfies the form's value type; `password` is stripped below).
+      onSubmit: isEdit ? (updateUserSchema as unknown as typeof createUserSchema) : createUserSchema
     },
     onSubmit: async ({ value }) => {
       if (isEdit) {
+        // PATCH rejects unknown fields, so the password is never sent on update.
+        const { password: _password, ...values } = value;
         await updateMutation.mutateAsync(
-          { id: user.id, values: value },
+          { id: user.id, values },
           {
             onSuccess: () => {
-              toast.success('User updated successfully');
+              toast.success('Đã cập nhật nhân viên');
               onOpenChange(false);
             },
-            onError: () => toast.error('Failed to update user')
+            onError: (error) => toast.error(error.message || 'Cập nhật thất bại')
           }
         );
       } else {
         await createMutation.mutateAsync(value, {
           onSuccess: () => {
-            toast.success('User created successfully');
+            toast.success('Đã tạo nhân viên');
             onOpenChange(false);
             form.reset();
           },
-          onError: () => toast.error('Failed to create user')
+          onError: (error) => toast.error(error.message || 'Tạo nhân viên thất bại')
         });
       }
     }
@@ -82,11 +79,9 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className='flex flex-col'>
         <SheetHeader>
-          <SheetTitle>{isEdit ? 'Edit User' : 'New User'}</SheetTitle>
+          <SheetTitle>{isEdit ? 'Sửa nhân viên' : 'Thêm nhân viên'}</SheetTitle>
           <SheetDescription>
-            {isEdit
-              ? 'Update the user details below.'
-              : 'Fill in the details to create a new user.'}
+            {isEdit ? 'Cập nhật thông tin nhân viên.' : 'Nhập thông tin để tạo nhân viên mới.'}
           </SheetDescription>
         </SheetHeader>
 
@@ -100,60 +95,48 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
             }}
           >
             <FieldGroup>
-              <div className='grid grid-cols-2 gap-4'>
-                <form.AppField
-                  name='first_name'
-                  children={(field) => (
-                    <field.TextField label='First Name' required placeholder='John' />
-                  )}
-                />
-                <form.AppField
-                  name='last_name'
-                  children={(field) => (
-                    <field.TextField label='Last Name' required placeholder='Doe' />
-                  )}
-                />
-              </div>
-
               <form.AppField
-                name='email'
+                name='fullName'
                 children={(field) => (
-                  <field.TextField
-                    label='Email'
-                    required
-                    type='email'
-                    placeholder='john@example.com'
-                  />
+                  <field.TextField label='Họ và tên' required placeholder='Nguyễn Văn A' />
                 )}
               />
 
               <form.AppField
                 name='phone'
                 children={(field) => (
-                  <field.TextField label='Phone' required type='tel' placeholder='(555) 123-4567' />
+                  <field.TextField
+                    label='Số điện thoại'
+                    required
+                    type='tel'
+                    placeholder='0900000001'
+                  />
                 )}
               />
+
+              {!isEdit && (
+                <form.AppField
+                  name='password'
+                  children={(field) => (
+                    <field.TextField
+                      label='Mật khẩu'
+                      required
+                      type='password'
+                      autoComplete='new-password'
+                      description='Tối thiểu 8 ký tự.'
+                    />
+                  )}
+                />
+              )}
 
               <form.AppField
                 name='role'
                 children={(field) => (
                   <field.SelectField
-                    label='Role'
+                    label='Vai trò'
                     required
                     options={ROLE_OPTIONS}
-                    placeholder='Select role'
-                  />
-                )}
-              />
-
-              <form.AppField
-                name='status'
-                children={(field) => (
-                  <field.SelectField
-                    label='Status'
-                    required
-                    options={STATUS_OPTIONS}
-                    placeholder='Select status'
+                    placeholder='Chọn vai trò'
                   />
                 )}
               />
@@ -163,7 +146,7 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
 
         <SheetFooter>
           <Button type='button' variant='outline' onClick={() => onOpenChange(false)}>
-            Cancel
+            Hủy
           </Button>
           <Button type='submit' form='user-form-sheet' disabled={isPending}>
             {isPending ? (
@@ -171,7 +154,7 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
             ) : (
               <Icons.check data-icon='inline-start' />
             )}
-            {isEdit ? 'Update User' : 'Create User'}
+            {isEdit ? 'Cập nhật' : 'Tạo mới'}
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -185,7 +168,7 @@ export function UserFormSheetTrigger() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>
-        <Icons.add className='mr-2 h-4 w-4' /> Add User
+        <Icons.add className='mr-2 h-4 w-4' /> Thêm nhân viên
       </Button>
       <UserFormSheet open={open} onOpenChange={setOpen} />
     </>

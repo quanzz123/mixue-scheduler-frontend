@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 import { nitro } from 'nitro/vite';
 
 export default defineConfig({
-  server: { port: 3000 },
+  server: { port: 5173 },
   // Vite 8 resolves tsconfig `paths` (the `@/*` alias) natively.
   resolve: { tsconfigPaths: true },
   plugins: [

@@ -18,7 +18,7 @@ Key facts:
 - Pages included: analytics overview (charts with Suspense boundaries), product CRUD with data tables, user management, a React Query demo, a Kanban board, chat, notifications, and form examples
 - UI: shadcn/ui components on Base UI primitives, 10+ themes with a theme switcher (tweakcn), command palette (Cmd+K, Base UI Autocomplete), drag-and-drop Kanban (dnd-kit + Zustand)
 - Deployment: Nitro (the TanStack CLI default) for Vercel, Railway, Render and Node.js; official Vite plugins for Cloudflare and Netlify
-- Getting started: clone the repo, run `yarn install`, copy `env.example.txt` to `.env`, then `yarn dev` (app runs at http://localhost:3000); production needs `SESSION_SECRET`
+- Getting started: clone the repo, run `yarn install`, copy `env.example.txt` to `.env`, then `yarn dev` (app runs at http://localhost:5173); production needs `SESSION_SECRET`
 - Best for: SaaS admin dashboards, internal tools, analytics dashboards, client admin panels, and as a TanStack Start / React admin dashboard boilerplate for new shadcn/ui projects
 
 Common questions:

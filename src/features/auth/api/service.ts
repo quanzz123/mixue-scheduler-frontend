@@ -1,8 +1,15 @@
 import { createServerFn } from '@tanstack/react-start';
 import * as z from 'zod';
-import { createAccount, verifyCredentials } from './accounts.server';
+import { ApiError, apiFetch } from '@/lib/api.server';
 import { getAppSession } from './session.server';
-import type { AuthResult, SessionUser } from './types';
+import type { AuthResult, BackendUser, SessionUser } from './types';
+
+const toSessionUser = (user: BackendUser): SessionUser => ({
+  id: user.id,
+  name: user.fullName,
+  phone: user.phone,
+  role: user.role
+});
 
 /** The signed-in user, or null. Read by the root route's beforeLoad. */
 export const getCurrentUser = createServerFn({ method: 'GET' }).handler(
@@ -13,38 +20,33 @@ export const getCurrentUser = createServerFn({ method: 'GET' }).handler(
 );
 
 export const signInSchema = z.object({
-  email: z.email({ message: 'Enter a valid email address' }),
-  password: z.string().min(1, { message: 'Enter your password' })
+  phone: z.string().trim().min(1, { message: 'Nhập số điện thoại' }),
+  password: z.string().min(8, { message: 'Mật khẩu tối thiểu 8 ký tự' })
 });
 
 export const signIn = createServerFn({ method: 'POST' })
   .validator(signInSchema)
   .handler(async ({ data }): Promise<AuthResult> => {
-    const user = verifyCredentials(data.email, data.password);
-    if (!user) return { error: 'Incorrect email or password.' };
+    try {
+      const { accessToken } = await apiFetch<{ accessToken: string }>('/auth/login', {
+        method: 'POST',
+        body: data,
+        auth: false
+      });
+      const me = await apiFetch<BackendUser>('/auth/me', { token: accessToken });
 
-    const session = await getAppSession();
-    session.user = user;
-    await session.save();
-    return { user };
-  });
-
-export const signUpSchema = z.object({
-  name: z.string().trim().min(1, { message: 'Enter your name' }),
-  email: z.email({ message: 'Enter a valid email address' }),
-  password: z.string().min(8, { message: 'Use at least 8 characters' })
-});
-
-export const signUp = createServerFn({ method: 'POST' })
-  .validator(signUpSchema)
-  .handler(async ({ data }): Promise<AuthResult> => {
-    const user = createAccount(data.name, data.email, data.password);
-    if (!user) return { error: 'An account with this email already exists.' };
-
-    const session = await getAppSession();
-    session.user = user;
-    await session.save();
-    return { user };
+      const user = toSessionUser(me);
+      const session = await getAppSession();
+      session.user = user;
+      session.accessToken = accessToken;
+      await session.save();
+      return { user };
+    } catch (error) {
+      // Wrong credentials, locked account, validation or network errors are
+      // expected failures: show the backend's message instead of crashing.
+      if (error instanceof ApiError) return { error: error.message };
+      throw error;
+    }
   });
 
 export const signOut = createServerFn({ method: 'POST' }).handler(async () => {

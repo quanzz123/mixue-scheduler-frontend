@@ -16,10 +16,10 @@ export function UsersTable() {
 
   const { data } = useSuspenseQuery(usersQueryOptions(getUserFilters(deferredSearch)));
 
-  const pageCount = Math.ceil(data.total_users / deferredSearch.perPage);
+  const pageCount = Math.ceil(data.meta.total / deferredSearch.perPage);
 
   const { table } = useDataTable({
-    data: data.users,
+    data: data.items,
     columns,
     pageCount,
     shallow: true,

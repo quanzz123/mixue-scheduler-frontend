@@ -83,6 +83,13 @@ Quy tắc:
 - State filter/phân trang/sort của bảng đặt trên URL qua `nuqs` / search params (`src/lib/search-params.ts`), không dùng state cục bộ.
 - Xử lý loading (skeleton), empty và error cho mọi màn hình dữ liệu (`error-boundary`, `route-error`).
 
+### Kết nối Backend
+
+- Chi tiết API: xem `fe-integration.md`. FE chạy ở `http://localhost:5173`, BE ở `http://localhost:3000/api` (hoặc VPS `http://221.121.0.76:3000/api`).
+- Base URL cấu hình bằng biến `API_URL` (chỉ server, **không** dùng tiền tố `VITE_`).
+- Mọi lời gọi BE đi qua `apiFetch` trong `src/lib/api.server.ts` (chạy trong server function); JWT lưu trong cookie session httpOnly, không lưu `localStorage`.
+- Lỗi BE trả về `message` dạng `string | string[]`; `apiFetch` đã gộp thành một chuỗi và ném `ApiError`.
+
 ## 7. Styling
 
 - Chỉ dùng Tailwind utility; **không** viết CSS inline/tuỳ biến nếu Tailwind làm được.
@@ -111,7 +118,7 @@ Quy tắc:
 
 - **Không commit** secret, `.env*` (trừ `env.example.txt`). Thêm biến mới → cập nhật `env.example.txt` kèm mô tả.
 - `SESSION_SECRET` bắt buộc ở production (`openssl rand -base64 32`).
-- Biến phía client phải có tiền tố `VITE_`; tuyệt đối không đưa secret vào biến này.
+- Biến phía client phải có tiền tố `VITE_`; tuyệt đối không đưa secret vào biến này. `API_URL` chỉ dùng phía server.
 - Logic nhạy cảm (auth, session `iron-session`) chỉ chạy ở server function / API route.
 - Validate mọi input từ người dùng và response ngoài bằng Zod. Không render HTML thô (`dangerouslySetInnerHTML`) với dữ liệu chưa sanitize.
 
