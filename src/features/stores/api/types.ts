@@ -48,6 +48,8 @@ export type AssignableUser = {
   phone: string;
   role: Role;
   isActive: boolean;
+  /** Every store the user is assigned to (`isPrimary` marks their main store). */
+  stores?: { storeId: string; storeName: string; isPrimary: boolean }[];
 };
 
 /** Filters of `GET /stores/:storeId/staff`; the backend applies them all together. */

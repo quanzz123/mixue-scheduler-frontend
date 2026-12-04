@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { AlertModal } from '@/components/modal/alert-modal';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -98,9 +99,16 @@ interface StaffSelectionProps {
   onClose: () => void;
 }
 
+/** Name of another store where the user is already the primary staff, if any. */
+function primaryElsewhere(user: AssignableUser, storeId: string) {
+  return user.stores?.find((store) => store.isPrimary && store.storeId !== storeId)?.storeName;
+}
+
 function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps) {
   const mutation = useMutation(syncStoreStaffMutation);
   const [search, setSearch] = useState('');
+  // Turning on "primary" for someone who is primary elsewhere waits for confirmation.
+  const [pendingPrimary, setPendingPrimary] = useState<AssignableUser | null>(null);
   const [selection, setSelection] = useState<Selection>(() =>
     Object.fromEntries(staff.map((member) => [member.userId, member.isPrimary]))
   );
@@ -139,6 +147,11 @@ function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps)
   const setPrimary = (userId: string, isPrimary: boolean) =>
     setSelection((current) => ({ ...current, [userId]: isPrimary }));
 
+  const requestPrimary = (user: AssignableUser, next: boolean) => {
+    if (next && primaryElsewhere(user, storeId)) setPendingPrimary(user);
+    else setPrimary(user.id, next);
+  };
+
   const save = () =>
     mutation.mutate(
       {
@@ -158,6 +171,18 @@ function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps)
 
   return (
     <>
+      <AlertModal
+        isOpen={pendingPrimary !== null}
+        onClose={() => setPendingPrimary(null)}
+        onConfirm={() => {
+          if (pendingPrimary) setPrimary(pendingPrimary.id, true);
+          setPendingPrimary(null);
+        }}
+        loading={false}
+        title='Nhân viên đã có quán chính'
+        description={`${pendingPrimary?.fullName ?? ''} hiện là nhân viên chính của "${pendingPrimary ? (primaryElsewhere(pendingPrimary, storeId) ?? '') : ''}". Bạn vẫn muốn đặt cửa hàng này làm quán chính?`}
+        confirmLabel='Vẫn đặt làm quán chính'
+      />
       <Input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
@@ -185,6 +210,11 @@ function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps)
                 <div className='min-w-0 flex-1'>
                   <p className='truncate text-sm font-medium'>{user.fullName}</p>
                   <p className='text-xs text-muted-foreground'>{user.phone}</p>
+                  {primaryElsewhere(user, storeId) ? (
+                    <p className='text-xs text-amber-600 dark:text-amber-500'>
+                      Quán chính hiện tại: {primaryElsewhere(user, storeId)}
+                    </p>
+                  ) : null}
                 </div>
                 <Badge variant='outline'>{ROLE_LABELS[user.role]}</Badge>
                 <div className='flex items-center gap-2 text-xs text-muted-foreground'>
@@ -193,7 +223,7 @@ function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps)
                     size='sm'
                     checked={selection[user.id] ?? false}
                     disabled={!checked}
-                    onCheckedChange={(next) => setPrimary(user.id, next)}
+                    onCheckedChange={(next) => requestPrimary(user, next)}
                     aria-label={`Quán chính của ${user.fullName}`}
                   />
                 </div>
