@@ -5,16 +5,16 @@ Mọi thành viên (và AI agent) cần tuân thủ trước khi tạo PR.
 
 ## 1. Tech stack
 
-| Hạng mục      | Công nghệ                                              |
-| ------------- | ------------------------------------------------------ |
-| Framework     | TanStack Start + TanStack Router (file-based routing)  |
-| UI            | React 19, Tailwind CSS v4, shadcn/ui (`base-nova`)     |
-| Data fetching | TanStack Query                                         |
-| Form          | TanStack Form + Zod                                    |
-| Table         | TanStack Table (`src/components/data-table`)           |
-| State         | Zustand (global, tối thiểu), `nuqs` (state trên URL)   |
-| Icon          | `@tabler/icons-react`                                  |
-| Toolchain     | Yarn, Vite, TypeScript (strict), oxlint, oxfmt          |
+| Hạng mục      | Công nghệ                                             |
+| ------------- | ----------------------------------------------------- |
+| Framework     | TanStack Start + TanStack Router (file-based routing) |
+| UI            | React 19, Tailwind CSS v4, shadcn/ui (`base-nova`)    |
+| Data fetching | TanStack Query                                        |
+| Form          | TanStack Form + Zod                                   |
+| Table         | TanStack Table (`src/components/data-table`)          |
+| State         | Zustand (global, tối thiểu), `nuqs` (state trên URL)  |
+| Icon          | `@tabler/icons-react`                                 |
+| Toolchain     | Yarn, Vite, TypeScript (strict), oxlint, oxfmt        |
 
 ## 2. Cấu trúc thư mục
 
@@ -45,16 +45,16 @@ Quy tắc:
 
 ## 3. Đặt tên
 
-| Đối tượng              | Quy ước                                   | Ví dụ                       |
-| ---------------------- | ----------------------------------------- | --------------------------- |
-| File / thư mục         | `kebab-case`                              | `product-form.tsx`          |
-| Component React        | `PascalCase`                              | `ProductListing`            |
-| Hook                   | `camelCase`, bắt đầu bằng `use`           | `useDebounce`               |
-| Biến / hàm             | `camelCase`                               | `getProducts`               |
-| Hằng số                | `UPPER_SNAKE_CASE`                        | `MAX_FILE_SIZE`             |
-| Type / Interface       | `PascalCase`                              | `ProductFormValues`         |
-| Zod schema             | `camelCase` + hậu tố `Schema`             | `productSchema`             |
-| Query key / options    | `<entity>Queries` / `<entity>Keys`        | `productQueries`            |
+| Đối tượng           | Quy ước                            | Ví dụ               |
+| ------------------- | ---------------------------------- | ------------------- |
+| File / thư mục      | `kebab-case`                       | `product-form.tsx`  |
+| Component React     | `PascalCase`                       | `ProductListing`    |
+| Hook                | `camelCase`, bắt đầu bằng `use`    | `useDebounce`       |
+| Biến / hàm          | `camelCase`                        | `getProducts`       |
+| Hằng số             | `UPPER_SNAKE_CASE`                 | `MAX_FILE_SIZE`     |
+| Type / Interface    | `PascalCase`                       | `ProductFormValues` |
+| Zod schema          | `camelCase` + hậu tố `Schema`      | `productSchema`     |
+| Query key / options | `<entity>Queries` / `<entity>Keys` | `productQueries`    |
 
 ## 4. TypeScript
 
