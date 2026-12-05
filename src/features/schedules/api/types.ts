@@ -74,7 +74,15 @@ export type AutoGenerateSchedulesValues = {
   endDate: string;
 };
 
+export type AutoGenerateBulkSchedulesValues = {
+  storeIds?: string[];
+  startDate: string;
+  endDate: string;
+};
+
 export type ScheduleShortage = {
+  storeId: string;
+  storeName: string;
   workDate: string;
   period: ShiftPeriod;
   requiredStaff: number;

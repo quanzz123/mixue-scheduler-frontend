@@ -94,6 +94,22 @@ export const autoGenerateSchedules = createServerFn({ method: 'POST' })
     })
   );
 
+export const autoGenerateBulkSchedules = createServerFn({ method: 'POST' })
+  .middleware([authMiddleware])
+  .validator(
+    z.object({
+      storeIds: z.array(z.string().min(1)).min(1).optional(),
+      startDate: dateSchema,
+      endDate: dateSchema
+    })
+  )
+  .handler(({ data }) =>
+    apiFetch<AutoGenerateSchedulesResponse>('/schedules/auto-generate-bulk', {
+      method: 'POST',
+      body: data
+    })
+  );
+
 export const getScheduleStores = createServerFn({ method: 'GET' })
   .middleware([authMiddleware])
   .handler(async () => {

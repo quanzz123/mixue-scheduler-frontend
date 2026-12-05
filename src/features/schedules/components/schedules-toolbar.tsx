@@ -12,6 +12,7 @@ interface SchedulesToolbarProps {
   onPrevWeek: () => void;
   onNextWeek: () => void;
   onAutoFillStore: () => void;
+  onOpenAutoFillMulti: () => void;
   onClearStore: () => void;
   disabled?: boolean;
   isAutoGenerating?: boolean;
@@ -24,6 +25,7 @@ export function SchedulesToolbar({
   onPrevWeek,
   onNextWeek,
   onAutoFillStore,
+  onOpenAutoFillMulti,
   onClearStore,
   disabled,
   isAutoGenerating
@@ -81,6 +83,16 @@ export function SchedulesToolbar({
             <Icons.sparkles className='mr-1.5 h-4 w-4 text-amber-500' />
           )}
           Tự động xếp cửa hàng này
+        </Button>
+        <Button
+          type='button'
+          variant='outline'
+          size='sm'
+          onClick={onOpenAutoFillMulti}
+          disabled={disabled}
+        >
+          <Icons.sparkles className='mr-1.5 h-4 w-4 text-primary' />
+          Tự động xếp nhiều cửa hàng
         </Button>
         <Button
           type='button'
