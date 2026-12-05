@@ -1,9 +1,14 @@
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { Spinner } from '@/components/ui/spinner';
+
+export type ScheduleStatusFilter = 'ALL' | 'DRAFT' | 'PUBLISHED';
 
 interface SchedulesToolbarProps {
   weekLabel: string;
+  statusFilter: ScheduleStatusFilter;
+  onStatusFilterChange: (status: ScheduleStatusFilter) => void;
   onPrevWeek: () => void;
   onNextWeek: () => void;
   onAutoFillStore: () => void;
@@ -14,6 +19,8 @@ interface SchedulesToolbarProps {
 
 export function SchedulesToolbar({
   weekLabel,
+  statusFilter,
+  onStatusFilterChange,
   onPrevWeek,
   onNextWeek,
   onAutoFillStore,
@@ -23,28 +30,41 @@ export function SchedulesToolbar({
 }: SchedulesToolbarProps) {
   return (
     <div className='flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card px-3 py-2.5'>
-      <div className='flex items-center gap-1 rounded-md border bg-background px-1.5 py-1'>
-        <Button
-          type='button'
-          variant='ghost'
-          size='icon'
-          className='h-7 w-7'
-          onClick={onPrevWeek}
+      <div className='flex flex-wrap items-center gap-2'>
+        <div className='flex items-center gap-1 rounded-md border bg-background px-1.5 py-1'>
+          <Button
+            type='button'
+            variant='ghost'
+            size='icon'
+            className='h-7 w-7'
+            onClick={onPrevWeek}
+            disabled={disabled}
+          >
+            <Icons.chevronLeft className='h-4 w-4' />
+          </Button>
+          <span className='min-w-[165px] text-center text-sm font-medium'>{weekLabel}</span>
+          <Button
+            type='button'
+            variant='ghost'
+            size='icon'
+            className='h-7 w-7'
+            onClick={onNextWeek}
+            disabled={disabled}
+          >
+            <Icons.chevronRight className='h-4 w-4' />
+          </Button>
+        </div>
+
+        <NativeSelect
+          value={statusFilter}
+          onChange={(e) => onStatusFilterChange(e.target.value as ScheduleStatusFilter)}
           disabled={disabled}
+          className='w-[195px]'
         >
-          <Icons.chevronLeft className='h-4 w-4' />
-        </Button>
-        <span className='min-w-[165px] text-center text-sm font-medium'>{weekLabel}</span>
-        <Button
-          type='button'
-          variant='ghost'
-          size='icon'
-          className='h-7 w-7'
-          onClick={onNextWeek}
-          disabled={disabled}
-        >
-          <Icons.chevronRight className='h-4 w-4' />
-        </Button>
+          <NativeSelectOption value='ALL'>Trạng thái: Tất cả</NativeSelectOption>
+          <NativeSelectOption value='DRAFT'>Bản nháp (DRAFT)</NativeSelectOption>
+          <NativeSelectOption value='PUBLISHED'>Đã công bố (PUBLISHED)</NativeSelectOption>
+        </NativeSelect>
       </div>
 
       <div className='flex flex-wrap items-center gap-2'>
