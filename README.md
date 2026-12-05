@@ -182,12 +182,12 @@ cd tanstack-start-dashboard
 Install dependencies and run:
 
 ```bash
-bun install
+yarn install
 cp env.example.txt .env
-bun run dev
+yarn dev
 ```
 
-You should now be able to access the application at http://localhost:3000. Sign in with the demo account (**demo@example.com / demo1234**, prefilled on the sign-in page).
+You should now be able to access the application at http://localhost:5173. Set `API_URL` in `.env.local` to the backend (see `env.example.txt`) and sign in with a backend account (phone + password).
 
 `vite dev` works without any environment variables. Production builds require `SESSION_SECRET` (at least 32 characters, e.g. `openssl rand -base64 32`).
 
@@ -197,13 +197,13 @@ The starter builds with [Nitro](https://nitro.build), the default host in TanSta
 
 | Host               | Setup                                                                                                                                                                                                                                  |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vercel             | Import the repo. `vercel.json` selects the TanStack Start framework preset; build command `bun run build`.                                                                                                                             |
+| Vercel             | Import the repo. `vercel.json` selects the TanStack Start framework preset; build command `yarn build`.                                                                                                                                |
 | Railway, Render    | Connect the repo; they detect the Nitro build.                                                                                                                                                                                         |
-| Node.js / Docker   | `bun run build`, then `bun run start` (`node .output/server/index.mjs`).                                                                                                                                                               |
+| Node.js / Docker   | `yarn build`, then `yarn start` (`node .output/server/index.mjs`).                                                                                                                                                                     |
 | Cloudflare Workers | Official setup: replace `nitro()` in `vite.config.ts` with `@cloudflare/vite-plugin` and add a `wrangler.jsonc`, as in [`start-basic-cloudflare`](https://github.com/TanStack/router/tree/main/examples/react/start-basic-cloudflare). |
 | Netlify            | Official setup: replace `nitro()` with [`@netlify/vite-plugin-tanstack-start`](https://www.npmjs.com/package/@netlify/vite-plugin-tanstack-start).                                                                                     |
 
-Nitro detects the target in each host's CI. To force one, set `SERVER_PRESET` at build time (for example `SERVER_PRESET=node-server bun run build`). See TanStack's [hosting guide](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) for details.
+Nitro detects the target in each host's CI. To force one, set `SERVER_PRESET` at build time (for example `SERVER_PRESET=node-server yarn build`). See TanStack's [hosting guide](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) for details.
 
 For fully static marketing pages, see the `prerender` option in [`start-basic-static`](https://github.com/TanStack/router/tree/main/examples/react/start-basic-static).
 

@@ -4,6 +4,8 @@ import type { SessionUser } from './types';
 
 type SessionData = {
   user?: SessionUser;
+  /** Backend JWT. Kept server-side in the encrypted cookie, never sent to client code. */
+  accessToken?: string;
 };
 
 // Only for `vite dev`, so the starter runs without any setup. Production

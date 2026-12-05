@@ -5,16 +5,16 @@ Mọi thành viên (và AI agent) cần tuân thủ trước khi tạo PR.
 
 ## 1. Tech stack
 
-| Hạng mục      | Công nghệ                                              |
-| ------------- | ------------------------------------------------------ |
-| Framework     | TanStack Start + TanStack Router (file-based routing)  |
-| UI            | React 19, Tailwind CSS v4, shadcn/ui (`base-nova`)     |
-| Data fetching | TanStack Query                                         |
-| Form          | TanStack Form + Zod                                    |
-| Table         | TanStack Table (`src/components/data-table`)           |
-| State         | Zustand (global, tối thiểu), `nuqs` (state trên URL)   |
-| Icon          | `@tabler/icons-react`                                  |
-| Toolchain     | Bun, Vite, TypeScript (strict), oxlint, oxfmt          |
+| Hạng mục      | Công nghệ                                             |
+| ------------- | ----------------------------------------------------- |
+| Framework     | TanStack Start + TanStack Router (file-based routing) |
+| UI            | React 19, Tailwind CSS v4, shadcn/ui (`base-nova`)    |
+| Data fetching | TanStack Query                                        |
+| Form          | TanStack Form + Zod                                   |
+| Table         | TanStack Table (`src/components/data-table`)          |
+| State         | Zustand (global, tối thiểu), `nuqs` (state trên URL)  |
+| Icon          | `@tabler/icons-react`                                 |
+| Toolchain     | Yarn, Vite, TypeScript (strict), oxlint, oxfmt        |
 
 ## 2. Cấu trúc thư mục
 
@@ -45,16 +45,16 @@ Quy tắc:
 
 ## 3. Đặt tên
 
-| Đối tượng              | Quy ước                                   | Ví dụ                       |
-| ---------------------- | ----------------------------------------- | --------------------------- |
-| File / thư mục         | `kebab-case`                              | `product-form.tsx`          |
-| Component React        | `PascalCase`                              | `ProductListing`            |
-| Hook                   | `camelCase`, bắt đầu bằng `use`           | `useDebounce`               |
-| Biến / hàm             | `camelCase`                               | `getProducts`               |
-| Hằng số                | `UPPER_SNAKE_CASE`                        | `MAX_FILE_SIZE`             |
-| Type / Interface       | `PascalCase`                              | `ProductFormValues`         |
-| Zod schema             | `camelCase` + hậu tố `Schema`             | `productSchema`             |
-| Query key / options    | `<entity>Queries` / `<entity>Keys`        | `productQueries`            |
+| Đối tượng           | Quy ước                            | Ví dụ               |
+| ------------------- | ---------------------------------- | ------------------- |
+| File / thư mục      | `kebab-case`                       | `product-form.tsx`  |
+| Component React     | `PascalCase`                       | `ProductListing`    |
+| Hook                | `camelCase`, bắt đầu bằng `use`    | `useDebounce`       |
+| Biến / hàm          | `camelCase`                        | `getProducts`       |
+| Hằng số             | `UPPER_SNAKE_CASE`                 | `MAX_FILE_SIZE`     |
+| Type / Interface    | `PascalCase`                       | `ProductFormValues` |
+| Zod schema          | `camelCase` + hậu tố `Schema`      | `productSchema`     |
+| Query key / options | `<entity>Queries` / `<entity>Keys` | `productQueries`    |
 
 ## 4. TypeScript
 
@@ -83,6 +83,13 @@ Quy tắc:
 - State filter/phân trang/sort của bảng đặt trên URL qua `nuqs` / search params (`src/lib/search-params.ts`), không dùng state cục bộ.
 - Xử lý loading (skeleton), empty và error cho mọi màn hình dữ liệu (`error-boundary`, `route-error`).
 
+### Kết nối Backend
+
+- Chi tiết API: xem `fe-integration.md`. FE chạy ở `http://localhost:5173`, BE ở `http://localhost:3000/api` (hoặc VPS `http://221.121.0.76:3000/api`).
+- Base URL cấu hình bằng biến `API_URL` (chỉ server, **không** dùng tiền tố `VITE_`).
+- Mọi lời gọi BE đi qua `apiFetch` trong `src/lib/api.server.ts` (chạy trong server function); JWT lưu trong cookie session httpOnly, không lưu `localStorage`.
+- Lỗi BE trả về `message` dạng `string | string[]`; `apiFetch` đã gộp thành một chuỗi và ném `ApiError`.
+
 ## 7. Styling
 
 - Chỉ dùng Tailwind utility; **không** viết CSS inline/tuỳ biến nếu Tailwind làm được.
@@ -95,7 +102,7 @@ Quy tắc:
 ## 8. UI components
 
 - Ưu tiên component có sẵn trong `src/components/ui` trước khi tự viết.
-- Thêm component shadcn bằng CLI (`bunx shadcn@latest add <name>`), cấu hình tại `components.json`.
+- Thêm component shadcn bằng CLI (`npx shadcn@latest add <name>`), cấu hình tại `components.json`.
 - **Không chỉnh sửa trực tiếp** `src/components/ui/**` trừ khi bắt buộc; nếu cần, bọc (wrap) ở `src/components` hoặc feature.
 - Icon chỉ dùng từ `@tabler/icons-react` (hoặc `src/components/icons.tsx` cho icon tuỳ biến).
 - Toast dùng `sonner`; hộp thoại xác nhận dùng `alert-modal`.
@@ -105,13 +112,13 @@ Quy tắc:
 - Dấu nháy đơn (`'`), JSX cũng dùng nháy đơn; có dấu `;`.
 - Thụt lề 2 spaces, `LF`, **không** trailing comma.
 - `arrowParens: always`.
-- Không tranh luận style trong review — chạy `bun run format` để tự động chuẩn hoá.
+- Không tranh luận style trong review — chạy `yarn format` để tự động chuẩn hoá.
 
 ## 10. Bảo mật & môi trường
 
 - **Không commit** secret, `.env*` (trừ `env.example.txt`). Thêm biến mới → cập nhật `env.example.txt` kèm mô tả.
 - `SESSION_SECRET` bắt buộc ở production (`openssl rand -base64 32`).
-- Biến phía client phải có tiền tố `VITE_`; tuyệt đối không đưa secret vào biến này.
+- Biến phía client phải có tiền tố `VITE_`; tuyệt đối không đưa secret vào biến này. `API_URL` chỉ dùng phía server.
 - Logic nhạy cảm (auth, session `iron-session`) chỉ chạy ở server function / API route.
 - Validate mọi input từ người dùng và response ngoài bằng Zod. Không render HTML thô (`dangerouslySetInnerHTML`) với dữ liệu chưa sanitize.
 
@@ -126,15 +133,15 @@ Quy tắc:
   - Các type: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - Mỗi PR một mục đích, nhỏ gọn, dễ review; mô tả rõ thay đổi và cách kiểm thử (kèm ảnh/video nếu đổi UI).
 - Không commit code chết, `console.log`, file tạm.
-- Lockfile (`bun.lock`) chỉ thay đổi khi thực sự thêm/sửa dependency.
+- Lockfile (`yarn.lock`) chỉ thay đổi khi thực sự thêm/sửa dependency.
 
 ## 12. Checklist trước khi tạo PR
 
 ```bash
-bun run format        # chuẩn hoá code
-bun run lint          # oxlint + kiểm tra API deprecated
-bun run typecheck     # tsc --noEmit
-bun run build         # build production
+yarn format        # chuẩn hoá code
+yarn lint          # oxlint + kiểm tra API deprecated
+yarn typecheck     # tsc --noEmit
+yarn build         # build production
 ```
 
 - [ ] Không còn lỗi lint / type, không thêm warning mới
@@ -145,6 +152,6 @@ bun run build         # build production
 
 ## 13. Dependencies
 
-- Dùng **Bun** làm package manager (`bun add`, `bun remove`); không dùng npm/yarn/pnpm.
+- Dùng **Yarn** làm package manager (`yarn add`, `yarn remove`); không dùng npm/bun/pnpm.
 - Cân nhắc kỹ trước khi thêm thư viện mới: kiểm tra dung lượng, bảo trì, và xem thư viện hiện có đã đáp ứng chưa.
 - Renovate tự động cập nhật phụ thuộc; review kỹ breaking change trước khi merge.

@@ -1,56 +1,70 @@
 // ============================================================
 // User Service — Data Access Layer
 // ============================================================
-// This is the ONLY file you modify when connecting to your backend.
-// Queries (queries.ts) and components import from here — they never change.
-//
-// Every export is a TanStack Start server function: the handler only runs on
-// the server (the client gets an RPC stub), the validator checks the input on
-// the server, and authMiddleware rejects signed-out callers.
-//
-// Replace the handler bodies with your data source:
-//
-// 1. ORM / database (Prisma, Drizzle, Supabase): query it directly in the
-//    handler. Keep the client in a `*.server.ts` file so it never ships to the
-//    browser.
-//
-// 2. External backend (Laravel, Go, etc.): `fetch()` it from the handler, which
-//    keeps API keys on the server.
-//
-// Current: Mock (in-memory fake data in constants/mock-api-users.server.ts)
+// Talks to the Mixue Scheduler backend (`/users`, see fe-integration.md) from
+// TanStack Start server functions, so the JWT never reaches the browser.
+// authMiddleware rejects signed-out callers before the backend is called.
 // ============================================================
 
 import { createServerFn } from '@tanstack/react-start';
 import * as z from 'zod';
-import { fakeUsers } from '@/constants/mock-api-users.server';
 import { authMiddleware } from '@/features/auth/api/middleware';
-import { userSchema } from '../schemas/user';
-import type { UsersResponse } from './types';
+import { apiFetch } from '@/lib/api.server';
+import { createUserSchema, resetPasswordSchema, updateUserSchema } from '../schemas/user';
+import type { User, UsersResponse } from './types';
 
 const userFiltersSchema = z.object({
   page: z.number().int().positive().optional(),
   limit: z.number().int().positive().max(100).optional(),
-  roles: z.string().optional(),
+  role: z.enum(['ADMIN', 'SHIFT_LEADER', 'PART_TIME']).optional(),
   search: z.string().optional(),
-  sort: z.string().optional()
+  isActive: z.boolean().optional()
 });
+
+const idSchema = z.string().min(1);
 
 export const getUsers = createServerFn({ method: 'GET' })
   .middleware([authMiddleware])
   .validator(userFiltersSchema)
-  .handler(({ data }): Promise<UsersResponse> => fakeUsers.getUsers(data));
+  .handler(({ data }) => {
+    const { page = 1, limit = 10, ...filters } = data;
+    return apiFetch<UsersResponse>('/users', {
+      query: { ...filters, limit, offset: (page - 1) * limit }
+    });
+  });
 
 export const createUser = createServerFn({ method: 'POST' })
   .middleware([authMiddleware])
-  .validator(userSchema)
-  .handler(({ data }) => fakeUsers.createUser(data));
+  .validator(createUserSchema)
+  .handler(({ data }) => apiFetch<User>('/users', { method: 'POST', body: data }));
 
 export const updateUser = createServerFn({ method: 'POST' })
   .middleware([authMiddleware])
-  .validator(z.object({ id: z.number().int(), values: userSchema }))
-  .handler(({ data }) => fakeUsers.updateUser(data.id, data.values));
+  .validator(z.object({ id: idSchema, values: updateUserSchema }))
+  .handler(({ data }) =>
+    apiFetch<User>(`/users/${data.id}`, { method: 'PATCH', body: data.values })
+  );
+
+export const setUserActive = createServerFn({ method: 'POST' })
+  .middleware([authMiddleware])
+  .validator(z.object({ id: idSchema, active: z.boolean() }))
+  .handler(({ data }) =>
+    apiFetch<User>(`/users/${data.id}/${data.active ? 'activate' : 'deactivate'}`, {
+      method: 'PATCH'
+    })
+  );
 
 export const deleteUser = createServerFn({ method: 'POST' })
   .middleware([authMiddleware])
-  .validator(z.number().int())
-  .handler(({ data: id }) => fakeUsers.deleteUser(id));
+  .validator(idSchema)
+  .handler(async ({ data: id }) => {
+    await apiFetch<unknown>(`/users/${id}`, { method: 'DELETE' });
+    return { id };
+  });
+
+export const resetUserPassword = createServerFn({ method: 'POST' })
+  .middleware([authMiddleware])
+  .validator(z.object({ id: idSchema, values: resetPasswordSchema }))
+  .handler(({ data }) =>
+    apiFetch<User>(`/users/${data.id}/reset-password`, { method: 'PATCH', body: data.values })
+  );

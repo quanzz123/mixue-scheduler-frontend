@@ -27,6 +27,22 @@ export const navGroups: NavGroup[] = [
         items: []
       },
       {
+        title: 'Cửa hàng',
+        url: '/dashboard/stores',
+        icon: 'store',
+        shortcut: ['s', 's'],
+        isActive: false,
+        items: []
+      },
+      {
+        title: 'Lịch rảnh',
+        url: '/dashboard/availabilities',
+        icon: 'calendar',
+        shortcut: ['a', 'a'],
+        isActive: false,
+        items: []
+      },
+      {
         title: 'Users',
         url: '/dashboard/users',
         icon: 'teams',
