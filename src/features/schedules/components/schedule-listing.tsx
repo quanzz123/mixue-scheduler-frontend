@@ -504,7 +504,7 @@ export default function ScheduleListing() {
       ) : null}
 
       {/* Thanh chọn cửa hàng + tiến độ phủ vị trí */}
-      <div className='flex flex-wrap items-center gap-2.5'>
+      <div className='grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center'>
         {stores.map((store) => {
           let filled = 0;
           for (const day of days) {
@@ -548,22 +548,24 @@ export default function ScheduleListing() {
         })}
       </div>
 
-      {/* Bố cục 2 cột: Ma trận bên trái + Tổng số ca & nút hành động bên phải */}
-      <div className='grid grid-cols-1 items-start gap-4 xl:grid-cols-[1fr_270px]'>
-        {schedulesQuery.isPending ? (
-          <Skeleton className='h-[420px] w-full' />
-        ) : (
-          <SchedulesMatrix
-            days={days}
-            requirements={requirementMap}
-            defaultStaffPerShift={activeStore?.staffPerShift ?? 2}
-            cellPeople={activeCellPeople}
-            onCellClick={(workDate, period) => setEditingCell({ workDate, period })}
-            onRemoveDraftStaff={removeDraftUser}
-          />
-        )}
+      {/* Bố cục 2 cột: Ma trận bên trái (minmax(0,1fr) để scroll ngang bên trong) + Tổng số ca bên phải */}
+      <div className='grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_270px]'>
+        <div className='min-w-0'>
+          {schedulesQuery.isPending ? (
+            <Skeleton className='h-[420px] w-full' />
+          ) : (
+            <SchedulesMatrix
+              days={days}
+              requirements={requirementMap}
+              defaultStaffPerShift={activeStore?.staffPerShift ?? 2}
+              cellPeople={activeCellPeople}
+              onCellClick={(workDate, period) => setEditingCell({ workDate, period })}
+              onRemoveDraftStaff={removeDraftUser}
+            />
+          )}
+        </div>
 
-        <div className='flex flex-col gap-3'>
+        <div className='flex min-w-0 flex-col gap-3 xl:sticky xl:top-4'>
           <SchedulesStaffHours items={systemShiftCounts} />
 
           <div className='flex flex-wrap items-center justify-end gap-2'>
