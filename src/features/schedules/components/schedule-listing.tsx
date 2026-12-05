@@ -8,6 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/lib/utils';
 import {
+  autoGenerateBulkSchedulesMutation,
   autoGenerateSchedulesMutation,
   bulkSyncSchedulesMutation,
   publishSchedulesMutation
@@ -29,6 +30,7 @@ import {
   getWeekStart,
   toIsoDate
 } from '../utils/week';
+import { AutoGenerateStoresDialog } from './auto-generate-stores-dialog';
 import { ScheduleCellDialog } from './schedule-cell-dialog';
 import {
   SCHEDULE_PERIODS,
@@ -53,6 +55,7 @@ export default function ScheduleListing() {
     workDate: string;
     period: ShiftPeriod;
   } | null>(null);
+  const [autoMultiOpen, setAutoMultiOpen] = useState(false);
   const [shortages, setShortages] = useState<ScheduleShortage[]>([]);
 
   const days: WeekDayColumn[] = useMemo(
@@ -95,8 +98,16 @@ export default function ScheduleListing() {
     onError: (err) => toast.error(err.message || 'Không thể tự động xếp lịch.')
   });
 
+  const autoGenerateBulkMutation = useMutation({
+    ...autoGenerateBulkSchedulesMutation,
+    onError: (err) => toast.error(err.message || 'Không thể tự động xếp lịch nhiều cửa hàng.')
+  });
+
   const isMutating =
-    syncMutation.isPending || publishMutation.isPending || autoGenerateMutation.isPending;
+    syncMutation.isPending ||
+    publishMutation.isPending ||
+    autoGenerateMutation.isPending ||
+    autoGenerateBulkMutation.isPending;
   const hasUnsavedChanges = Object.keys(editsByStore).length > 0;
 
   // Map lịch từ server: storeId -> ("YYYY-MM-DD|PERIOD" -> { published, draft })
@@ -358,6 +369,45 @@ export default function ScheduleListing() {
     }
   };
 
+  const handleAutoGenerateBulk = async (storeIds: string[]) => {
+    const res = await autoGenerateBulkMutation.mutateAsync({
+      storeIds,
+      startDate,
+      endDate
+    });
+
+    const draftsByStore: EditsByStore = {};
+    for (const sid of storeIds) {
+      draftsByStore[sid] = {};
+    }
+
+    for (const item of res.items) {
+      if (item.status !== 'DRAFT') continue;
+      const storeDrafts = (draftsByStore[item.storeId] ??= {});
+      const key = `${item.workDate}|${item.period}`;
+      const list = storeDrafts[key] ?? [];
+      list.push(item.userId);
+      storeDrafts[key] = list;
+    }
+
+    setEditsByStore((prev) => ({
+      ...prev,
+      ...draftsByStore
+    }));
+    setShortages(res.shortages);
+    setAutoMultiOpen(false);
+
+    if (res.shortages.length === 0) {
+      toast.success(
+        `Đã tạo gợi ý đủ nhân sự cho ${storeIds.length} cửa hàng. Bấm Lưu nháp hoặc Công bố để lưu.`
+      );
+    } else {
+      toast.warning(
+        `Đã tạo gợi ý cho ${storeIds.length} cửa hàng, còn ${res.shortages.length} ca chưa đủ người.`
+      );
+    }
+  };
+
   const changeWeek = (delta: number) => {
     setWeekStart((w) => addDays(w, delta));
     setEditsByStore({});
@@ -417,6 +467,7 @@ export default function ScheduleListing() {
         onPrevWeek={() => changeWeek(-7)}
         onNextWeek={() => changeWeek(7)}
         onAutoFillStore={handleAutoGenerate}
+        onOpenAutoFillMulti={() => setAutoMultiOpen(true)}
         onClearStore={handleClearActiveStore}
         disabled={isMutating || !activeStoreId}
         isAutoGenerating={autoGenerateMutation.isPending}
@@ -443,11 +494,11 @@ export default function ScheduleListing() {
                 SCHEDULE_PERIODS.find((p) => p.key === s.period)?.label ?? s.period;
               return (
                 <Badge
-                  key={`${s.workDate}|${s.period}`}
+                  key={`${s.storeId}|${s.workDate}|${s.period}`}
                   variant='outline'
                   className='border-amber-500/40 bg-background/80 text-amber-500'
                 >
-                  {s.workDate} · {pLabel} (thiếu {s.missingCount})
+                  {s.storeName} · {s.workDate} · {pLabel} (thiếu {s.missingCount})
                 </Badge>
               );
             })}
@@ -580,6 +631,14 @@ export default function ScheduleListing() {
             toggleDraftUser(editingCell.workDate, editingCell.period, userId);
           }
         }}
+      />
+      <AutoGenerateStoresDialog
+        open={autoMultiOpen}
+        onOpenChange={setAutoMultiOpen}
+        stores={stores}
+        weekLabel={formatWeekLabel(weekStart)}
+        isPending={autoGenerateBulkMutation.isPending}
+        onConfirm={handleAutoGenerateBulk}
       />
     </div>
   );

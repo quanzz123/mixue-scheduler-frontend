@@ -1,7 +1,13 @@
 import { mutationOptions } from '@tanstack/react-query';
 import { scheduleKeys } from './queries';
-import { autoGenerateSchedules, bulkSyncSchedules, publishSchedules } from './service';
+import {
+  autoGenerateBulkSchedules,
+  autoGenerateSchedules,
+  bulkSyncSchedules,
+  publishSchedules
+} from './service';
 import type {
+  AutoGenerateBulkSchedulesValues,
   AutoGenerateSchedulesValues,
   PublishSchedulesValues,
   SyncSchedulesValues
@@ -23,4 +29,8 @@ export const publishSchedulesMutation = mutationOptions({
 
 export const autoGenerateSchedulesMutation = mutationOptions({
   mutationFn: (data: AutoGenerateSchedulesValues) => autoGenerateSchedules({ data })
+});
+
+export const autoGenerateBulkSchedulesMutation = mutationOptions({
+  mutationFn: (data: AutoGenerateBulkSchedulesValues) => autoGenerateBulkSchedules({ data })
 });
