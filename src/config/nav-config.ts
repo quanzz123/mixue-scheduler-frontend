@@ -43,6 +43,14 @@ export const navGroups: NavGroup[] = [
         items: []
       },
       {
+        title: 'Xếp lịch',
+        url: '/dashboard/schedules',
+        icon: 'calendar',
+        shortcut: ['l', 'l'],
+        isActive: false,
+        items: []
+      },
+      {
         title: 'Users',
         url: '/dashboard/users',
         icon: 'teams',
