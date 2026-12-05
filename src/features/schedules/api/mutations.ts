@@ -22,7 +22,5 @@ export const publishSchedulesMutation = mutationOptions({
 });
 
 export const autoGenerateSchedulesMutation = mutationOptions({
-  mutationFn: (data: AutoGenerateSchedulesValues) => autoGenerateSchedules({ data }),
-  onSuccess: (_data, _variables, _onMutateResult, context: Context) =>
-    context.client.invalidateQueries({ queryKey: scheduleKeys.all })
+  mutationFn: (data: AutoGenerateSchedulesValues) => autoGenerateSchedules({ data })
 });

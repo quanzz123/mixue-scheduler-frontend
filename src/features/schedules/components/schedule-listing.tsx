@@ -319,18 +319,30 @@ export default function ScheduleListing() {
       endDate
     });
 
-    // Xóa chỉnh sửa local của cửa hàng này vì server đã sinh lại bản DRAFT mới
-    setEditsByStore((prev) => {
-      const next = { ...prev };
-      delete next[activeStoreId];
-      return next;
-    });
+    // Đưa kết quả gợi ý (DRAFT) vào state chỉnh sửa local để user xem trước, chưa ghi DB
+    const suggestedDrafts: Record<string, string[]> = {};
+    for (const item of res.items) {
+      if (item.status !== 'DRAFT') continue;
+      const key = `${item.workDate}|${item.period}`;
+      const list = suggestedDrafts[key] ?? [];
+      list.push(item.userId);
+      suggestedDrafts[key] = list;
+    }
+
+    setEditsByStore((prev) => ({
+      ...prev,
+      [activeStoreId]: suggestedDrafts
+    }));
     setShortages(res.shortages);
 
     if (res.shortages.length === 0) {
-      toast.success(`Đã tự động xếp đủ nhân sự cho ${activeStore?.name ?? 'cửa hàng'}`);
+      toast.success(
+        `Đã tạo gợi ý đủ nhân sự cho ${activeStore?.name ?? 'cửa hàng'}. Bấm Lưu nháp hoặc Công bố để lưu.`
+      );
     } else {
-      toast.warning(`Đã xếp tự động, còn ${res.shortages.length} ca chưa đủ người`);
+      toast.warning(
+        `Đã tạo gợi ý, còn ${res.shortages.length} ca chưa đủ người. Bấm Lưu nháp hoặc Công bố để lưu.`
+      );
     }
   };
 
