@@ -56,11 +56,11 @@ export function SchedulesMatrix({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className='w-[130px] min-w-[130px] text-center text-xs uppercase tracking-wider'>
+              <TableHead className='sticky left-0 z-10 w-[108px] min-w-[108px] bg-card text-center text-xs uppercase tracking-wider sm:w-[125px] sm:min-w-[125px]'>
                 Ca
               </TableHead>
               {days.map((day) => (
-                <TableHead key={day.key} className='min-w-[135px] text-center'>
+                <TableHead key={day.key} className='min-w-[120px] text-center sm:min-w-[135px]'>
                   <div className='flex flex-col items-center'>
                     <span className='font-semibold'>{day.label}</span>
                     <span className='text-xs font-normal text-muted-foreground'>{day.date}</span>
@@ -72,10 +72,12 @@ export function SchedulesMatrix({
           <TableBody>
             {SCHEDULE_PERIODS.map((period) => (
               <TableRow key={period.key} className='align-top'>
-                <TableCell className='pt-3.5'>
+                <TableCell className='sticky left-0 z-10 bg-card pt-3.5'>
                   <div className='flex flex-col'>
                     <span className='font-medium'>{period.label}</span>
-                    <span className='text-xs text-muted-foreground'>{period.time}</span>
+                    <span className='text-[11px] text-muted-foreground sm:text-xs'>
+                      {period.time}
+                    </span>
                   </div>
                 </TableCell>
 

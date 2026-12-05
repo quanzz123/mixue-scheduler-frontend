@@ -18,7 +18,7 @@ export function SchedulesStaffHours({ items }: SchedulesStaffHoursProps) {
       {items.length === 0 ? (
         <p className='py-4 text-center text-xs text-muted-foreground'>Chưa có nhân viên nào.</p>
       ) : (
-        <div className='flex max-h-[420px] flex-col divide-y divide-border/50 overflow-y-auto pr-1'>
+        <div className='grid max-h-[340px] grid-cols-1 gap-x-4 divide-y divide-border/50 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-h-[420px] xl:grid-cols-1'>
           {items.map((item) => (
             <div key={item.userId} className='flex items-center justify-between py-2 text-xs'>
               <div className='min-w-0 truncate pr-2'>
