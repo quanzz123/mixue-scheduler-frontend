@@ -37,7 +37,7 @@ import {
   type WeekDayColumn
 } from './schedules-matrix';
 import { SchedulesStaffHours } from './schedules-staff-hours';
-import { SchedulesToolbar } from './schedules-toolbar';
+import { SchedulesToolbar, type ScheduleStatusFilter } from './schedules-toolbar';
 
 const DAY_NAMES = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
 
@@ -47,6 +47,7 @@ type EditsByStore = Record<string, Record<string, string[]>>;
 export default function ScheduleListing() {
   const [weekStart, setWeekStart] = useState(() => getWeekStart(new Date()));
   const [selectedStoreId, setSelectedStoreId] = useState('');
+  const [statusFilter, setStatusFilter] = useState<ScheduleStatusFilter>('ALL');
   const [editsByStore, setEditsByStore] = useState<EditsByStore>({});
   const [editingCell, setEditingCell] = useState<{
     workDate: string;
@@ -180,11 +181,22 @@ export default function ScheduleListing() {
           status: 'DRAFT'
         }));
 
-        result[key] = [...published, ...draftPeople];
+        result[key] = [
+          ...(statusFilter !== 'DRAFT' ? published : []),
+          ...(statusFilter !== 'PUBLISHED' ? draftPeople : [])
+        ];
       }
     }
     return result;
-  }, [activeStoreId, days, serverScheduleMap, editsByStore, storeStaffById, systemStaffById]);
+  }, [
+    activeStoreId,
+    days,
+    serverScheduleMap,
+    editsByStore,
+    storeStaffById,
+    systemStaffById,
+    statusFilter
+  ]);
 
   // Tính tổng số ca toàn hệ thống (tính cả các thay đổi chưa lưu)
   const systemShiftCounts = useMemo(() => {
@@ -400,6 +412,8 @@ export default function ScheduleListing() {
     <div className='flex flex-col gap-4'>
       <SchedulesToolbar
         weekLabel={formatWeekLabel(weekStart)}
+        statusFilter={statusFilter}
+        onStatusFilterChange={setStatusFilter}
         onPrevWeek={() => changeWeek(-7)}
         onNextWeek={() => changeWeek(7)}
         onAutoFillStore={handleAutoGenerate}
