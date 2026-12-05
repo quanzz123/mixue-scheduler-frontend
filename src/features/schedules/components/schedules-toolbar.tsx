@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { Spinner } from '@/components/ui/spinner';
 
-export type ScheduleStatusFilter = 'ALL' | 'DRAFT' | 'PUBLISHED';
+export type ScheduleStatusFilter = 'DRAFT' | 'PUBLISHED';
 
 interface SchedulesToolbarProps {
   weekLabel: string;
@@ -63,7 +63,6 @@ export function SchedulesToolbar({
           disabled={disabled}
           className='w-[195px]'
         >
-          <NativeSelectOption value='ALL'>Trạng thái: Tất cả</NativeSelectOption>
           <NativeSelectOption value='DRAFT'>Bản nháp (DRAFT)</NativeSelectOption>
           <NativeSelectOption value='PUBLISHED'>Đã công bố (PUBLISHED)</NativeSelectOption>
         </NativeSelect>

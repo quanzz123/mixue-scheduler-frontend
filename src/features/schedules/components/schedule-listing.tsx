@@ -49,7 +49,7 @@ type EditsByStore = Record<string, Record<string, string[]>>;
 export default function ScheduleListing() {
   const [weekStart, setWeekStart] = useState(() => getWeekStart(new Date()));
   const [selectedStoreId, setSelectedStoreId] = useState('');
-  const [statusFilter, setStatusFilter] = useState<ScheduleStatusFilter>('ALL');
+  const [statusFilter, setStatusFilter] = useState<ScheduleStatusFilter>('DRAFT');
   const [editsByStore, setEditsByStore] = useState<EditsByStore>({});
   const [editingCell, setEditingCell] = useState<{
     workDate: string;
@@ -192,10 +192,7 @@ export default function ScheduleListing() {
           status: 'DRAFT'
         }));
 
-        result[key] = [
-          ...(statusFilter !== 'DRAFT' ? published : []),
-          ...(statusFilter !== 'PUBLISHED' ? draftPeople : [])
-        ];
+        result[key] = statusFilter === 'PUBLISHED' ? published : draftPeople;
       }
     }
     return result;
