@@ -77,8 +77,18 @@ export function CellAction({ data }: CellActionProps) {
         }
         confirmLabel={data.isActive ? 'Khóa' : 'Kích hoạt'}
       />
-      <ResetPasswordDialog user={data} open={resetOpen} onOpenChange={setResetOpen} />
-      <UserFormSheet user={data} open={editOpen} onOpenChange={setEditOpen} />
+      <ResetPasswordDialog
+        key={`reset-${data.id}`}
+        user={data}
+        open={resetOpen}
+        onOpenChange={setResetOpen}
+      />
+      <UserFormSheet
+        key={`edit-${data.id}`}
+        user={data}
+        open={editOpen}
+        onOpenChange={setEditOpen}
+      />
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger render={<Button variant='ghost' className='h-8 w-8 p-0' />}>
           <span className='sr-only'>Open menu</span>

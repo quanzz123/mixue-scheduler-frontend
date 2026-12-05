@@ -31,7 +31,11 @@ export function StoresTable() {
   });
 
   return (
-    <DataTable table={table} renderRowDetail={(store) => <StoreDetail store={store} />}>
+    <DataTable
+      table={table}
+      totalRows={data.meta.total}
+      renderRowDetail={(store) => <StoreDetail store={store} />}
+    >
       <StoresToolbar table={table} />
     </DataTable>
   );

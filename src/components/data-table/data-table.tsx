@@ -34,6 +34,7 @@ import {
 interface DataTableProps<TData extends RowData> extends React.ComponentProps<'div'> {
   table: ReactTable<DataTableFeatures, TData, unknown>;
   actionBar?: React.ReactNode;
+  totalRows?: number;
   /**
    * Makes rows expandable: clicking a row (or pressing Enter/Space on it) opens the returned
    * content in a panel right below it. One row is open at a time.
@@ -44,6 +45,7 @@ interface DataTableProps<TData extends RowData> extends React.ComponentProps<'di
 export function DataTable<TData extends RowData>({
   table,
   actionBar,
+  totalRows,
   renderRowDetail,
   children,
   className,
@@ -75,7 +77,7 @@ export function DataTable<TData extends RowData>({
         </div>
       </div>
       <div className='flex flex-col gap-2.5'>
-        <DataTablePagination table={table} />
+        <DataTablePagination table={table} totalRows={totalRows} />
         {actionBar ? <DataTableActionBar table={table} actionBar={actionBar} /> : null}
       </div>
     </div>

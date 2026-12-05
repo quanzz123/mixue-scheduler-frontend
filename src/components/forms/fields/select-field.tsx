@@ -21,6 +21,7 @@ export function SelectField({
 }) {
   const field = useFieldContext<string>();
   const isInvalid = useFieldInvalid();
+  const selectedLabel = options.find((opt) => opt.value === field.state.value)?.label;
 
   return (
     <Field data-invalid={isInvalid}>
@@ -38,7 +39,7 @@ export function SelectField({
           aria-invalid={isInvalid}
           aria-describedby={isInvalid ? `${field.name}-error` : undefined}
         >
-          <SelectValue placeholder={placeholder} />
+          <SelectValue placeholder={placeholder}>{selectedLabel}</SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
