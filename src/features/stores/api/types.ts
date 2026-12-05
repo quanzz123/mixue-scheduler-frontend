@@ -59,3 +59,14 @@ export type StoreStaffFilters = {
   isActive?: boolean;
   isPrimary?: boolean;
 };
+
+export type ShiftPeriod = 'MORNING' | 'AFTERNOON' | 'EVENING';
+
+/** Shift requirement configured for a store (`GET /stores/:storeId/shift-requirements`). */
+export type StoreShiftRequirement = {
+  id: string;
+  storeId: string;
+  dayOfWeek: number;
+  period: ShiftPeriod;
+  requiredStaff: number;
+};

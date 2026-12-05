@@ -14,6 +14,7 @@ import { syncStoreStaffSchema } from '../schemas/store-staff';
 import type {
   AssignableUser,
   Store,
+  StoreShiftRequirement,
   StoreStaff,
   StoreStaffResponse,
   StoresResponse
@@ -89,4 +90,32 @@ export const syncStoreStaff = createServerFn({ method: 'POST' })
   .validator(z.object({ storeId: idSchema, values: syncStoreStaffSchema }))
   .handler(({ data }) =>
     apiFetch<StoreStaff[]>(`/stores/${data.storeId}/staff`, { method: 'PUT', body: data.values })
+  );
+
+export const getStoreShiftRequirements = createServerFn({ method: 'GET' })
+  .middleware([authMiddleware])
+  .validator(idSchema)
+  .handler(({ data: storeId }) =>
+    apiFetch<StoreShiftRequirement[]>(`/stores/${storeId}/shift-requirements`)
+  );
+
+const shiftRequirementItemSchema = z.object({
+  dayOfWeek: z.number().int().min(0).max(6),
+  period: z.enum(['MORNING', 'AFTERNOON', 'EVENING']),
+  requiredStaff: z.number().int().min(1).max(20)
+});
+
+export const syncStoreShiftRequirements = createServerFn({ method: 'POST' })
+  .middleware([authMiddleware])
+  .validator(
+    z.object({
+      storeId: idSchema,
+      items: z.array(shiftRequirementItemSchema).max(21)
+    })
+  )
+  .handler(({ data }) =>
+    apiFetch<StoreShiftRequirement[]>(`/stores/${data.storeId}/shift-requirements`, {
+      method: 'PUT',
+      body: { items: data.items }
+    })
   );

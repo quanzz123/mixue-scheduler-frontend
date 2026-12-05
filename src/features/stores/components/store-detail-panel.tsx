@@ -4,6 +4,7 @@ import {
 } from '@/components/data-table/data-table-detail';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { Store } from '../api/types';
+import { StoreShiftRequirementsTab } from './store-shift-requirements-tab';
 import { StoreStaffTab } from './store-staff-tab';
 
 const dateFormatter = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
@@ -19,6 +20,7 @@ export function StoreDetail({ store }: { store: Store }) {
       <TabsList>
         <TabsTrigger value='info'>Thông tin</TabsTrigger>
         <TabsTrigger value='staff'>Nhân viên ({store.staffCount})</TabsTrigger>
+        <TabsTrigger value='shift-requirements'>Định mức ca</TabsTrigger>
       </TabsList>
       <TabsContent value='info' className='pt-4'>
         <StoreInfoTab store={store} />
@@ -26,6 +28,9 @@ export function StoreDetail({ store }: { store: Store }) {
       {/* Inactive panels are unmounted, so the staff request only fires once this tab opens. */}
       <TabsContent value='staff' className='pt-4'>
         <StoreStaffTab storeId={store.id} />
+      </TabsContent>
+      <TabsContent value='shift-requirements' className='pt-4'>
+        <StoreShiftRequirementsTab store={store} />
       </TabsContent>
     </Tabs>
   );
