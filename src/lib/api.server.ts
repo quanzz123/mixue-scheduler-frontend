@@ -59,7 +59,9 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
   }
 
   const headers: Record<string, string> = { Accept: 'application/json' };
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  // FormData: let fetch set the multipart boundary itself.
+  const isFormData = body instanceof FormData;
+  if (body !== undefined && !isFormData) headers['Content-Type'] = 'application/json';
 
   const session = await getAppSession();
   const bearer = token ?? (auth ? session.accessToken : undefined);
@@ -70,7 +72,7 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
     response = await fetch(url, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body)
+      body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body)
     });
   } catch {
     throw new ApiError('Không thể kết nối tới máy chủ.', 503);
@@ -89,4 +91,39 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
   }
 
   return payload?.data as T;
+}
+
+/**
+ * Downloads a binary response (e.g. .xlsx) and returns it base64-encoded so it can cross the
+ * server-function boundary; the browser rebuilds the Blob. The JWT stays on the server.
+ */
+export async function apiFetchFile(path: string, query?: Query): Promise<string> {
+  const url = new URL(`${getBaseUrl()}${path}`);
+  for (const [key, value] of Object.entries(query ?? {})) {
+    if (value !== undefined && value !== null && value !== '') {
+      url.searchParams.set(key, String(value));
+    }
+  }
+
+  const session = await getAppSession();
+  const headers: Record<string, string> = {};
+  if (session.accessToken) headers.Authorization = `Bearer ${session.accessToken}`;
+
+  let response: Response;
+  try {
+    response = await fetch(url, { headers });
+  } catch {
+    throw new ApiError('Không thể kết nối tới máy chủ.', 503);
+  }
+
+  if (!response.ok) {
+    if (response.status === 401) session.destroy();
+    const payload = (await response.json().catch(() => null)) as ErrorBody | null;
+    throw new ApiError(
+      toMessage(payload?.message, `Yêu cầu thất bại (${response.status})`),
+      response.status
+    );
+  }
+
+  return Buffer.from(await response.arrayBuffer()).toString('base64');
 }

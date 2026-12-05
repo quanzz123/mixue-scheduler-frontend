@@ -3,8 +3,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { NativeSelect } from '@/components/ui/native-select';
 
+export type StoreOption = { id: string; name: string };
+
 interface AvailabilityToolbarProps {
   weekLabel: string;
+  stores: StoreOption[];
+  storeId: string;
+  onStoreChange: (value: string) => void;
   search: string;
   onSearchChange: (value: string) => void;
   onPrevWeek: () => void;
@@ -17,6 +22,9 @@ interface AvailabilityToolbarProps {
 
 export function AvailabilityToolbar({
   weekLabel,
+  stores,
+  storeId,
+  onStoreChange,
   search,
   onSearchChange,
   onPrevWeek,
@@ -31,8 +39,17 @@ export function AvailabilityToolbar({
   return (
     <div className='flex flex-col gap-3'>
       <div className='flex flex-wrap items-center gap-2'>
-        <NativeSelect aria-label='Chọn cơ sở' defaultValue=''>
+        <NativeSelect
+          aria-label='Chọn cơ sở'
+          value={storeId}
+          onChange={(e) => onStoreChange(e.target.value)}
+        >
           <option value=''>Cơ sở: Tất cả</option>
+          {stores.map((store) => (
+            <option key={store.id} value={store.id}>
+              {store.name}
+            </option>
+          ))}
         </NativeSelect>
         <div className='flex items-center gap-1'>
           <Button variant='outline' size='icon' aria-label='Tuần trước' onClick={onPrevWeek}>

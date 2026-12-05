@@ -75,11 +75,11 @@ export function AvailabilityStaffRow({
                   className={cn(
                     'flex size-7 items-center justify-center rounded-md border text-xs transition-colors',
                     active
-                      ? 'border-green-600 bg-green-600/20 text-green-600 dark:text-green-400'
+                      ? 'border-green-600 bg-green-600 font-semibold text-white hover:bg-green-700 dark:border-green-500 dark:hover:bg-green-500'
                       : 'text-muted-foreground hover:bg-muted'
                   )}
                 >
-                  {active ? <Icons.check className='h-3.5 w-3.5' /> : p.label}
+                  {p.label}
                 </button>
               );
             })}
