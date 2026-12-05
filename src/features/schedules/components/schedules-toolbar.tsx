@@ -1,0 +1,77 @@
+import { Icons } from '@/components/icons';
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
+
+interface SchedulesToolbarProps {
+  weekLabel: string;
+  onPrevWeek: () => void;
+  onNextWeek: () => void;
+  onAutoFillStore: () => void;
+  onClearStore: () => void;
+  disabled?: boolean;
+  isAutoGenerating?: boolean;
+}
+
+export function SchedulesToolbar({
+  weekLabel,
+  onPrevWeek,
+  onNextWeek,
+  onAutoFillStore,
+  onClearStore,
+  disabled,
+  isAutoGenerating
+}: SchedulesToolbarProps) {
+  return (
+    <div className='flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card px-3 py-2.5'>
+      <div className='flex items-center gap-1 rounded-md border bg-background px-1.5 py-1'>
+        <Button
+          type='button'
+          variant='ghost'
+          size='icon'
+          className='h-7 w-7'
+          onClick={onPrevWeek}
+          disabled={disabled}
+        >
+          <Icons.chevronLeft className='h-4 w-4' />
+        </Button>
+        <span className='min-w-[165px] text-center text-sm font-medium'>{weekLabel}</span>
+        <Button
+          type='button'
+          variant='ghost'
+          size='icon'
+          className='h-7 w-7'
+          onClick={onNextWeek}
+          disabled={disabled}
+        >
+          <Icons.chevronRight className='h-4 w-4' />
+        </Button>
+      </div>
+
+      <div className='flex flex-wrap items-center gap-2'>
+        <Button
+          type='button'
+          variant='outline'
+          size='sm'
+          onClick={onAutoFillStore}
+          disabled={disabled}
+        >
+          {isAutoGenerating ? (
+            <Spinner className='mr-1.5 h-4 w-4' />
+          ) : (
+            <Icons.sparkles className='mr-1.5 h-4 w-4 text-amber-500' />
+          )}
+          Tự động xếp cửa hàng này
+        </Button>
+        <Button
+          type='button'
+          variant='outline'
+          size='sm'
+          onClick={onClearStore}
+          disabled={disabled}
+        >
+          Xóa lịch nháp cửa hàng này
+        </Button>
+      </div>
+    </div>
+  );
+}

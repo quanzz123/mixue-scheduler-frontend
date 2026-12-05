@@ -2,7 +2,14 @@ import { mutationOptions } from '@tanstack/react-query';
 import type { StoreFormValues } from '../schemas/store';
 import type { SyncStoreStaffValues } from '../schemas/store-staff';
 import { storeKeys } from './queries';
-import { createStore, deleteStore, syncStoreStaff, updateStore } from './service';
+import {
+  createStore,
+  deleteStore,
+  syncStoreShiftRequirements,
+  syncStoreStaff,
+  updateStore
+} from './service';
+import type { ShiftPeriod } from './types';
 
 type Context = { client: { invalidateQueries: (filters: object) => unknown } };
 
@@ -33,4 +40,15 @@ export const syncStoreStaffMutation = mutationOptions({
       invalidateStores(context),
       context.client.invalidateQueries({ queryKey: ['users'] })
     ])
+});
+
+export const syncStoreShiftRequirementsMutation = mutationOptions({
+  mutationFn: (data: {
+    storeId: string;
+    items: Array<{ dayOfWeek: number; period: ShiftPeriod; requiredStaff: number }>;
+  }) => syncStoreShiftRequirements({ data }),
+  onSuccess: (_data, variables, _onMutateResult, context) =>
+    context.client.invalidateQueries({
+      queryKey: storeKeys.shiftRequirements(variables.storeId)
+    })
 });
