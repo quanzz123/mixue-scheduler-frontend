@@ -4,7 +4,12 @@ const baseFields = {
   fullName: z.string().trim().min(2, 'Họ tên tối thiểu 2 ký tự'),
   phone: z.string().trim().min(1, 'Nhập số điện thoại'),
   role: z.enum(['ADMIN', 'SHIFT_LEADER', 'PART_TIME'], { message: 'Chọn vai trò' }),
-  maxHoursPerWeek: z.number().int().positive('Phải lớn hơn 0').optional()
+  maxHoursPerWeek: z
+    .number()
+    .int('Phải là số nguyên')
+    .min(4, 'Tối thiểu 4 giờ/tuần')
+    .max(168, 'Tối đa 168 giờ/tuần')
+    .optional()
 };
 
 /** Create: the backend requires an initial password (≥ 8 characters). */

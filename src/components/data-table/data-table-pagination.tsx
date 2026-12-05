@@ -26,11 +26,13 @@ import {
 interface DataTablePaginationProps<TData extends RowData> extends React.ComponentProps<'div'> {
   table: ReactTable<DataTableFeatures, TData, unknown>;
   pageSizeOptions?: number[];
+  totalRows?: number;
 }
 
 export function DataTablePagination<TData extends RowData>({
   table,
   pageSizeOptions = [10, 20, 30, 40, 50],
+  totalRows,
   className,
   ...props
 }: DataTablePaginationProps<TData>) {
@@ -51,6 +53,7 @@ export function DataTablePagination<TData extends RowData>({
           selectedRowCount={selectedRowCount}
           visibleSelectedRowCount={visibleSelectedRowCount}
           pageSizeOptions={pageSizeOptions}
+          totalRows={totalRows}
           className={className}
           {...props}
         />
@@ -68,6 +71,7 @@ interface DataTablePaginationContentProps<
   selectedRowCount: number;
   visibleSelectedRowCount: number;
   pageSizeOptions: number[];
+  totalRows?: number;
 }
 
 function DataTablePaginationContent<TData extends RowData>({
@@ -77,6 +81,7 @@ function DataTablePaginationContent<TData extends RowData>({
   selectedRowCount,
   visibleSelectedRowCount,
   pageSizeOptions,
+  totalRows,
   className,
   ...props
 }: DataTablePaginationContentProps<TData>) {
@@ -96,11 +101,20 @@ function DataTablePaginationContent<TData extends RowData>({
       {...props}
     >
       <div role='status' className='text-sm whitespace-nowrap text-muted-foreground'>
-        {selectedRowCount} {selectedRowCount === 1 ? 'row' : 'rows'} selected
-        {selectedRowCount > visibleSelectedRowCount
-          ? ` (${selectedRowCount - visibleSelectedRowCount} not shown)`
-          : ''}
-        .
+        {totalRows !== undefined ? (
+          <>
+            Tổng: <strong className='font-medium text-foreground'>{totalRows}</strong> dòng
+            {selectedRowCount > 0 ? ` · Đã chọn ${selectedRowCount} dòng` : ''}
+          </>
+        ) : (
+          <>
+            {selectedRowCount} {selectedRowCount === 1 ? 'row' : 'rows'} selected
+            {selectedRowCount > visibleSelectedRowCount
+              ? ` (${selectedRowCount - visibleSelectedRowCount} not shown)`
+              : ''}
+            .
+          </>
+        )}
       </div>
       <div className='flex items-center gap-2 sm:gap-6 lg:gap-8'>
         <div className='hidden items-center gap-2 sm:flex'>

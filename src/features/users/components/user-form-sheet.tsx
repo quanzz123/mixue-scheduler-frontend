@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { FieldGroup } from '@/components/ui/field';
 import { useAppForm } from '@/lib/form';
@@ -75,6 +75,17 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
 
   const isPending = createMutation.isPending || updateMutation.isPending;
 
+  useEffect(() => {
+    if (!open) return;
+    form.reset({
+      fullName: user?.fullName ?? '',
+      phone: user?.phone ?? '',
+      role: user?.role ?? 'PART_TIME',
+      maxHoursPerWeek: user?.maxHoursPerWeek ?? undefined,
+      password: ''
+    } as UserFormValues);
+  }, [open, user, form]);
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className='flex flex-col'>
@@ -137,6 +148,20 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
                     required
                     options={ROLE_OPTIONS}
                     placeholder='Chọn vai trò'
+                  />
+                )}
+              />
+
+              <form.AppField
+                name='maxHoursPerWeek'
+                children={(field) => (
+                  <field.TextField
+                    label='Số giờ tối đa / tuần'
+                    type='number'
+                    min={4}
+                    max={168}
+                    placeholder='24'
+                    description='Part-time: 20–24h, Trưởng ca: 48h (4–168h).'
                   />
                 )}
               />

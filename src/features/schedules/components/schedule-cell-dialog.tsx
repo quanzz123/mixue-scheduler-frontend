@@ -77,8 +77,10 @@ export function ScheduleCellDialog({
               const isDraftChecked = selectedDraftIds.includes(staff.userId);
               const checked = isPublished || isDraftChecked;
               const conflictStore = conflictStoreByUser.get(staff.userId);
-              const disabled = isPublished || Boolean(conflictStore);
               const isAvailable = availableUserIds.has(staff.userId);
+              const isUnavailablePartTime = staff.role === 'PART_TIME' && !isAvailable;
+              const disabled =
+                isPublished || Boolean(conflictStore) || (isUnavailablePartTime && !isDraftChecked);
 
               return (
                 <label
