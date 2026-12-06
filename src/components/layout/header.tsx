@@ -24,7 +24,6 @@ export default function Header() {
         <div className='hidden sm:block'>
           <ThemeSelector />
         </div>
-
       </div>
     </header>
   );
