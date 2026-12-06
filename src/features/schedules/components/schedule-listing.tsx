@@ -186,9 +186,7 @@ export default function ScheduleListing() {
         const draftPeople: CellAssignedPerson[] = draftIds.map((uid) => ({
           userId: uid,
           fullName:
-            storeStaffById.get(uid)?.fullName ??
-            systemStaffById.get(uid)?.fullName ??
-            'Nhân viên',
+            storeStaffById.get(uid)?.fullName ?? systemStaffById.get(uid)?.fullName ?? 'Nhân viên',
           status: 'DRAFT'
         }));
 
@@ -487,8 +485,7 @@ export default function ScheduleListing() {
           </div>
           <div className='flex flex-wrap gap-1.5'>
             {shortages.map((s) => {
-              const pLabel =
-                SCHEDULE_PERIODS.find((p) => p.key === s.period)?.label ?? s.period;
+              const pLabel = SCHEDULE_PERIODS.find((p) => p.key === s.period)?.label ?? s.period;
               return (
                 <Badge
                   key={`${s.storeId}|${s.workDate}|${s.period}`}
@@ -515,7 +512,10 @@ export default function ScheduleListing() {
               filled += pubCount + draftCount;
             }
           }
-          const denominator = store.id === activeStoreId ? totalPositionsActiveStore : days.length * 3 * store.staffPerShift;
+          const denominator =
+            store.id === activeStoreId
+              ? totalPositionsActiveStore
+              : days.length * 3 * store.staffPerShift;
           const pct = denominator > 0 ? Math.min(100, Math.round((filled / denominator) * 100)) : 0;
           const isSelected = store.id === activeStoreId;
           const isDirty = Boolean(editsByStore[store.id]);
@@ -612,7 +612,9 @@ export default function ScheduleListing() {
               2)
             : 2
         }
-        selectedDraftIds={activeStoreId && editingKey ? getDraftUserIds(activeStoreId, editingKey) : []}
+        selectedDraftIds={
+          activeStoreId && editingKey ? getDraftUserIds(activeStoreId, editingKey) : []
+        }
         publishedUserIds={
           new Set(
             (activeStoreId && editingKey

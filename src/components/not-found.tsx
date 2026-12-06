@@ -8,8 +8,8 @@ type NotFoundProps = {
 };
 
 export function NotFound({
-  title = "Something's missing",
-  description = "Sorry, the page you are looking for doesn't exist or has been moved."
+  title = 'Không tìm thấy trang',
+  description = 'Xin lỗi, trang bạn đang tìm không tồn tại hoặc đã bị di chuyển.'
 }: NotFoundProps) {
   const router = useRouter();
 
@@ -22,10 +22,10 @@ export function NotFound({
       <p>{description}</p>
       <div className='mt-8 flex justify-center gap-2'>
         <Button onClick={() => router.history.back()} variant='default' size='lg'>
-          Go back
+          Quay lại
         </Button>
         <Button onClick={() => router.navigate({ to: '/' })} variant='ghost' size='lg'>
-          Back to Home
+          Trang chủ
         </Button>
       </div>
     </div>

@@ -63,7 +63,9 @@ export default function AppSidebar() {
               </div>
               <div className='grid flex-1 text-left text-sm leading-tight'>
                 <span className='truncate font-medium'>Mixue Scheduler</span>
-                <span className='truncate text-xs text-muted-foreground'>Quản lý lịch làm việc</span>
+                <span className='truncate text-xs text-muted-foreground'>
+                  Quản lý lịch làm việc
+                </span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -292,13 +294,6 @@ function NavUser() {
               <DropdownMenuLabel className='flex items-center gap-2 px-1.5 py-1.5 font-normal text-foreground'>
                 {userInfo}
               </DropdownMenuLabel>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem onClick={() => router.navigate({ to: '/notifications' })}>
-                <Icons.notification />
-                Notifications
-              </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>

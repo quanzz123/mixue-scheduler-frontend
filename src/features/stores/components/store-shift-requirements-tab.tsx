@@ -135,8 +135,8 @@ export function StoreShiftRequirementsTab({ store }: { store: Store }) {
       <div className='flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground'>
         <div className='flex flex-wrap items-center gap-3'>
           <span>
-            Mặc định của cửa hàng: <strong className='text-foreground'>{store.staffPerShift}</strong>{' '}
-            nhân sự / ca
+            Mặc định của cửa hàng:{' '}
+            <strong className='text-foreground'>{store.staffPerShift}</strong> nhân sự / ca
           </span>
           {isEditing ? (
             <span className='text-muted-foreground'>
