@@ -1,0 +1,13 @@
+services:
+  fe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mixue-fe-prod
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - '${FE_PORT:-3001}:3000'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
