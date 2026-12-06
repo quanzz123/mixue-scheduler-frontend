@@ -2,7 +2,6 @@ import { noop } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import PageContainer from '@/components/layout/page-container';
 import UserListingPage from '@/features/users/components/user-listing';
-import { usersInfoContent } from '@/features/users/info-content';
 import { UserFormSheetTrigger } from '@/features/users/components/user-form-sheet';
 import { getUserFiltersFromSearch } from '@/features/users/components/users-table/search-params';
 import { usersQueryOptions } from '@/features/users/api/queries';
@@ -22,7 +21,6 @@ function UsersPage() {
     <PageContainer
       pageTitle='Nhân viên'
       pageDescription='Quản lí nhân viên'
-      infoContent={usersInfoContent}
       pageHeaderAction={<UserFormSheetTrigger />}
     >
       <UserListingPage />

@@ -89,9 +89,6 @@ export function AvailabilityToolbar({
             Chưa nộp: <b>{pendingCount} nhân viên</b>
           </span>
         </div>
-        <Button variant='outline' size='sm' onClick={onCopyLastWeek}>
-          Sao chép từ tuần trước
-        </Button>
       </div>
     </div>
   );

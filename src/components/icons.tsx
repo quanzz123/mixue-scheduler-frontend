@@ -11,6 +11,7 @@ import {
   IconBrightness,
   IconBuildingStore,
   IconCalendar,
+  IconCalendarTime,
   IconCheck,
   IconChecks,
   IconChevronDown,
@@ -27,7 +28,6 @@ import {
   IconClipboardText,
   IconClock,
   IconCode,
-  IconCommand,
   IconCreditCard,
   IconDeviceLaptop,
   IconDots,
@@ -146,7 +146,7 @@ export const Icons = {
   // Brand
   github: IconBrandGithub,
   twitter: IconBrandTwitter,
-  logo: IconCommand,
+  logo: IconCalendarTime,
 
   // Communication
   chat: IconMessage,
