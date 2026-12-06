@@ -36,8 +36,8 @@ export function AutoGenerateStoresDialog({
         <DialogHeader>
           <DialogTitle>Tự động xếp lịch nhiều cửa hàng</DialogTitle>
           <DialogDescription>
-            Chọn các cửa hàng cần gợi ý xếp lịch cho tuần {weekLabel}. Kết quả chỉ hiển thị bản
-            nháp để bạn kiểm tra trước khi lưu.
+            Chọn các cửa hàng cần gợi ý xếp lịch cho tuần {weekLabel}. Kết quả chỉ hiển thị bản nháp
+            để bạn kiểm tra trước khi lưu.
           </DialogDescription>
         </DialogHeader>
         {open ? (

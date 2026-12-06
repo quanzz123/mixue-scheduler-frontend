@@ -57,7 +57,7 @@ export const navGroups: NavGroup[] = [
         shortcut: ['u', 'u'],
         isActive: false,
         items: []
-      },
+      }
       // {
       //   title: 'Kanban',
       //   url: '/kanban',

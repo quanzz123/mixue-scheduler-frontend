@@ -6,33 +6,21 @@
  * It is used to build absolute URLs for og:image / twitter:image and the sitemap.
  */
 export const siteConfig = {
-  name: 'TanStack Start Dashboard',
-  // Canonical production URL — change this to your deployed domain.
-  url: 'https://tanstack-start-dashboard.kiranism.dev',
+  name: 'Mixue Scheduler',
+  // Canonical production URL — change this to your deployed Vercel/custom domain.
+  url: 'https://cms.qdevdc.click/',
   description:
-    'Free, open-source (MIT) admin dashboard starter built with TanStack Start, shadcn/ui on Base UI primitives, Tailwind CSS v4, and TypeScript. Production-ready features: type-safe file-based routing, React Query data tables, TanStack Form + Zod, charts, a Kanban board, a chat UI, and a notification center.',
+    'Hệ thống quản lý lịch làm việc, ca làm, đăng ký lịch rảnh và điều phối nhân sự cho chuỗi cửa hàng Mixue.',
   // Path (relative to the site root) of the Open Graph / Twitter share image.
   ogImage: '/tanstack-dashboard.png',
   keywords: [
-    'TanStack Start',
-    'TanStack Router',
-    'TanStack Query',
-    'admin dashboard',
-    'dashboard template',
-    'React admin dashboard',
-    'shadcn/ui',
-    'Base UI',
-    'Tailwind CSS',
-    'React',
-    'TypeScript',
-    'admin panel',
-    'starter template',
-    'SaaS boilerplate'
-  ],
-  links: {
-    github: 'https://github.com/Kiranism/tanstack-start-dashboard',
-    demo: 'https://dub.sh/tanstack-start-dashboard'
-  }
+    'Mixue Scheduler',
+    'Quản lý ca làm',
+    'Lịch làm việc',
+    'Lịch rảnh nhân viên',
+    'Quản lý cửa hàng',
+    'Mixue'
+  ]
 } as const;
 
 export type SiteConfig = typeof siteConfig;

@@ -56,7 +56,7 @@ export function SchedulesMatrix({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className='sticky left-0 z-10 w-[108px] min-w-[108px] bg-card text-center text-xs uppercase tracking-wider sm:w-[125px] sm:min-w-[125px]'>
+              <TableHead className='sticky left-0 z-10 w-[108px] min-w-[108px] bg-card text-center text-xs tracking-wider uppercase sm:w-[125px] sm:min-w-[125px]'>
                 Ca
               </TableHead>
               {days.map((day) => (
@@ -108,8 +108,7 @@ export function SchedulesMatrix({
                           'flex min-h-[112px] cursor-pointer flex-col gap-2 rounded-md border p-2 transition-colors',
                           isFull &&
                             'border-emerald-500/50 bg-emerald-500/15 hover:bg-emerald-500/20',
-                          isPartial &&
-                            'border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/20',
+                          isPartial && 'border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/20',
                           !isFull &&
                             !isPartial &&
                             'border-red-500/40 bg-red-500/15 hover:bg-red-500/20'

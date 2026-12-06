@@ -63,7 +63,9 @@ export default function AppSidebar() {
               </div>
               <div className='grid flex-1 text-left text-sm leading-tight'>
                 <span className='truncate font-medium'>Mixue Scheduler</span>
-                <span className='truncate text-xs text-muted-foreground'>Quản lý lịch làm việc</span>
+                <span className='truncate text-xs text-muted-foreground'>
+                  Quản lý lịch làm việc
+                </span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
