@@ -7,7 +7,7 @@ import { UserFormSheetTrigger } from '@/features/users/components/user-form-shee
 import { getUserFiltersFromSearch } from '@/features/users/components/users-table/search-params';
 import { usersQueryOptions } from '@/features/users/api/queries';
 
-export const Route = createFileRoute('/dashboard/users')({
+export const Route = createFileRoute('/_dashboard/users')({
   head: () => ({ meta: [{ title: 'Dashboard: Users' }] }),
   loaderDeps: ({ search }) => search,
   loader: ({ context: { queryClient }, deps }) => {

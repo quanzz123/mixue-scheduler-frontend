@@ -12,7 +12,7 @@ export const navGroups: NavGroup[] = [
     items: [
       // {
       //   title: 'Dashboard',
-      //   url: '/dashboard/overview',
+      //   url: '/overview',
       //   icon: 'dashboard',
       //   isActive: false,
       //   shortcut: ['d', 'd'],
@@ -20,7 +20,7 @@ export const navGroups: NavGroup[] = [
       // },
       // {
       //   title: 'Product',
-      //   url: '/dashboard/product',
+      //   url: '/product',
       //   icon: 'product',
       //   shortcut: ['p', 'p'],
       //   isActive: false,
@@ -28,7 +28,7 @@ export const navGroups: NavGroup[] = [
       // },
       {
         title: 'Cửa hàng',
-        url: '/dashboard/stores',
+        url: '/stores',
         icon: 'store',
         shortcut: ['s', 's'],
         isActive: false,
@@ -36,7 +36,7 @@ export const navGroups: NavGroup[] = [
       },
       {
         title: 'Lịch rảnh',
-        url: '/dashboard/availabilities',
+        url: '/availabilities',
         icon: 'calendar',
         shortcut: ['a', 'a'],
         isActive: false,
@@ -44,7 +44,7 @@ export const navGroups: NavGroup[] = [
       },
       {
         title: 'Xếp lịch',
-        url: '/dashboard/schedules',
+        url: '/schedules',
         icon: 'calendar',
         shortcut: ['l', 'l'],
         isActive: false,
@@ -52,7 +52,7 @@ export const navGroups: NavGroup[] = [
       },
       {
         title: 'Nhân viên',
-        url: '/dashboard/users',
+        url: '/users',
         icon: 'teams',
         shortcut: ['u', 'u'],
         isActive: false,
@@ -60,7 +60,7 @@ export const navGroups: NavGroup[] = [
       },
       // {
       //   title: 'Kanban',
-      //   url: '/dashboard/kanban',
+      //   url: '/kanban',
       //   icon: 'kanban',
       //   shortcut: ['k', 'k'],
       //   isActive: false,
@@ -68,7 +68,7 @@ export const navGroups: NavGroup[] = [
       // },
       // {
       //   title: 'Chat',
-      //   url: '/dashboard/chat',
+      //   url: '/chat',
       //   icon: 'chat',
       //   shortcut: ['c', 'c'],
       //   isActive: false,
@@ -76,7 +76,7 @@ export const navGroups: NavGroup[] = [
       // },
       // {
       //   title: 'AI Chat',
-      //   url: '/dashboard/ai-chat',
+      //   url: '/ai-chat',
       //   icon: 'sparkles',
       //   shortcut: ['a', 'a'],
       //   isActive: false,
@@ -95,37 +95,37 @@ export const navGroups: NavGroup[] = [
   //       items: [
   //         {
   //           title: 'Basic Form',
-  //           url: '/dashboard/forms/basic',
+  //           url: '/forms/basic',
   //           icon: 'forms',
   //           shortcut: ['f', 'f']
   //         },
   //         {
   //           title: 'Multi-Step Form',
-  //           url: '/dashboard/forms/multi-step',
+  //           url: '/forms/multi-step',
   //           icon: 'forms'
   //         },
   //         {
   //           title: 'Sheet & Dialog',
-  //           url: '/dashboard/forms/sheet-form',
+  //           url: '/forms/sheet-form',
   //           icon: 'forms'
   //         },
   //         {
   //           title: 'Advanced Patterns',
-  //           url: '/dashboard/forms/advanced',
+  //           url: '/forms/advanced',
   //           icon: 'forms'
   //         }
   //       ]
   //     },
   //     {
   //       title: 'React Query',
-  //       url: '/dashboard/react-query',
+  //       url: '/react-query',
   //       icon: 'code',
   //       isActive: false,
   //       items: []
   //     },
   //     {
   //       title: 'Icons',
-  //       url: '/dashboard/elements/icons',
+  //       url: '/elements/icons',
   //       icon: 'palette',
   //       isActive: false,
   //       items: []
@@ -143,7 +143,7 @@ export const navGroups: NavGroup[] = [
   //       items: [
   //         {
   //           title: 'Notifications',
-  //           url: '/dashboard/notifications',
+  //           url: '/notifications',
   //           icon: 'notification',
   //           shortcut: ['n', 'n']
   //         }

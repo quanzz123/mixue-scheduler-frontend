@@ -1,4 +1,4 @@
-import { Icons } from '@/components/icons';
+﻿import { Icons } from '@/components/icons';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import { NotificationCard } from '@/components/ui/notification-card';
@@ -7,11 +7,11 @@ import { useHydrated, useRouter } from '@tanstack/react-router';
 import { useNotificationStore } from '../utils/store';
 
 const actionRoutes: Record<string, string> = {
-  view: '/dashboard/overview',
-  'view-product': '/dashboard/product',
-  billing: '/dashboard/overview',
-  open: '/dashboard/kanban',
-  'open-chat': '/dashboard/chat'
+  view: '/overview',
+  'view-product': '/product',
+  billing: '/overview',
+  open: '/kanban',
+  'open-chat': '/chat'
 };
 
 export default function NotificationsPage() {

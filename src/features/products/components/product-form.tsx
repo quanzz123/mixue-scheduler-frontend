@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+﻿import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { FieldGroup } from '@/components/ui/field';
 import { useAppForm } from '@/lib/form';
@@ -50,7 +50,7 @@ export default function ProductForm({
           {
             onSuccess: () => {
               toast.success('Product updated successfully');
-              router.navigate({ to: '/dashboard/product' });
+              router.navigate({ to: '/product' });
             },
             onError: () => {
               toast.error('Failed to update product');
@@ -61,7 +61,7 @@ export default function ProductForm({
         createMutation.mutate(payload, {
           onSuccess: () => {
             toast.success('Product created successfully');
-            router.navigate({ to: '/dashboard/product' });
+            router.navigate({ to: '/product' });
           },
           onError: () => {
             toast.error('Failed to create product');

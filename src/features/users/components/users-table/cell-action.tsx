@@ -27,7 +27,7 @@ export function CellAction({ data }: CellActionProps) {
   const [editOpen, setEditOpen] = useState(false);
   const [activeOpen, setActiveOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
-  const { user: currentUser } = useRouteContext({ from: '/dashboard' });
+  const { user: currentUser } = useRouteContext({ from: '/_dashboard' });
   // The backend refuses to let an admin lock their own account.
   const isSelf = currentUser.id === data.id;
 

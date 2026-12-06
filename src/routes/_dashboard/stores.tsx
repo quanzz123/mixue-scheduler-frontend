@@ -6,7 +6,7 @@ import { StoreFormSheetTrigger } from '@/features/stores/components/store-form-s
 import StoreListingPage from '@/features/stores/components/store-listing';
 import { getStoreFiltersFromSearch } from '@/features/stores/components/stores-table/search-params';
 
-export const Route = createFileRoute('/dashboard/stores')({
+export const Route = createFileRoute('/_dashboard/stores')({
   head: () => ({ meta: [{ title: 'Dashboard: Cửa hàng' }] }),
   loaderDeps: ({ search }) => search,
   loader: ({ context: { queryClient }, deps }) => {

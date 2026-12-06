@@ -56,7 +56,7 @@ export default function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton
               size='lg'
-              render={<Link to='/dashboard/schedules' aria-label='Mixue Scheduler' />}
+              render={<Link to='/schedules' aria-label='Mixue Scheduler' />}
             >
               <div className='flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground'>
                 <Icons.logo className='size-4' />
@@ -245,7 +245,7 @@ function NavMainItem({ item, pathname }: { item: NavItem; pathname: string }) {
 }
 
 function NavUser() {
-  const { user } = useRouteContext({ from: '/dashboard' });
+  const { user } = useRouteContext({ from: '/_dashboard' });
   const signOut = useSignOut();
   const router = useRouter();
   const { isMobile, state } = useSidebar();
@@ -295,7 +295,7 @@ function NavUser() {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem onClick={() => router.navigate({ to: '/dashboard/notifications' })}>
+              <DropdownMenuItem onClick={() => router.navigate({ to: '/notifications' })}>
                 <Icons.notification />
                 Notifications
               </DropdownMenuItem>

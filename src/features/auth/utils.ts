@@ -1,4 +1,4 @@
-const DEFAULT_REDIRECT = '/dashboard/overview';
+const DEFAULT_REDIRECT = '/schedules';
 
 /**
  * The post-sign-in destination from the `redirect` search param, limited to

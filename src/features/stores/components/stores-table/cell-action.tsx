@@ -22,7 +22,7 @@ export function CellAction({ data }: { data: Store }) {
   const [editOpen, setEditOpen] = useState(false);
   const [staffOpen, setStaffOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const { user } = useRouteContext({ from: '/dashboard' });
+  const { user } = useRouteContext({ from: '/_dashboard' });
   const deleteMutation = useMutation(deleteStoreMutation);
 
   // Only admins can manage stores and their staff.

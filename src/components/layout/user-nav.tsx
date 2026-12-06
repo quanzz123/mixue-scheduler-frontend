@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+﻿import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +13,7 @@ import { useRouteContext } from '@tanstack/react-router';
 import { useSignOut } from '@/features/auth/hooks/use-sign-out';
 
 export function UserNav() {
-  const { user } = useRouteContext({ from: '/dashboard' });
+  const { user } = useRouteContext({ from: '/_dashboard' });
   const signOut = useSignOut();
 
   return (

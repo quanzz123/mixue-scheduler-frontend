@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import PageContainer from '@/components/layout/page-container';
 import ScheduleListing from '@/features/schedules/components/schedule-listing';
 
-export const Route = createFileRoute('/dashboard/schedules')({
+export const Route = createFileRoute('/_dashboard/schedules')({
   head: () => ({ meta: [{ title: 'Dashboard: Xếp lịch làm việc' }] }),
   component: SchedulesPage
 });

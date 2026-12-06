@@ -1,8 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router';
+﻿import { createFileRoute } from '@tanstack/react-router';
 import PageContainer from '@/components/layout/page-container';
 import SheetFormDemo from '@/features/forms/components/sheet-form-demo';
 
-export const Route = createFileRoute('/dashboard/forms/sheet-form')({
+export const Route = createFileRoute('/_dashboard/forms/sheet-form')({
   head: () => ({ meta: [{ title: 'Dashboard: Sheet Form' }] }),
   component: () => (
     <PageContainer
