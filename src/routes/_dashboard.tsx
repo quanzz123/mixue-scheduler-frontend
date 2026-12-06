@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
+﻿import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 import CommandPalette from '@/components/command-palette';
 import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
@@ -7,7 +7,7 @@ import { InfobarProvider } from '@/components/ui/infobar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import type { CSSProperties } from 'react';
 
-export const Route = createFileRoute('/dashboard')({
+export const Route = createFileRoute('/_dashboard')({
   // Guard every /dashboard route. Returning the user narrows it to non-null
   // for child routes (`Route.useRouteContext()`).
   beforeLoad: ({ context, location }) => {

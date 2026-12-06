@@ -1,10 +1,10 @@
-import { createFileRoute, notFound } from '@tanstack/react-router';
+﻿import { createFileRoute, notFound } from '@tanstack/react-router';
 import { NotFound } from '@/components/not-found';
 import PageContainer from '@/components/layout/page-container';
 import ProductViewPage from '@/features/products/components/product-view-page';
 import { productByIdOptions } from '@/features/products/api/queries';
 
-export const Route = createFileRoute('/dashboard/product/$productId')({
+export const Route = createFileRoute('/_dashboard/product/$productId')({
   head: () => ({ meta: [{ title: 'Dashboard : Product View' }] }),
   loader: async ({ context: { queryClient }, params }) => {
     if (params.productId === 'new') return;

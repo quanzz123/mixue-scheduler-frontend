@@ -1,4 +1,4 @@
-import { siteConfig } from '@/config/site';
+﻿import { siteConfig } from '@/config/site';
 
 export interface SeoArgs {
   /** Page title. Falls back to the site name. */
@@ -7,9 +7,9 @@ export interface SeoArgs {
   description?: string;
   /** Comma-separated keywords. Falls back to the site keywords. */
   keywords?: string;
-  /** Share image — an absolute URL or a path relative to the site root. */
+  /** Share image â€” an absolute URL or a path relative to the site root. */
   image?: string;
-  /** Path of the current page (e.g. `/about`) — used for og:url. */
+  /** Path of the current page (e.g. `/about`) â€” used for og:url. */
   path?: string;
   /** Emit `noindex, nofollow` for private/app pages (e.g. the dashboard). */
   noindex?: boolean;
@@ -27,7 +27,7 @@ function absoluteUrl(pathOrUrl: string) {
  * standard SEO + Open Graph + Twitter Card tags.
  *
  * Usage in a route:
- *   head: () => ({ meta: seo({ title: 'Products', path: '/dashboard/product' }) })
+ *   head: () => ({ meta: seo({ title: 'Products', path: '/product' }) })
  */
 export function seo({ title, description, keywords, image, path, noindex }: SeoArgs = {}) {
   const metaTitle = title ?? siteConfig.name;
@@ -55,7 +55,7 @@ export function seo({ title, description, keywords, image, path, noindex }: SeoA
     { name: 'twitter:description', content: metaDescription },
     { name: 'twitter:image', content: metaImage },
 
-    // Only emit robots when hiding a page — absence means indexable.
+    // Only emit robots when hiding a page â€” absence means indexable.
     ...(noindex ? [{ name: 'robots', content: 'noindex, nofollow' }] : [])
   ];
 }

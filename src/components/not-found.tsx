@@ -24,7 +24,7 @@ export function NotFound({
         <Button onClick={() => router.history.back()} variant='default' size='lg'>
           Go back
         </Button>
-        <Button onClick={() => router.navigate({ to: '/dashboard' })} variant='ghost' size='lg'>
+        <Button onClick={() => router.navigate({ to: '/' })} variant='ghost' size='lg'>
           Back to Home
         </Button>
       </div>

@@ -1,4 +1,4 @@
-import { noop } from '@tanstack/react-query';
+﻿import { noop } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import PageContainer from '@/components/layout/page-container';
 import { buttonVariants } from '@/components/ui/button';
@@ -9,7 +9,7 @@ import { productInfoContent } from '@/config/infoconfig';
 import { getProductFiltersFromSearch } from '@/features/products/components/product-tables/search-params';
 import { productsQueryOptions } from '@/features/products/api/queries';
 
-export const Route = createFileRoute('/dashboard/product/')({
+export const Route = createFileRoute('/_dashboard/product/')({
   head: () => ({ meta: [{ title: 'Dashboard: Products' }] }),
   loaderDeps: ({ search }) => search,
   loader: ({ context: { queryClient }, deps }) => {
@@ -27,7 +27,7 @@ function ProductPage() {
       infoContent={productInfoContent}
       pageHeaderAction={
         <Link
-          to='/dashboard/product/$productId'
+          to='/product/$productId'
           params={{ productId: 'new' }}
           className={cn(buttonVariants(), 'text-xs md:text-sm')}
         >

@@ -149,7 +149,7 @@ export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProp
 
 export function StoreFormSheetTrigger() {
   const [open, setOpen] = useState(false);
-  const { user } = useRouteContext({ from: '/dashboard' });
+  const { user } = useRouteContext({ from: '/_dashboard' });
 
   // Only admins can create stores.
   if (user.role !== 'ADMIN') return null;

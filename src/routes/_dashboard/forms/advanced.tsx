@@ -1,8 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router';
+﻿import { createFileRoute } from '@tanstack/react-router';
 import PageContainer from '@/components/layout/page-container';
 import AdvancedFormPatterns from '@/features/forms/components/advanced-form-patterns';
 
-export const Route = createFileRoute('/dashboard/forms/advanced')({
+export const Route = createFileRoute('/_dashboard/forms/advanced')({
   head: () => ({ meta: [{ title: 'Dashboard: Advanced Form Patterns' }] }),
   component: () => (
     <PageContainer

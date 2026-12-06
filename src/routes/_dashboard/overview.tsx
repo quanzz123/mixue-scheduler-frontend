@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+﻿import { createFileRoute } from '@tanstack/react-router';
 import PageContainer from '@/components/layout/page-container';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -15,7 +15,7 @@ import { RecentSales } from '@/features/overview/components/recent-sales';
 import { AreaGraph } from '@/features/overview/components/area-graph';
 import { PieGraph } from '@/features/overview/components/pie-graph';
 
-export const Route = createFileRoute('/dashboard/overview')({
+export const Route = createFileRoute('/_dashboard/overview')({
   head: () => ({
     meta: [{ title: 'Dashboard: Overview' }]
   }),
@@ -27,7 +27,7 @@ function OverviewPage() {
     <PageContainer>
       <div className='flex flex-1 flex-col space-y-2'>
         <div className='flex items-center justify-between'>
-          <h2 className='text-2xl font-bold tracking-tight'>Hi, Welcome back 👋</h2>
+          <h2 className='text-2xl font-bold tracking-tight'>Hi, Welcome back ðŸ‘‹</h2>
         </div>
         <div className='grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs md:grid-cols-2 lg:grid-cols-4 dark:*:data-[slot=card]:bg-card'>
           <Card className='@container/card'>

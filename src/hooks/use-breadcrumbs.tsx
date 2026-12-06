@@ -7,27 +7,25 @@ type BreadcrumbItem = {
 };
 
 const routeMapping: Record<string, BreadcrumbItem[]> = {
-  '/dashboard': [{ title: 'Trang chủ', link: '/dashboard/schedules' }],
-  '/dashboard/stores': [
-    { title: 'Trang chủ', link: '/dashboard/schedules' },
-    { title: 'Cửa hàng', link: '/dashboard/stores' }
+  '/stores': [
+    { title: 'Trang chủ', link: '/schedules' },
+    { title: 'Cửa hàng', link: '/stores' }
   ],
-  '/dashboard/availabilities': [
-    { title: 'Trang chủ', link: '/dashboard/schedules' },
-    { title: 'Lịch rảnh', link: '/dashboard/availabilities' }
+  '/availabilities': [
+    { title: 'Trang chủ', link: '/schedules' },
+    { title: 'Lịch rảnh', link: '/availabilities' }
   ],
-  '/dashboard/schedules': [
-    { title: 'Trang chủ', link: '/dashboard/schedules' },
-    { title: 'Xếp lịch', link: '/dashboard/schedules' }
+  '/schedules': [
+    { title: 'Trang chủ', link: '/schedules' },
+    { title: 'Xếp lịch', link: '/schedules' }
   ],
-  '/dashboard/users': [
-    { title: 'Trang chủ', link: '/dashboard/schedules' },
-    { title: 'Nhân viên', link: '/dashboard/users' }
+  '/users': [
+    { title: 'Trang chủ', link: '/schedules' },
+    { title: 'Nhân viên', link: '/users' }
   ]
 };
 
 const segmentLabels: Record<string, string> = {
-  dashboard: 'Trang chủ',
   stores: 'Cửa hàng',
   availabilities: 'Lịch rảnh',
   schedules: 'Xếp lịch',
