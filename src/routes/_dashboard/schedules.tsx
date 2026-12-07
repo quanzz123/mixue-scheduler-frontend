@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import PageContainer from '@/components/layout/page-container';
 import ScheduleListing from '@/features/schedules/components/schedule-listing';
 
@@ -8,10 +9,12 @@ export const Route = createFileRoute('/_dashboard/schedules')({
 });
 
 function SchedulesPage() {
+  const { t } = useTranslation();
+
   return (
     <PageContainer
-      pageTitle='Xếp lịch làm việc nhiều cửa hàng'
-      pageDescription='Sắp xếp, kiểm tra định mức và công bố lịch làm việc theo tuần'
+      pageTitle={t('routes.schedules.title')}
+      pageDescription={t('routes.schedules.description')}
     >
       <ScheduleListing />
     </PageContainer>

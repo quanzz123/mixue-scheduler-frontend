@@ -4,6 +4,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { useRouter } from '@tanstack/react-router';
 import { useHotkey, useHotkeys, type HotkeySequence } from '@tanstack/react-hotkeys';
 import { useTheme } from 'next-themes';
+import { useTranslation } from 'react-i18next';
 import { Kbd } from '@/components/ui/kbd';
 import { navGroups } from '@/config/nav-config';
 import { useFilteredNavGroups } from '@/hooks/use-nav';
@@ -54,6 +55,7 @@ export default function CommandPalette({ children }: { children: React.ReactNode
   const [open, setOpen] = React.useState(false);
   const toggle = React.useCallback(() => setOpen((prev) => !prev), []);
 
+  const { t } = useTranslation();
   const { resolvedTheme, setTheme } = useTheme();
   const filteredGroups = useFilteredNavGroups(navGroups);
 
@@ -63,27 +65,31 @@ export default function CommandPalette({ children }: { children: React.ReactNode
     const navActions = filteredGroups
       .flatMap((group) => group.items)
       .flatMap((navItem) => {
+        const navTitle = t(navItem.title);
         const baseAction: PaletteAction[] =
           navItem.url !== '#'
             ? [
                 {
                   id: `${navItem.title.toLowerCase()}Action`,
-                  name: navItem.title,
+                  name: navTitle,
                   shortcut: navItem.shortcut,
                   section: 'Navigation',
-                  subtitle: `Go to ${navItem.title}`,
+                  subtitle: navTitle,
                   perform: () => navigateTo(navItem.url)
                 }
               ]
             : [];
-        const childActions = (navItem.items ?? []).map((childItem) => ({
-          id: `${childItem.title.toLowerCase()}Action`,
-          name: childItem.title,
-          shortcut: childItem.shortcut,
-          section: navItem.title,
-          subtitle: `Go to ${childItem.title}`,
-          perform: () => navigateTo(childItem.url)
-        }));
+        const childActions = (navItem.items ?? []).map((childItem) => {
+          const childTitle = t(childItem.title);
+          return {
+            id: `${childItem.title.toLowerCase()}Action`,
+            name: childTitle,
+            shortcut: childItem.shortcut,
+            section: navTitle,
+            subtitle: childTitle,
+            perform: () => navigateTo(childItem.url)
+          };
+        });
         return [...baseAction, ...childActions];
       });
 
@@ -116,7 +122,7 @@ export default function CommandPalette({ children }: { children: React.ReactNode
       ),
       ...themeActions
     ];
-  }, [router, filteredGroups, resolvedTheme, setTheme]);
+  }, [router, filteredGroups, resolvedTheme, setTheme, t]);
 
   const groups = React.useMemo<PaletteGroup[]>(() => {
     const map = new Map<string, PaletteAction[]>();

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import {
   DataTableDetailGrid,
   DataTableDetailItem
@@ -15,12 +16,16 @@ function formatDate(value?: string) {
 
 /** Content of an expanded store row: store info and its staff, in two tabs. */
 export function StoreDetail({ store }: { store: Store }) {
+  const { t } = useTranslation();
+
   return (
     <Tabs defaultValue='info'>
       <TabsList>
-        <TabsTrigger value='info'>Thông tin</TabsTrigger>
-        <TabsTrigger value='staff'>Nhân viên ({store.staffCount})</TabsTrigger>
-        <TabsTrigger value='shift-requirements'>Định mức ca</TabsTrigger>
+        <TabsTrigger value='info'>{t('stores.tabs.info')}</TabsTrigger>
+        <TabsTrigger value='staff'>
+          {t('stores.tabs.staff', { count: store.staffCount })}
+        </TabsTrigger>
+        <TabsTrigger value='shift-requirements'>{t('stores.tabs.shiftRequirements')}</TabsTrigger>
       </TabsList>
       <TabsContent value='info' className='pt-4'>
         <StoreInfoTab store={store} />
@@ -37,16 +42,24 @@ export function StoreDetail({ store }: { store: Store }) {
 }
 
 function StoreInfoTab({ store }: { store: Store }) {
+  const { t } = useTranslation();
+
   return (
     <DataTableDetailGrid>
-      <DataTableDetailItem label='Tên cửa hàng'>{store.name}</DataTableDetailItem>
-      <DataTableDetailItem label='Nhân sự / ca'>{store.staffPerShift}</DataTableDetailItem>
-      <DataTableDetailItem label='Tổng nhân viên'>{store.staffCount}</DataTableDetailItem>
-      <DataTableDetailItem label='Ngày tạo'>{formatDate(store.createdAt)}</DataTableDetailItem>
-      <DataTableDetailItem label='Địa chỉ' fullWidth>
+      <DataTableDetailItem label={t('stores.fields.name')}>{store.name}</DataTableDetailItem>
+      <DataTableDetailItem label={t('stores.fields.staffPerShift')}>
+        {store.staffPerShift}
+      </DataTableDetailItem>
+      <DataTableDetailItem label={t('stores.fields.staffCount')}>
+        {store.staffCount}
+      </DataTableDetailItem>
+      <DataTableDetailItem label={t('stores.fields.createdAt')}>
+        {formatDate(store.createdAt)}
+      </DataTableDetailItem>
+      <DataTableDetailItem label={t('stores.fields.address')} fullWidth>
         {store.address}
       </DataTableDetailItem>
-      <DataTableDetailItem label='Cập nhật lần cuối'>
+      <DataTableDetailItem label={t('stores.fields.updatedAt')}>
         {formatDate(store.updatedAt)}
       </DataTableDetailItem>
     </DataTableDetailGrid>

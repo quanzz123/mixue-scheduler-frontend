@@ -1,8 +1,8 @@
+import { useTranslation } from 'react-i18next';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { NativeSelect } from '@/components/ui/native-select';
-import { ROLE_LABELS } from '@/lib/roles';
 import type { Role, StoreStaffFilters } from '../api/types';
 
 /** Raw toolbar state; each select holds '' for "all". */
@@ -39,6 +39,8 @@ export function StoreStaffToolbar({
   onReset,
   isFiltering
 }: StoreStaffToolbarProps) {
+  const { t } = useTranslation();
+
   // One row: the search box takes the free space, the rest keep their size (scrolls when narrow).
   return (
     <div className='flex items-center gap-2 overflow-x-auto [&>*]:shrink-0'>
@@ -47,41 +49,41 @@ export function StoreStaffToolbar({
         <Input
           value={state.search}
           onChange={(e) => onChange('search', e.target.value)}
-          placeholder='Tìm theo tên hoặc SĐT...'
-          aria-label='Tìm nhân viên'
+          placeholder={t('stores.staffTab.searchPlaceholder')}
+          aria-label={t('stores.staffTab.searchAria')}
           className='pl-8'
         />
       </div>
       <NativeSelect
-        aria-label='Lọc theo vai trò'
+        aria-label={t('stores.staffTab.columns.role')}
         value={state.role}
         onChange={(e) => onChange('role', e.target.value as ToolbarState['role'])}
       >
-        <option value=''>Tất cả vai trò</option>
-        <option value='SHIFT_LEADER'>{ROLE_LABELS.SHIFT_LEADER}</option>
-        <option value='PART_TIME'>{ROLE_LABELS.PART_TIME}</option>
+        <option value=''>{t('stores.staffTab.allRoles')}</option>
+        <option value='SHIFT_LEADER'>{t('roles.SHIFT_LEADER')}</option>
+        <option value='PART_TIME'>{t('roles.PART_TIME')}</option>
       </NativeSelect>
       <NativeSelect
-        aria-label='Lọc theo trạng thái'
+        aria-label={t('stores.staffTab.columns.status')}
         value={state.status}
         onChange={(e) => onChange('status', e.target.value as ToolbarState['status'])}
       >
-        <option value=''>Tất cả trạng thái</option>
-        <option value='active'>Hoạt động</option>
-        <option value='inactive'>Đã khóa</option>
+        <option value=''>{t('stores.staffTab.allStatuses')}</option>
+        <option value='active'>{t('stores.staffTab.active')}</option>
+        <option value='inactive'>{t('stores.staffTab.inactive')}</option>
       </NativeSelect>
       <NativeSelect
-        aria-label='Lọc theo quán chính'
+        aria-label={t('stores.staffTab.columns.primary')}
         value={state.primary}
         onChange={(e) => onChange('primary', e.target.value as ToolbarState['primary'])}
       >
-        <option value=''>Tất cả cửa hàng</option>
-        <option value='primary'>Quán chính</option>
-        <option value='other'>Không phải quán chính</option>
+        <option value=''>{t('stores.staffTab.allStores')}</option>
+        <option value='primary'>{t('stores.staffTab.primaryStore')}</option>
+        <option value='other'>{t('stores.staffTab.otherStore')}</option>
       </NativeSelect>
       {isFiltering ? (
         <Button variant='ghost' size='sm' onClick={onReset}>
-          <Icons.close className='mr-1 h-4 w-4' /> Xóa bộ lọc
+          <Icons.close className='mr-1 h-4 w-4' /> {t('actions.clearFilters')}
         </Button>
       ) : null}
     </div>

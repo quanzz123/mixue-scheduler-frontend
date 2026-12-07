@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Icons } from '@/components/icons';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
@@ -29,9 +30,10 @@ export function AvailabilityStaffRow({
   onSelectChange,
   onToggleSlot
 }: AvailabilityStaffRowProps) {
+  const { t } = useTranslation();
   const submitted = staff.slots.length > 0;
   const storeText = staff.stores
-    .map((s) => (s.isPrimary ? `${s.name} (Chính)` : s.name))
+    .map((s) => (s.isPrimary ? `${s.name} ${t('availabilities.primarySuffix')}` : s.name))
     .join(', ');
 
   return (
@@ -41,7 +43,7 @@ export function AvailabilityStaffRow({
           <Checkbox
             checked={selected}
             onCheckedChange={(v) => onSelectChange(Boolean(v))}
-            aria-label={`Chọn ${staff.fullName}`}
+            aria-label={t('stores.staffDialog.selectAria', { name: staff.fullName })}
             className='mt-1'
           />
           <div className='min-w-0'>
@@ -50,10 +52,12 @@ export function AvailabilityStaffRow({
               {staff.phone} · {storeText}
             </div>
             {submitted ? (
-              <div className='text-xs text-muted-foreground'>Đã đk: {staff.slots.length} ca</div>
+              <div className='text-xs text-muted-foreground'>
+                {t('availabilities.registeredShifts', { count: staff.slots.length })}
+              </div>
             ) : (
               <div className='flex items-center gap-1 text-xs text-warning'>
-                <Icons.warning className='h-3 w-3' /> Chưa nộp lịch
+                <Icons.warning className='h-3 w-3' /> {t('availabilities.notSubmitted')}
               </div>
             )}
           </div>
@@ -64,13 +68,15 @@ export function AvailabilityStaffRow({
           <div className='flex justify-center gap-1'>
             {SHIFT_PERIODS.map((p) => {
               const active = staff.slots.includes(slotKey(dayIndex, p.value));
+              const periodTitle = t(`periods.title.${p.value}`);
+              const periodLabel = t(`periods.short.${p.value}`);
               return (
                 <button
                   key={p.value}
                   type='button'
-                  title={p.title}
+                  title={periodTitle}
                   aria-pressed={active}
-                  aria-label={`${staff.fullName} - ${p.title}`}
+                  aria-label={`${staff.fullName} - ${periodTitle}`}
                   onClick={() => onToggleSlot(dayIndex, p.value)}
                   className={cn(
                     'flex size-7 items-center justify-center rounded-md border text-xs transition-colors',
@@ -79,7 +85,7 @@ export function AvailabilityStaffRow({
                       : 'text-muted-foreground hover:bg-muted'
                   )}
                 >
-                  {p.label}
+                  {periodLabel}
                 </button>
               );
             })}

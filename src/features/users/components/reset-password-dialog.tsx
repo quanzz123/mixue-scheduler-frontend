@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,6 +24,7 @@ interface ResetPasswordDialogProps {
 }
 
 export function ResetPasswordDialog({ user, open, onOpenChange }: ResetPasswordDialogProps) {
+  const { t } = useTranslation();
   const mutation = useMutation(resetPasswordMutation);
 
   const form = useAppForm({
@@ -33,11 +35,11 @@ export function ResetPasswordDialog({ user, open, onOpenChange }: ResetPasswordD
         { id: user.id, values: value },
         {
           onSuccess: () => {
-            toast.success(`Đã đặt lại mật khẩu cho ${user.fullName}`);
+            toast.success(t('users.resetPassword.success', { name: user.fullName }));
             form.reset();
             onOpenChange(false);
           },
-          onError: (error) => toast.error(error.message || 'Đặt lại mật khẩu thất bại')
+          onError: (error) => toast.error(error.message || t('users.resetPassword.error'))
         }
       );
     }
@@ -52,10 +54,9 @@ export function ResetPasswordDialog({ user, open, onOpenChange }: ResetPasswordD
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Đặt lại mật khẩu</DialogTitle>
+          <DialogTitle>{t('users.resetPassword.title')}</DialogTitle>
           <DialogDescription>
-            Nhập mật khẩu mới cho {user.fullName}. Hãy gửi mật khẩu này cho nhân viên qua kênh an
-            toàn.
+            {t('users.resetPassword.description', { name: user.fullName })}
           </DialogDescription>
         </DialogHeader>
 
@@ -72,11 +73,11 @@ export function ResetPasswordDialog({ user, open, onOpenChange }: ResetPasswordD
               name='newPassword'
               children={(field) => (
                 <field.TextField
-                  label='Mật khẩu mới'
+                  label={t('users.resetPassword.newPassword')}
                   required
                   type='password'
                   autoComplete='new-password'
-                  description='Tối thiểu 8 ký tự.'
+                  description={t('users.fields.passwordDesc')}
                 />
               )}
             />
@@ -85,11 +86,11 @@ export function ResetPasswordDialog({ user, open, onOpenChange }: ResetPasswordD
 
         <DialogFooter>
           <Button type='button' variant='outline' onClick={() => handleOpenChange(false)}>
-            Hủy
+            {t('actions.cancel')}
           </Button>
           <Button type='submit' form='reset-password-form' disabled={mutation.isPending}>
             {mutation.isPending && <Spinner data-icon='inline-start' />}
-            Đặt lại mật khẩu
+            {t('users.actions.resetPassword')}
           </Button>
         </DialogFooter>
       </DialogContent>

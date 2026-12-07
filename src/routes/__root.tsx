@@ -10,10 +10,12 @@ import { getCookie } from '@tanstack/react-start/server';
 import { NuqsAdapter } from 'nuqs/adapters/tanstack-router';
 
 import { Toaster } from '@/components/ui/sonner';
+import { LanguageProvider } from '@/components/i18n/language-provider';
 import { ActiveThemeProvider } from '@/components/themes/active-theme';
 import ThemeProvider from '@/components/themes/theme-provider';
 import { DEFAULT_THEME, THEMES } from '@/components/themes/theme.config';
 import { currentUserQueryOptions } from '@/features/auth/api/queries';
+import { DEFAULT_LANGUAGE, isSupportedLanguage, LANGUAGE_COOKIE } from '@/lib/i18n';
 import { seo } from '@/lib/seo';
 
 import appCss from '@/styles/globals.css?url';
@@ -30,6 +32,11 @@ const getActiveTheme = createServerFn({ method: 'GET' }).handler(() => {
     if (isValid) return cookieValue;
   }
   return DEFAULT_THEME;
+});
+
+const getLanguage = createServerFn({ method: 'GET' }).handler(() => {
+  const cookieValue = getCookie(LANGUAGE_COOKIE);
+  return isSupportedLanguage(cookieValue) ? cookieValue : DEFAULT_LANGUAGE;
 });
 
 export const Route = createRootRouteWithContext<{
@@ -55,8 +62,8 @@ export const Route = createRootRouteWithContext<{
     ]
   }),
   loader: async () => {
-    const activeTheme = await getActiveTheme();
-    return { activeTheme };
+    const [activeTheme, language] = await Promise.all([getActiveTheme(), getLanguage()]);
+    return { activeTheme, language };
   },
   // The theme cookie is read once for SSR; after that ActiveThemeProvider owns
   // it on the client, so don't re-run the server function on every navigation.
@@ -70,9 +77,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   // Undefined when the root beforeLoad or loader failed and the shell is
   // rendering the error, so fall back to the default theme.
   const activeTheme = Route.useLoaderData({ select: (data) => data?.activeTheme }) ?? DEFAULT_THEME;
+  const language = Route.useLoaderData({ select: (data) => data?.language }) ?? DEFAULT_LANGUAGE;
 
   return (
-    <html lang='en' suppressHydrationWarning data-theme={activeTheme}>
+    <html lang={language} suppressHydrationWarning data-theme={activeTheme}>
       <head>
         <HeadContent />
         <script
@@ -96,9 +104,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           enableColorScheme
         >
           <ActiveThemeProvider initialTheme={activeTheme}>
-            <Toaster />
-            {/* URL state for nuqs hooks (DiceUI's useDataTable). */}
-            <NuqsAdapter>{children}</NuqsAdapter>
+            <LanguageProvider initialLanguage={language}>
+              <Toaster />
+              {/* URL state for nuqs hooks (DiceUI's useDataTable). */}
+              <NuqsAdapter>{children}</NuqsAdapter>
+            </LanguageProvider>
           </ActiveThemeProvider>
         </ThemeProvider>
         {/* Keep the plugins inline: devtools() in vite.config.ts strips this

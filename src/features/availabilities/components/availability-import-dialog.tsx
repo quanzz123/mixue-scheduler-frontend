@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -38,12 +39,14 @@ export function AvailabilityImportDialog({
   weekLabel,
   ...rest
 }: AvailabilityImportDialogProps) {
+  const { t } = useTranslation();
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='sm:max-w-xl'>
         <DialogHeader>
-          <DialogTitle>Nhập nhanh lịch rảnh hàng loạt</DialogTitle>
-          <DialogDescription>Tuần {weekLabel}</DialogDescription>
+          <DialogTitle>{t('availabilities.import.title')}</DialogTitle>
+          <DialogDescription>{t('availabilities.import.week', { weekLabel })}</DialogDescription>
         </DialogHeader>
         {/* Mounted only while open, so the chosen file and preview reset each time. */}
         {open ? (
@@ -78,6 +81,7 @@ function ImportSteps({
   onApply,
   onClose
 }: ImportStepsProps) {
+  const { t } = useTranslation();
   const exportTemplate = useMutation(exportTemplateMutation);
   const preview = useMutation(importPreviewMutation);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -96,7 +100,7 @@ function ImportSteps({
           a.click();
           URL.revokeObjectURL(url);
         },
-        onError: (error) => toast.error(error.message || 'Không thể xuất file mẫu.')
+        onError: (error) => toast.error(error.message || t('availabilities.import.exportError'))
       }
     );
 
@@ -105,11 +109,11 @@ function ImportSteps({
     preview.reset();
     setFileName(null);
     if (!selected.name.toLowerCase().endsWith('.xlsx')) {
-      setFileError('Chỉ hỗ trợ file .xlsx.');
+      setFileError(t('availabilities.import.onlyXlsx'));
       return;
     }
     if (selected.size > MAX_FILE_SIZE) {
-      setFileError('File vượt quá 2MB.');
+      setFileError(t('availabilities.import.tooLarge'));
       return;
     }
     setFileError(null);
@@ -125,7 +129,7 @@ function ImportSteps({
     <>
       <div className='flex max-h-[60vh] flex-col gap-4 overflow-y-auto'>
         <section className='flex flex-col gap-2'>
-          <h4 className='text-sm font-medium'>Bước 1: Tải file Excel mẫu</h4>
+          <h4 className='text-sm font-medium'>{t('availabilities.import.step1')}</h4>
           <Button
             variant='outline'
             className='w-fit'
@@ -137,12 +141,12 @@ function ImportSteps({
             ) : (
               <Icons.upload className='mr-1 h-4 w-4 rotate-180' />
             )}{' '}
-            Xuất file Excel mẫu
+            {t('availabilities.import.exportTemplate')}
           </Button>
         </section>
 
         <section className='flex flex-col gap-2'>
-          <h4 className='text-sm font-medium'>Bước 2: Tải file đã điền lên để kiểm tra</h4>
+          <h4 className='text-sm font-medium'>{t('availabilities.import.step2')}</h4>
           <input
             ref={inputRef}
             type='file'
@@ -164,27 +168,27 @@ function ImportSteps({
             {fileName ? (
               <span className='font-medium text-foreground'>{fileName}</span>
             ) : (
-              <span>Bấm để chọn file .xlsx (tối đa 2MB)</span>
+              <span>{t('availabilities.import.pickHint')}</span>
             )}
           </button>
           {fileError ? <p className='text-sm text-destructive'>{fileError}</p> : null}
         </section>
 
         <section className='flex flex-col gap-2'>
-          <h4 className='text-sm font-medium'>Kết quả kiểm tra</h4>
+          <h4 className='text-sm font-medium'>{t('availabilities.import.resultTitle')}</h4>
           <div className='rounded-lg border p-3 text-sm'>
             {preview.isPending ? (
               <span className='flex items-center gap-2 text-muted-foreground'>
-                <Spinner className='h-4 w-4' /> Đang kiểm tra file...
+                <Spinner className='h-4 w-4' /> {t('availabilities.import.checking')}
               </span>
             ) : preview.isError ? (
               <span className='text-destructive'>
-                {preview.error.message || 'Không thể kiểm tra file.'}
+                {preview.error.message || t('availabilities.import.checkError')}
               </span>
             ) : result ? (
               <PreviewResult result={result} staffNames={staffNames} />
             ) : (
-              <span className='text-muted-foreground'>Chọn file để xem kết quả kiểm tra.</span>
+              <span className='text-muted-foreground'>{t('availabilities.import.emptyHint')}</span>
             )}
           </div>
         </section>
@@ -192,20 +196,18 @@ function ImportSteps({
 
       <DialogFooter>
         <Button variant='outline' onClick={onClose}>
-          Hủy
+          {t('actions.cancel')}
         </Button>
         <Button
           disabled={!canConfirm}
           onClick={() => {
             if (!result) return;
             onApply(result.items);
-            toast.success(
-              `Đã nhập lịch cho ${result.items.length} nhân viên. Bấm LƯU TẤT CẢ để lưu.`
-            );
+            toast.success(t('availabilities.import.appliedToast', { count: result.items.length }));
             onClose();
           }}
         >
-          Xác nhận nhập lịch
+          {t('availabilities.import.confirm')}
         </Button>
       </DialogFooter>
     </>
@@ -219,16 +221,18 @@ function PreviewResult({
   result: ImportPreviewResult;
   staffNames: Record<string, string>;
 }) {
+  const { t } = useTranslation();
+
   return (
     <div className='flex flex-col gap-3'>
       <div className='flex flex-wrap gap-4'>
         <span className='flex items-center gap-1.5'>
           <span className='size-2 rounded-full bg-success' />
-          Hợp lệ: <b>{result.validCount}</b>
+          {t('availabilities.import.validCount')} <b>{result.validCount}</b>
         </span>
         <span className='flex items-center gap-1.5'>
           <span className='size-2 rounded-full bg-destructive' />
-          Lỗi: <b>{result.errorCount}</b>
+          {t('availabilities.import.errorCount')} <b>{result.errorCount}</b>
         </span>
       </div>
 
@@ -236,9 +240,12 @@ function PreviewResult({
         <ul className='flex flex-col gap-1 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-xs text-destructive'>
           {result.errors.map((err) => (
             <li key={`${err.row}-${err.column ?? ''}-${err.message}`}>
-              Dòng {err.row}
+              {t('availabilities.import.rowError', { row: err.row })}
               {err.fullName ? ` (${err.fullName})` : ''}
-              {err.column ? ` · cột ${err.column}` : ''}: {err.message}
+              {err.column
+                ? t('availabilities.import.columnError', { column: err.column })
+                : ''}:{' '}
+              {err.message}
             </li>
           ))}
         </ul>
@@ -249,7 +256,9 @@ function PreviewResult({
           {result.items.map((item) => (
             <li key={item.userId} className='flex items-center justify-between px-2 py-1.5'>
               <span className='truncate'>{staffNames[item.userId] ?? item.userId}</span>
-              <span className='shrink-0 text-xs text-muted-foreground'>{item.slots.length} ca</span>
+              <span className='shrink-0 text-xs text-muted-foreground'>
+                {t('availabilities.import.shiftsCount', { count: item.slots.length })}
+              </span>
             </li>
           ))}
         </ul>

@@ -1,5 +1,6 @@
 import { noop } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import PageContainer from '@/components/layout/page-container';
 import UserListingPage from '@/features/users/components/user-listing';
 import { UserFormSheetTrigger } from '@/features/users/components/user-form-sheet';
@@ -17,10 +18,12 @@ export const Route = createFileRoute('/_dashboard/users')({
 });
 
 function UsersPage() {
+  const { t } = useTranslation();
+
   return (
     <PageContainer
-      pageTitle='Nhân viên'
-      pageDescription='Quản lí nhân viên'
+      pageTitle={t('routes.users.title')}
+      pageDescription={t('routes.users.description')}
       pageHeaderAction={<UserFormSheetTrigger />}
     >
       <UserListingPage />

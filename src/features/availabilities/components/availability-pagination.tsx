@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import {
@@ -26,16 +27,21 @@ export function AvailabilityPagination({
   onPageChange,
   onLimitChange
 }: AvailabilityPaginationProps) {
+  const { t } = useTranslation();
   const totalPages = Math.max(1, Math.ceil(total / limit));
   const canPrev = page > 1;
   const canNext = page < totalPages;
 
   return (
     <div className='flex flex-wrap items-center gap-4 text-sm'>
-      <span className='text-muted-foreground'>Tổng {total} nhân viên</span>
+      <span className='text-muted-foreground'>
+        {t('availabilities.pagination.total', { total })}
+      </span>
 
       <div className='flex items-center gap-2'>
-        <span className='hidden text-muted-foreground sm:inline'>Số dòng</span>
+        <span className='hidden text-muted-foreground sm:inline'>
+          {t('availabilities.pagination.rowsPerPage')}
+        </span>
         <Select
           value={`${limit}`}
           onValueChange={(value) => {
@@ -43,7 +49,10 @@ export function AvailabilityPagination({
             onLimitChange(Number(value));
           }}
         >
-          <SelectTrigger aria-label='Số dòng mỗi trang' className='h-8 w-18 [&[data-size]]:h-8'>
+          <SelectTrigger
+            aria-label={t('availabilities.pagination.rowsPerPageAria')}
+            className='h-8 w-18 [&[data-size]]:h-8'
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent side='top'>
@@ -59,7 +68,7 @@ export function AvailabilityPagination({
       </div>
 
       <span className='font-medium'>
-        Trang {page} / {totalPages}
+        {t('availabilities.pagination.pageOf', { page, totalPages })}
       </span>
 
       <div className='flex items-center gap-1'>
@@ -67,7 +76,7 @@ export function AvailabilityPagination({
           variant='outline'
           size='icon'
           className='hidden size-8 lg:flex'
-          aria-label='Trang đầu'
+          aria-label={t('availabilities.pagination.firstPage')}
           disabled={!canPrev}
           onClick={() => onPageChange(1)}
         >
@@ -77,7 +86,7 @@ export function AvailabilityPagination({
           variant='outline'
           size='icon'
           className='size-8'
-          aria-label='Trang trước'
+          aria-label={t('availabilities.pagination.prevPage')}
           disabled={!canPrev}
           onClick={() => onPageChange(page - 1)}
         >
@@ -87,7 +96,7 @@ export function AvailabilityPagination({
           variant='outline'
           size='icon'
           className='size-8'
-          aria-label='Trang sau'
+          aria-label={t('availabilities.pagination.nextPage')}
           disabled={!canNext}
           onClick={() => onPageChange(page + 1)}
         >
@@ -97,7 +106,7 @@ export function AvailabilityPagination({
           variant='outline'
           size='icon'
           className='hidden size-8 lg:flex'
-          aria-label='Trang cuối'
+          aria-label={t('availabilities.pagination.lastPage')}
           disabled={!canNext}
           onClick={() => onPageChange(totalPages)}
         >

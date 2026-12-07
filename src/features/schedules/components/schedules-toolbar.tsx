@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
@@ -38,6 +39,8 @@ export function SchedulesToolbar({
   isExportingStore,
   isExporting
 }: SchedulesToolbarProps) {
+  const { t } = useTranslation();
+
   return (
     <div className='flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card px-3 py-2.5'>
       <div className='flex flex-wrap items-center gap-2'>
@@ -71,8 +74,10 @@ export function SchedulesToolbar({
           disabled={disabled}
           className='w-[195px]'
         >
-          <NativeSelectOption value='DRAFT'>Bản nháp (DRAFT)</NativeSelectOption>
-          <NativeSelectOption value='PUBLISHED'>Đã công bố (PUBLISHED)</NativeSelectOption>
+          <NativeSelectOption value='DRAFT'>{t('schedules.status.DRAFT')}</NativeSelectOption>
+          <NativeSelectOption value='PUBLISHED'>
+            {t('schedules.status.PUBLISHED')}
+          </NativeSelectOption>
         </NativeSelect>
       </div>
 
@@ -89,7 +94,7 @@ export function SchedulesToolbar({
           ) : (
             <Icons.sparkles className='mr-1.5 h-4 w-4 text-warning' />
           )}
-          Tự động xếp cửa hàng này
+          {t('schedules.toolbar.autoFillStore')}
         </Button>
         <Button
           type='button'
@@ -99,7 +104,7 @@ export function SchedulesToolbar({
           disabled={disabled}
         >
           <Icons.sparkles className='mr-1.5 h-4 w-4 text-primary' />
-          Tự động xếp nhiều cửa hàng
+          {t('schedules.toolbar.autoFillMulti')}
         </Button>
         <Button
           type='button'
@@ -108,7 +113,7 @@ export function SchedulesToolbar({
           onClick={onClearStore}
           disabled={disabled}
         >
-          Xóa lịch nháp cửa hàng này
+          {t('schedules.toolbar.clearStore')}
         </Button>
         <Button
           type='button'
@@ -122,7 +127,7 @@ export function SchedulesToolbar({
           ) : (
             <Icons.upload className='mr-1.5 h-4 w-4 rotate-180' />
           )}
-          Xuất lịch cửa hàng này
+          {t('schedules.toolbar.exportStore')}
         </Button>
         <Button
           type='button'
@@ -136,7 +141,7 @@ export function SchedulesToolbar({
           ) : (
             <Icons.upload className='mr-1.5 h-4 w-4 rotate-180' />
           )}
-          Xuất lịch tất cả
+          {t('schedules.toolbar.exportAll')}
         </Button>
       </div>
     </div>

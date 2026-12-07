@@ -89,6 +89,7 @@ import {
   IconUserX,
   IconUsers,
   IconVideo,
+  IconWorld,
   IconCrown,
   IconX
 } from '@tabler/icons-react';
@@ -224,6 +225,7 @@ export const Icons = {
   forms: IconClipboardText,
   slash: IconSlash,
   calendar: IconCalendar,
+  globe: IconWorld,
   galleryVerticalEnd: IconStack2,
   moreHorizontal: IconDots
 };

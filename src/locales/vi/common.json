@@ -1,0 +1,368 @@
+{
+  "brand": {
+    "name": "Mixue Scheduler",
+    "subtitle": "Quản lý lịch làm việc",
+    "tagline": "Hệ thống điều phối ca làm Mixue",
+    "quote": "Quản lý lịch rảnh, sắp xếp ca làm tự động và điều phối nhân sự giữa các cửa hàng Mixue chỉ trên một màn hình."
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh": "中文"
+  },
+  "nav": {
+    "groups": {
+      "management": "Quản lý"
+    },
+    "items": {
+      "stores": "Cửa hàng",
+      "availabilities": "Lịch rảnh",
+      "schedules": "Xếp lịch",
+      "users": "Nhân viên"
+    }
+  },
+  "actions": {
+    "retry": "Thử lại",
+    "retrying": "Đang thử lại...",
+    "goBack": "Quay lại",
+    "home": "Trang chủ",
+    "save": "Lưu",
+    "saving": "Đang lưu...",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "done": "Xong",
+    "edit": "Cập nhật",
+    "delete": "Xóa",
+    "confirm": "Xác nhận",
+    "clearFilters": "Xóa bộ lọc",
+    "openMenu": "Mở menu",
+    "menuTitle": "Thao tác",
+    "discardChanges": "Hủy thay đổi"
+  },
+  "errors": {
+    "title": "Đã xảy ra lỗi",
+    "description": "Không thể tải dữ liệu. Vui lòng thử lại hoặc quay về trang chủ."
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Xin lỗi, trang bạn đang tìm không tồn tại hoặc đã bị di chuyển."
+  },
+  "roles": {
+    "ADMIN": "Quản trị viên",
+    "SHIFT_LEADER": "Trưởng ca",
+    "PART_TIME": "Part-time"
+  },
+  "days": {
+    "sun": "Chủ nhật",
+    "mon": "Thứ 2",
+    "tue": "Thứ 3",
+    "wed": "Thứ 4",
+    "thu": "Thứ 5",
+    "fri": "Thứ 6",
+    "sat": "Thứ 7"
+  },
+  "periods": {
+    "MORNING": "Ca sáng",
+    "AFTERNOON": "Ca chiều",
+    "EVENING": "Ca tối",
+    "short": {
+      "MORNING": "S",
+      "AFTERNOON": "C",
+      "EVENING": "T"
+    },
+    "title": {
+      "MORNING": "Sáng",
+      "AFTERNOON": "Chiều",
+      "EVENING": "Tối"
+    }
+  },
+  "routes": {
+    "availabilities": {
+      "title": "Quản lý lịch rảnh nhân viên",
+      "description": "Lịch rảnh theo tuần của nhân viên part-time"
+    },
+    "schedules": {
+      "title": "Xếp lịch làm việc nhiều cửa hàng",
+      "description": "Sắp xếp, kiểm tra định mức và công bố lịch làm việc theo tuần"
+    },
+    "stores": {
+      "title": "Cửa hàng",
+      "description": "Danh sách cửa hàng"
+    },
+    "users": {
+      "title": "Nhân viên",
+      "description": "Quản lí nhân viên"
+    }
+  },
+  "auth": {
+    "title": "Đăng nhập",
+    "subtitle": "Nhập số điện thoại và mật khẩu để đăng nhập",
+    "phone": "Số điện thoại",
+    "password": "Mật khẩu",
+    "submit": "Đăng nhập",
+    "networkError": "Không thể kết nối tới máy chủ. Vui lòng thử lại."
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "description": "Xem và quản lý tất cả thông báo của bạn.",
+    "newCount": "{{count}} mới",
+    "markAllRead": "Đánh dấu tất cả đã đọc",
+    "empty": "Chưa có thông báo nào",
+    "tabs": {
+      "all": "Tất cả ({{count}})",
+      "unread": "Chưa đọc ({{count}})",
+      "read": "Đã đọc ({{count}})"
+    }
+  },
+  "availabilities": {
+    "allStores": "Cơ sở: Tất cả",
+    "selectStoreAria": "Chọn cơ sở",
+    "prevWeek": "Tuần trước",
+    "nextWeek": "Tuần sau",
+    "searchPlaceholder": "Tìm tên/SĐT...",
+    "searchAria": "Tìm nhân viên",
+    "bulkImport": "Nhập nhanh hàng loạt",
+    "submitted": "Đã nộp:",
+    "pending": "Chưa nộp:",
+    "staffCount": "{{submitted}}/{{total}} nhân viên",
+    "pendingCount": "{{count}} nhân viên",
+    "staffHeader": "NHÂN VIÊN (Part-time)",
+    "saveAll": "LƯU TẤT CẢ",
+    "primarySuffix": "(Chính)",
+    "registeredShifts": "Đã đk: {{count}} ca",
+    "notSubmitted": "Chưa nộp lịch",
+    "loadError": "Không thể tải lịch rảnh nhân viên.",
+    "emptyFiltered": "Không có nhân viên phù hợp với bộ lọc.",
+    "empty": "Chưa có nhân viên part-time nào.",
+    "saveSuccess": "Đã lưu lịch rảnh.",
+    "saveError": "Không thể lưu lịch rảnh.",
+    "pagination": {
+      "total": "Tổng {{total}} nhân viên",
+      "rowsPerPage": "Số dòng",
+      "rowsPerPageAria": "Số dòng mỗi trang",
+      "pageOf": "Trang {{page}} / {{totalPages}}",
+      "firstPage": "Trang đầu",
+      "prevPage": "Trang trước",
+      "nextPage": "Trang sau",
+      "lastPage": "Trang cuối"
+    },
+    "import": {
+      "title": "Nhập nhanh lịch rảnh hàng loạt",
+      "week": "Tuần {{weekLabel}}",
+      "step1": "Bước 1: Tải file Excel mẫu",
+      "exportTemplate": "Xuất file Excel mẫu",
+      "exportError": "Không thể xuất file mẫu.",
+      "step2": "Bước 2: Tải file đã điền lên để kiểm tra",
+      "pickHint": "Bấm để chọn file .xlsx (tối đa 2MB)",
+      "onlyXlsx": "Chỉ hỗ trợ file .xlsx.",
+      "tooLarge": "File vượt quá 2MB.",
+      "resultTitle": "Kết quả kiểm tra",
+      "checking": "Đang kiểm tra file...",
+      "checkError": "Không thể kiểm tra file.",
+      "emptyHint": "Chọn file để xem kết quả kiểm tra.",
+      "confirm": "Xác nhận nhập lịch",
+      "appliedToast": "Đã nhập lịch cho {{count}} nhân viên. Bấm LƯU TẤT CẢ để lưu.",
+      "validCount": "Hợp lệ:",
+      "errorCount": "Lỗi:",
+      "rowError": "Dòng {{row}}",
+      "columnError": " · cột {{column}}",
+      "shiftsCount": "{{count}} ca"
+    }
+  },
+  "schedules": {
+    "status": {
+      "DRAFT": "Bản nháp (DRAFT)",
+      "PUBLISHED": "Đã công bố (PUBLISHED)"
+    },
+    "toolbar": {
+      "autoFillStore": "Tự động xếp cửa hàng này",
+      "autoFillMulti": "Tự động xếp nhiều cửa hàng",
+      "clearStore": "Xóa lịch nháp cửa hàng này",
+      "exportStore": "Xuất lịch cửa hàng này",
+      "exportAll": "Xuất lịch tất cả"
+    },
+    "shortagesWarning": "Cảnh báo: còn {{count}} ca thiếu nhân sự sau khi xếp tự động",
+    "shortageMissing": "(thiếu {{count}})",
+    "filledPositions": "Đã phủ {{filled}}/{{total}} vị trí",
+    "saveDraft": "Lưu nháp",
+    "publish": "CÔNG BỐ LỊCH",
+    "matrix": {
+      "shiftHeader": "Ca",
+      "missing": "thiếu {{count}}",
+      "removeStaffAria": "Xóa {{name}}",
+      "legendFull": "Đủ người",
+      "legendPartial": "Thiếu người",
+      "legendEmpty": "Chưa có ai",
+      "legendHint": "Bấm vào ô để thêm/bớt nhân viên"
+    },
+    "staffHours": {
+      "title": "Số ca trong tuần (toàn hệ thống)",
+      "empty": "Chưa có nhân viên nào.",
+      "shiftsCount": "{{count}} ca"
+    },
+    "cellDialog": {
+      "peopleCount": "{{selected}}/{{required}} người",
+      "emptyStaff": "Cửa hàng này chưa có nhân viên nào được phân công.",
+      "primaryBadge": " · CS chính",
+      "supportBadge": " · Hỗ trợ",
+      "published": "Đã công bố",
+      "conflict": "Trùng ca · {{store}}",
+      "availablePrimary": "Rảnh · CS chính",
+      "available": "Rảnh",
+      "notAvailable": "Không đăng ký rảnh"
+    },
+    "autoMultiDialog": {
+      "title": "Tự động xếp lịch nhiều cửa hàng",
+      "description": "Chọn các cửa hàng cần gợi ý xếp lịch cho tuần {{weekLabel}}. Kết quả chỉ hiển thị bản nháp để bạn kiểm tra trước khi lưu.",
+      "selectedStores": "Đã chọn",
+      "storesSuffix": "/{{total}} cửa hàng",
+      "selectAll": "Chọn tất cả",
+      "deselectAll": "Bỏ chọn tất cả",
+      "defaultPerShift": "Mặc định {{count}} người/ca",
+      "running": "Đang xếp...",
+      "submit": "Tự động xếp lịch"
+    },
+    "toasts": {
+      "syncError": "Không thể lưu lịch nháp.",
+      "syncSuccess": "Đã lưu lịch nháp.",
+      "publishError": "Không thể công bố lịch.",
+      "publishSuccess": "Đã công bố lịch làm việc.",
+      "autoGenError": "Không thể tự động xếp lịch.",
+      "autoGenSuccess": "Đã gợi ý xếp lịch xong. Bấm Lưu nháp hoặc Công bố để xác nhận.",
+      "autoGenMultiError": "Không thể tự động xếp lịch nhiều cửa hàng.",
+      "autoGenMultiSuccess": "Đã gợi ý xếp lịch cho {{count}} cửa hàng.",
+      "exportAllError": "Không thể xuất file lịch làm việc.",
+      "exportStoreError": "Không thể xuất file lịch cửa hàng."
+    }
+  },
+  "stores": {
+    "addStore": "Thêm cửa hàng",
+    "editStore": "Sửa cửa hàng",
+    "addDescription": "Nhập thông tin để tạo cửa hàng mới.",
+    "editDescription": "Cập nhật thông tin cửa hàng.",
+    "fields": {
+      "name": "Tên cửa hàng",
+      "namePlaceholder": "Mixue Cơ sở 1 - Lê Duẩn",
+      "address": "Địa chỉ",
+      "addressPlaceholder": "123 Lê Duẩn, Hoàn Kiếm, Hà Nội",
+      "staffPerShift": "Nhân sự / ca",
+      "staffCount": "Tổng nhân viên",
+      "createdAt": "Ngày tạo",
+      "updatedAt": "Cập nhật lần cuối"
+    },
+    "searchPlaceholder": "Tìm theo tên hoặc địa chỉ...",
+    "tabs": {
+      "info": "Thông tin",
+      "staff": "Nhân viên ({{count}})",
+      "shiftRequirements": "Định mức ca"
+    },
+    "actions": {
+      "manageStaff": "Quản lý nhân viên",
+      "deleteTitle": "Xóa cửa hàng?",
+      "deleteDesc": "Cửa hàng \"{{name}}\" sẽ bị xóa. Hành động này không thể hoàn tác."
+    },
+    "staffTab": {
+      "loadError": "Không thể tải danh sách nhân viên.",
+      "emptyFiltered": "Không có nhân viên phù hợp với bộ lọc.",
+      "empty": "Cửa hàng chưa có nhân viên nào.",
+      "searchPlaceholder": "Tìm theo tên hoặc SĐT...",
+      "searchAria": "Tìm nhân viên",
+      "allRoles": "Tất cả vai trò",
+      "allStatuses": "Tất cả trạng thái",
+      "active": "Hoạt động",
+      "inactive": "Đã khóa",
+      "allStores": "Tất cả cửa hàng",
+      "primaryStore": "Quán chính",
+      "otherStore": "Không phải quán chính",
+      "columns": {
+        "fullName": "Họ và tên",
+        "phone": "SĐT",
+        "role": "Vai trò",
+        "maxHours": "Giờ tối đa / tuần",
+        "primary": "Quán chính",
+        "status": "Trạng thái"
+      }
+    },
+    "staffDialog": {
+      "title": "Nhân viên của {{name}}",
+      "description": "Chọn nhân viên làm việc tại cửa hàng và đánh dấu cửa hàng chính của họ.",
+      "currentPrimary": "Quán chính hiện tại: {{name}}",
+      "primaryLabel": "Quán chính",
+      "selectAria": "Chọn {{name}}",
+      "saveSuccess": "Đã cập nhật nhân viên cửa hàng",
+      "saveError": "Không thể cập nhật nhân viên cửa hàng.",
+      "loadError": "Không thể tải danh sách nhân viên."
+    },
+    "shiftReq": {
+      "edit": "Chỉnh sửa",
+      "resetDefault": "Đặt về mặc định",
+      "defaultNote": "Mặc định {{count}} người/ca",
+      "saveSuccess": "Đã cập nhật định mức ca làm việc",
+      "saveError": "Không thể lưu định mức ca làm việc.",
+      "loadError": "Không thể tải định mức ca làm việc."
+    },
+    "toasts": {
+      "created": "Đã tạo cửa hàng",
+      "createError": "Tạo cửa hàng thất bại",
+      "updated": "Đã cập nhật cửa hàng",
+      "updateError": "Cập nhật cửa hàng thất bại",
+      "deleted": "Đã xóa cửa hàng",
+      "deleteError": "Xóa cửa hàng thất bại"
+    }
+  },
+  "users": {
+    "addUser": "Thêm nhân viên",
+    "editUser": "Sửa nhân viên",
+    "addDescription": "Nhập thông tin để tạo nhân viên mới.",
+    "editDescription": "Cập nhật thông tin nhân viên.",
+    "fields": {
+      "fullName": "Họ và tên",
+      "fullNamePlaceholder": "Nguyễn Văn A",
+      "phone": "Số điện thoại",
+      "phoneShort": "SĐT",
+      "password": "Mật khẩu",
+      "passwordDesc": "Tối thiểu 8 ký tự.",
+      "role": "Vai trò",
+      "rolePlaceholder": "Chọn vai trò",
+      "maxHoursPerWeek": "Số giờ tối đa / tuần",
+      "status": "Trạng thái",
+      "stores": "Cửa hàng",
+      "primaryTag": " (chính)"
+    },
+    "searchPlaceholder": "Tìm theo tên hoặc SĐT...",
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Đã khóa"
+    },
+    "actions": {
+      "resetPassword": "Đặt lại mật khẩu",
+      "lockAccount": "Khóa tài khoản",
+      "unlockAccount": "Kích hoạt",
+      "lockTitle": "Khóa tài khoản?",
+      "unlockTitle": "Kích hoạt tài khoản?",
+      "lockDesc": "{{name}} sẽ không thể đăng nhập cho đến khi được kích hoạt lại.",
+      "unlockDesc": "{{name}} sẽ có thể đăng nhập trở lại.",
+      "lockConfirm": "Khóa",
+      "unlockConfirm": "Kích hoạt"
+    },
+    "resetPassword": {
+      "title": "Đặt lại mật khẩu",
+      "description": "Nhập mật khẩu mới cho {{name}}. Hãy gửi mật khẩu này cho nhân viên qua kênh an toàn.",
+      "newPassword": "Mật khẩu mới",
+      "success": "Đã đặt lại mật khẩu cho {{name}}",
+      "error": "Đặt lại mật khẩu thất bại"
+    },
+    "toasts": {
+      "created": "Đã tạo nhân viên",
+      "createError": "Tạo nhân viên thất bại",
+      "updated": "Đã cập nhật nhân viên",
+      "updateError": "Cập nhật thất bại",
+      "deleted": "Đã xóa nhân viên",
+      "deleteError": "Xóa nhân viên thất bại",
+      "locked": "Đã khóa tài khoản",
+      "unlocked": "Đã kích hoạt tài khoản",
+      "actionError": "Thao tác thất bại"
+    }
+  }
+}

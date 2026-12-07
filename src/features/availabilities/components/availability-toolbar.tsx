@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,17 +35,18 @@ export function AvailabilityToolbar({
   submittedCount,
   totalCount
 }: AvailabilityToolbarProps) {
+  const { t } = useTranslation();
   const pendingCount = totalCount - submittedCount;
 
   return (
     <div className='flex flex-col gap-3'>
       <div className='flex flex-wrap items-center gap-2'>
         <NativeSelect
-          aria-label='Chọn cơ sở'
+          aria-label={t('availabilities.selectStoreAria')}
           value={storeId}
           onChange={(e) => onStoreChange(e.target.value)}
         >
-          <option value=''>Cơ sở: Tất cả</option>
+          <option value=''>{t('availabilities.allStores')}</option>
           {stores.map((store) => (
             <option key={store.id} value={store.id}>
               {store.name}
@@ -52,11 +54,21 @@ export function AvailabilityToolbar({
           ))}
         </NativeSelect>
         <div className='flex items-center gap-1'>
-          <Button variant='outline' size='icon' aria-label='Tuần trước' onClick={onPrevWeek}>
+          <Button
+            variant='outline'
+            size='icon'
+            aria-label={t('availabilities.prevWeek')}
+            onClick={onPrevWeek}
+          >
             <Icons.chevronLeft className='h-4 w-4' />
           </Button>
           <span className='min-w-36 text-center text-sm font-medium'>{weekLabel}</span>
-          <Button variant='outline' size='icon' aria-label='Tuần sau' onClick={onNextWeek}>
+          <Button
+            variant='outline'
+            size='icon'
+            aria-label={t('availabilities.nextWeek')}
+            onClick={onNextWeek}
+          >
             <Icons.chevronRight className='h-4 w-4' />
           </Button>
         </div>
@@ -65,13 +77,13 @@ export function AvailabilityToolbar({
           <Input
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder='Tìm tên/SĐT...'
-            aria-label='Tìm nhân viên'
+            placeholder={t('availabilities.searchPlaceholder')}
+            aria-label={t('availabilities.searchAria')}
             className='pl-8'
           />
         </div>
         <Button className='ml-auto' onClick={onBulkImport}>
-          <Icons.upload className='mr-1 h-4 w-4' /> Nhập nhanh hàng loạt
+          <Icons.upload className='mr-1 h-4 w-4' /> {t('availabilities.bulkImport')}
         </Button>
       </div>
 
@@ -79,14 +91,15 @@ export function AvailabilityToolbar({
         <div className='flex flex-wrap items-center gap-4'>
           <span className='flex items-center gap-1.5'>
             <span className='size-2 rounded-full bg-success' />
-            Đã nộp:{' '}
+            {t('availabilities.submitted')}{' '}
             <b>
-              {submittedCount}/{totalCount} nhân viên
+              {t('availabilities.staffCount', { submitted: submittedCount, total: totalCount })}
             </b>
           </span>
           <span className='flex items-center gap-1.5'>
             <span className='size-2 rounded-full bg-warning' />
-            Chưa nộp: <b>{pendingCount} nhân viên</b>
+            {t('availabilities.pending')}{' '}
+            <b>{t('availabilities.pendingCount', { count: pendingCount })}</b>
           </span>
         </div>
       </div>

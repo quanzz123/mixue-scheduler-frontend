@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Icons } from '@/components/icons';
 import {
   Table,
@@ -67,6 +68,8 @@ export function SchedulesMatrix({
   onCellClick,
   onRemoveDraftStaff
 }: SchedulesMatrixProps) {
+  const { t } = useTranslation();
+
   return (
     <div className='flex flex-col gap-2.5'>
       <div className='overflow-x-auto rounded-lg border bg-card'>
@@ -74,7 +77,7 @@ export function SchedulesMatrix({
           <TableHeader>
             <TableRow>
               <TableHead className='sticky left-0 z-10 w-[108px] min-w-[108px] bg-card text-center text-xs tracking-wider uppercase sm:w-[125px] sm:min-w-[125px]'>
-                Ca
+                {t('schedules.matrix.shiftHeader')}
               </TableHead>
               {days.map((day) => (
                 <TableHead key={day.key} className='min-w-[120px] text-center sm:min-w-[135px]'>
@@ -97,7 +100,7 @@ export function SchedulesMatrix({
                         period.chipClass
                       )}
                     >
-                      {period.label}
+                      {t(`periods.${period.key}`)}
                     </span>
                     <span className='text-[11px] text-muted-foreground sm:text-xs'>
                       {period.time}
@@ -150,7 +153,7 @@ export function SchedulesMatrix({
                                 isPartial ? 'text-warning' : 'text-danger'
                               )}
                             >
-                              thiếu {missing}
+                              {t('schedules.matrix.missing', { count: missing })}
                             </span>
                           )}
                         </div>
@@ -167,7 +170,9 @@ export function SchedulesMatrix({
                               ) : (
                                 <button
                                   type='button'
-                                  aria-label={`Xóa ${person.fullName}`}
+                                  aria-label={t('schedules.matrix.removeStaffAria', {
+                                    name: person.fullName
+                                  })}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     onRemoveDraftStaff(day.key, period.key, person.userId);
@@ -193,17 +198,17 @@ export function SchedulesMatrix({
       <div className='flex flex-wrap items-center gap-4 px-1 text-xs text-muted-foreground'>
         <span className='flex items-center gap-1.5'>
           <span className='h-3 w-3 rounded-sm border border-success/60 bg-success-soft' />
-          <span>Đủ người</span>
+          <span>{t('schedules.matrix.legendFull')}</span>
         </span>
         <span className='flex items-center gap-1.5'>
           <span className='h-3 w-3 rounded-sm border border-warning/60 bg-warning-soft' />
-          <span>Thiếu người</span>
+          <span>{t('schedules.matrix.legendPartial')}</span>
         </span>
         <span className='flex items-center gap-1.5'>
           <span className='h-3 w-3 rounded-sm border border-danger/60 bg-danger-soft' />
-          <span>Chưa có ai</span>
+          <span>{t('schedules.matrix.legendEmpty')}</span>
         </span>
-        <span className='text-muted-foreground/80'>Bấm vào ô để thêm/bớt nhân viên</span>
+        <span className='text-muted-foreground/80'>{t('schedules.matrix.legendHint')}</span>
       </div>
     </div>
   );
