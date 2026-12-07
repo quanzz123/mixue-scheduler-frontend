@@ -509,9 +509,9 @@ export default function ScheduleListing() {
       />
 
       {shortages.length > 0 ? (
-        <div className='flex flex-col gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs'>
+        <div className='flex flex-col gap-2 rounded-lg border border-warning/40 bg-warning-soft p-3 text-xs'>
           <div className='flex items-center justify-between gap-2'>
-            <div className='flex items-center gap-1.5 font-semibold text-amber-500'>
+            <div className='flex items-center gap-1.5 font-semibold text-warning'>
               <Icons.warning className='h-4 w-4' />
               <span>Cảnh báo: còn {shortages.length} ca thiếu nhân sự sau khi xếp tự động</span>
             </div>
@@ -530,7 +530,7 @@ export default function ScheduleListing() {
                 <Badge
                   key={`${s.storeId}|${s.workDate}|${s.period}`}
                   variant='outline'
-                  className='border-amber-500/40 bg-background/80 text-amber-500'
+                  className='border-warning/40 bg-background/80 text-warning'
                 >
                   {s.storeName} · {s.workDate} · {pLabel} (thiếu {s.missingCount})
                 </Badge>
@@ -572,14 +572,14 @@ export default function ScheduleListing() {
             >
               <div className='flex items-center justify-between gap-2'>
                 <span className='text-sm font-semibold text-foreground'>{store.name}</span>
-                {isDirty ? <span className='h-2 w-2 rounded-full bg-amber-500' /> : null}
+                {isDirty ? <span className='h-2 w-2 rounded-full bg-warning' /> : null}
               </div>
               <span className='text-xs text-muted-foreground'>
                 Đã phủ {filled}/{denominator} vị trí
               </span>
               <div className='h-1 w-full overflow-hidden rounded-full bg-muted'>
                 <div
-                  className='h-full rounded-full bg-emerald-500 transition-all'
+                  className='h-full rounded-full bg-success transition-all'
                   style={{ width: `${pct}%` }}
                 />
               </div>

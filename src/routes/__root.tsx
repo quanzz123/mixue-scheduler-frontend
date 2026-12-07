@@ -19,8 +19,8 @@ import { seo } from '@/lib/seo';
 import appCss from '@/styles/globals.css?url';
 
 const META_THEME_COLORS = {
-  light: '#ffffff',
-  dark: '#09090b'
+  light: '#f8fafc',
+  dark: '#0b1020'
 };
 
 const getActiveTheme = createServerFn({ method: 'GET' }).handler(() => {

@@ -223,7 +223,7 @@ function PreviewResult({
     <div className='flex flex-col gap-3'>
       <div className='flex flex-wrap gap-4'>
         <span className='flex items-center gap-1.5'>
-          <span className='size-2 rounded-full bg-green-500' />
+          <span className='size-2 rounded-full bg-success' />
           Hợp lệ: <b>{result.validCount}</b>
         </span>
         <span className='flex items-center gap-1.5'>

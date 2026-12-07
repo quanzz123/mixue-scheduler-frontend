@@ -52,7 +52,7 @@ export function AvailabilityStaffRow({
             {submitted ? (
               <div className='text-xs text-muted-foreground'>Đã đk: {staff.slots.length} ca</div>
             ) : (
-              <div className='flex items-center gap-1 text-xs text-amber-500'>
+              <div className='flex items-center gap-1 text-xs text-warning'>
                 <Icons.warning className='h-3 w-3' /> Chưa nộp lịch
               </div>
             )}
@@ -75,7 +75,7 @@ export function AvailabilityStaffRow({
                   className={cn(
                     'flex size-7 items-center justify-center rounded-md border text-xs transition-colors',
                     active
-                      ? 'border-green-600 bg-green-600 font-semibold text-white hover:bg-green-700 dark:border-green-500 dark:hover:bg-green-500'
+                      ? 'border-success bg-success font-semibold text-white hover:bg-success/90 dark:text-background'
                       : 'text-muted-foreground hover:bg-muted'
                   )}
                 >

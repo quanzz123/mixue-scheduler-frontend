@@ -7,8 +7,6 @@ import { useTheme } from 'next-themes';
 import { Kbd } from '@/components/ui/kbd';
 import { navGroups } from '@/config/nav-config';
 import { useFilteredNavGroups } from '@/hooks/use-nav';
-import { useThemeConfig } from '@/components/themes/active-theme';
-import { THEMES } from '@/components/themes/theme.config';
 
 type CommandPaletteContextValue = {
   open: boolean;
@@ -43,7 +41,7 @@ type PaletteGroup = {
 
 // Sequences owned by the theme actions. A nav item carrying the same combo
 // (Dashboard's `d d`) yields to the theme toggle, as it does in kbar.
-const RESERVED_SEQUENCES = new Set(['t,t', 'd,d']);
+const RESERVED_SEQUENCES = new Set(['d,d']);
 const isReserved = (shortcut?: string[]) =>
   !!shortcut?.length && RESERVED_SEQUENCES.has(shortcut.join(','));
 
@@ -57,7 +55,6 @@ export default function CommandPalette({ children }: { children: React.ReactNode
   const toggle = React.useCallback(() => setOpen((prev) => !prev), []);
 
   const { resolvedTheme, setTheme } = useTheme();
-  const { activeTheme, setActiveTheme } = useThemeConfig();
   const filteredGroups = useFilteredNavGroups(navGroups);
 
   const actions = React.useMemo<PaletteAction[]>(() => {
@@ -92,16 +89,6 @@ export default function CommandPalette({ children }: { children: React.ReactNode
 
     const themeActions: PaletteAction[] = [
       {
-        id: 'cycleTheme',
-        name: 'Switch Theme',
-        shortcut: ['t', 't'],
-        section: 'Theme',
-        perform: () => {
-          const currentIndex = THEMES.findIndex((t) => t.value === activeTheme);
-          setActiveTheme(THEMES[(currentIndex + 1) % THEMES.length].value);
-        }
-      },
-      {
         id: 'toggleDarkLight',
         name: 'Toggle Dark/Light Mode',
         shortcut: ['d', 'd'],
@@ -129,7 +116,7 @@ export default function CommandPalette({ children }: { children: React.ReactNode
       ),
       ...themeActions
     ];
-  }, [router, filteredGroups, resolvedTheme, setTheme, activeTheme, setActiveTheme]);
+  }, [router, filteredGroups, resolvedTheme, setTheme]);
 
   const groups = React.useMemo<PaletteGroup[]>(() => {
     const map = new Map<string, PaletteAction[]>();

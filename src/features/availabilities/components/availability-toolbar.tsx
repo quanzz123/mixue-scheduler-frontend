@@ -78,14 +78,14 @@ export function AvailabilityToolbar({
       <div className='flex flex-wrap items-center justify-between gap-2 text-sm'>
         <div className='flex flex-wrap items-center gap-4'>
           <span className='flex items-center gap-1.5'>
-            <span className='size-2 rounded-full bg-green-500' />
+            <span className='size-2 rounded-full bg-success' />
             Đã nộp:{' '}
             <b>
               {submittedCount}/{totalCount} nhân viên
             </b>
           </span>
           <span className='flex items-center gap-1.5'>
-            <span className='size-2 rounded-full bg-amber-500' />
+            <span className='size-2 rounded-full bg-warning' />
             Chưa nộp: <b>{pendingCount} nhân viên</b>
           </span>
         </div>

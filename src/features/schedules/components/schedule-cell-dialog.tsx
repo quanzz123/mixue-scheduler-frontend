@@ -113,28 +113,25 @@ export function ScheduleCellDialog({
                   ) : conflictStore ? (
                     <Badge
                       variant='outline'
-                      className='border-red-500/40 bg-red-500/15 text-red-400'
+                      className='border-danger/40 bg-danger-soft text-danger'
                     >
                       Trùng ca · {conflictStore}
                     </Badge>
                   ) : staff.role === 'SHIFT_LEADER' ? (
-                    <Badge
-                      variant='outline'
-                      className='border-blue-500/40 bg-blue-500/15 text-blue-400'
-                    >
+                    <Badge variant='outline' className='border-info/40 bg-info-soft text-info'>
                       Trưởng ca
                     </Badge>
                   ) : isAvailable ? (
                     <Badge
                       variant='outline'
-                      className='border-emerald-500/40 bg-emerald-500/15 text-emerald-500'
+                      className='border-success/40 bg-success-soft text-success'
                     >
                       {staff.isPrimary ? 'Rảnh · CS chính' : 'Rảnh'}
                     </Badge>
                   ) : (
                     <Badge
                       variant='outline'
-                      className='border-amber-500/40 bg-amber-500/15 text-amber-500'
+                      className='border-warning/40 bg-warning-soft text-warning'
                     >
                       Không đăng ký rảnh
                     </Badge>

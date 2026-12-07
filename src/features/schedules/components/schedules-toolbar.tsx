@@ -87,7 +87,7 @@ export function SchedulesToolbar({
           {isAutoGenerating ? (
             <Spinner className='mr-1.5 h-4 w-4' />
           ) : (
-            <Icons.sparkles className='mr-1.5 h-4 w-4 text-amber-500' />
+            <Icons.sparkles className='mr-1.5 h-4 w-4 text-warning' />
           )}
           Tự động xếp cửa hàng này
         </Button>

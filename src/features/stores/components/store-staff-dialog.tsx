@@ -211,7 +211,7 @@ function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps)
                   <p className='truncate text-sm font-medium'>{user.fullName}</p>
                   <p className='text-xs text-muted-foreground'>{user.phone}</p>
                   {primaryElsewhere(user, storeId) ? (
-                    <p className='text-xs text-amber-600 dark:text-amber-500'>
+                    <p className='text-xs text-warning'>
                       Quán chính hiện tại: {primaryElsewhere(user, storeId)}
                     </p>
                   ) : null}
