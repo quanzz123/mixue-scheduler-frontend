@@ -14,8 +14,12 @@ interface SchedulesToolbarProps {
   onAutoFillStore: () => void;
   onOpenAutoFillMulti: () => void;
   onClearStore: () => void;
+  onExportStore: () => void;
+  onExportAll: () => void;
   disabled?: boolean;
   isAutoGenerating?: boolean;
+  isExportingStore?: boolean;
+  isExporting?: boolean;
 }
 
 export function SchedulesToolbar({
@@ -27,8 +31,12 @@ export function SchedulesToolbar({
   onAutoFillStore,
   onOpenAutoFillMulti,
   onClearStore,
+  onExportStore,
+  onExportAll,
   disabled,
-  isAutoGenerating
+  isAutoGenerating,
+  isExportingStore,
+  isExporting
 }: SchedulesToolbarProps) {
   return (
     <div className='flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card px-3 py-2.5'>
@@ -101,6 +109,34 @@ export function SchedulesToolbar({
           disabled={disabled}
         >
           Xóa lịch nháp cửa hàng này
+        </Button>
+        <Button
+          type='button'
+          variant='outline'
+          size='sm'
+          onClick={onExportStore}
+          disabled={disabled || isExportingStore}
+        >
+          {isExportingStore ? (
+            <Spinner className='mr-1.5 h-4 w-4' />
+          ) : (
+            <Icons.upload className='mr-1.5 h-4 w-4 rotate-180' />
+          )}
+          Xuất lịch cửa hàng này
+        </Button>
+        <Button
+          type='button'
+          variant='outline'
+          size='sm'
+          onClick={onExportAll}
+          disabled={disabled || isExporting}
+        >
+          {isExporting ? (
+            <Spinner className='mr-1.5 h-4 w-4' />
+          ) : (
+            <Icons.upload className='mr-1.5 h-4 w-4 rotate-180' />
+          )}
+          Xuất lịch tất cả
         </Button>
       </div>
     </div>

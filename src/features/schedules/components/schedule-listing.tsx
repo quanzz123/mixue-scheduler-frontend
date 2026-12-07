@@ -11,6 +11,8 @@ import {
   autoGenerateBulkSchedulesMutation,
   autoGenerateSchedulesMutation,
   bulkSyncSchedulesMutation,
+  exportAllSchedulesMutation,
+  exportStoreSchedulesMutation,
   publishSchedulesMutation
 } from '../api/mutations';
 import {
@@ -42,6 +44,15 @@ import { SchedulesStaffHours } from './schedules-staff-hours';
 import { SchedulesToolbar, type ScheduleStatusFilter } from './schedules-toolbar';
 
 const DAY_NAMES = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+
+function downloadXlsxBlob(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 /** Unsaved draft edits: storeId -> ("YYYY-MM-DD|PERIOD" -> draft userIds). */
 type EditsByStore = Record<string, Record<string, string[]>>;
@@ -102,6 +113,31 @@ export default function ScheduleListing() {
     ...autoGenerateBulkSchedulesMutation,
     onError: (err) => toast.error(err.message || 'Không thể tự động xếp lịch nhiều cửa hàng.')
   });
+
+  const exportAllMutation = useMutation(exportAllSchedulesMutation);
+  const exportStoreMutation = useMutation(exportStoreSchedulesMutation);
+
+  const handleExportAll = () => {
+    exportAllMutation.mutate(
+      { startDate, endDate, status: statusFilter },
+      {
+        onSuccess: (blob) => downloadXlsxBlob(blob, `lich-lam-viec-${startDate}_${endDate}.xlsx`),
+        onError: (err) => toast.error(err.message || 'Không thể xuất file lịch làm việc.')
+      }
+    );
+  };
+
+  const handleExportStore = () => {
+    if (!activeStoreId) return;
+    exportStoreMutation.mutate(
+      { startDate, endDate, storeId: activeStoreId, status: statusFilter },
+      {
+        onSuccess: (blob) =>
+          downloadXlsxBlob(blob, `lich-lam-viec-${activeStore.name}-${startDate}_${endDate}.xlsx`),
+        onError: (err) => toast.error(err.message || 'Không thể xuất file lịch cửa hàng.')
+      }
+    );
+  };
 
   const isMutating =
     syncMutation.isPending ||
@@ -464,8 +500,12 @@ export default function ScheduleListing() {
         onAutoFillStore={handleAutoGenerate}
         onOpenAutoFillMulti={() => setAutoMultiOpen(true)}
         onClearStore={handleClearActiveStore}
+        onExportStore={handleExportStore}
+        onExportAll={handleExportAll}
         disabled={isMutating || !activeStoreId}
         isAutoGenerating={autoGenerateMutation.isPending}
+        isExportingStore={exportStoreMutation.isPending}
+        isExporting={exportAllMutation.isPending}
       />
 
       {shortages.length > 0 ? (

@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import * as z from 'zod';
 import { authMiddleware } from '@/features/auth/api/middleware';
-import { apiFetch } from '@/lib/api.server';
+import { apiFetch, apiFetchFile } from '@/lib/api.server';
 import type {
   AutoGenerateSchedulesResponse,
   PublishSchedulesResponse,
@@ -16,21 +16,33 @@ import type {
 const dateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const periodSchema = z.enum(['MORNING', 'AFTERNOON', 'EVENING']);
 
+const scheduleFiltersSchema = z.object({
+  startDate: dateSchema,
+  endDate: dateSchema,
+  storeId: z.string().min(1).optional(),
+  status: z.enum(['DRAFT', 'PUBLISHED']).optional()
+});
+
 export const getSchedules = createServerFn({ method: 'GET' })
   .middleware([authMiddleware])
-  .validator(
-    z.object({
-      startDate: dateSchema,
-      endDate: dateSchema,
-      storeId: z.string().min(1).optional(),
-      status: z.enum(['DRAFT', 'PUBLISHED']).optional()
-    })
-  )
+  .validator(scheduleFiltersSchema)
   .handler(({ data }) =>
     apiFetch<WeeklySchedulesResponse>('/schedules', {
       query: data
     })
   );
+
+/** Exports all schedules matching the filters as a base64-encoded `.xlsx` file. */
+export const exportAllSchedules = createServerFn({ method: 'GET' })
+  .middleware([authMiddleware])
+  .validator(scheduleFiltersSchema)
+  .handler(({ data }) => apiFetchFile('/schedules/export-all', data));
+
+/** Exports schedules for a single store as a base64-encoded `.xlsx` file. */
+export const exportStoreSchedules = createServerFn({ method: 'GET' })
+  .middleware([authMiddleware])
+  .validator(scheduleFiltersSchema.extend({ storeId: z.string().min(1) }))
+  .handler(({ data }) => apiFetchFile('/schedules/export', data));
 
 export const bulkSyncSchedules = createServerFn({ method: 'POST' })
   .middleware([authMiddleware])
