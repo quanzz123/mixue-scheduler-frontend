@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { FieldGroup } from '@/components/ui/field';
 import { useAppForm } from '@/lib/form';
@@ -17,7 +18,6 @@ import { createUserMutation, updateUserMutation } from '../api/mutations';
 import type { User } from '../api/types';
 import { toast } from 'sonner';
 import { createUserSchema, updateUserSchema, type UserFormValues } from '../schemas/user';
-import { ROLE_OPTIONS } from './users-table/options';
 
 interface UserFormSheetProps {
   user?: User;
@@ -26,6 +26,7 @@ interface UserFormSheetProps {
 }
 
 export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) {
+  const { t } = useTranslation();
   const isEdit = !!user;
 
   // Per-call callbacks (passed to `mutateAsync`) run in addition to the shared
@@ -54,20 +55,20 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
           { id: user.id, values },
           {
             onSuccess: () => {
-              toast.success('Đã cập nhật nhân viên');
+              toast.success(t('users.toasts.updated'));
               onOpenChange(false);
             },
-            onError: (error) => toast.error(error.message || 'Cập nhật thất bại')
+            onError: (error) => toast.error(error.message || t('users.toasts.updateError'))
           }
         );
       } else {
         await createMutation.mutateAsync(value, {
           onSuccess: () => {
-            toast.success('Đã tạo nhân viên');
+            toast.success(t('users.toasts.created'));
             onOpenChange(false);
             form.reset();
           },
-          onError: (error) => toast.error(error.message || 'Tạo nhân viên thất bại')
+          onError: (error) => toast.error(error.message || t('users.toasts.createError'))
         });
       }
     }
@@ -90,9 +91,9 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className='flex flex-col'>
         <SheetHeader>
-          <SheetTitle>{isEdit ? 'Sửa nhân viên' : 'Thêm nhân viên'}</SheetTitle>
+          <SheetTitle>{isEdit ? t('users.editUser') : t('users.addUser')}</SheetTitle>
           <SheetDescription>
-            {isEdit ? 'Cập nhật thông tin nhân viên.' : 'Nhập thông tin để tạo nhân viên mới.'}
+            {isEdit ? t('users.editDescription') : t('users.addDescription')}
           </SheetDescription>
         </SheetHeader>
 
@@ -109,7 +110,11 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
               <form.AppField
                 name='fullName'
                 children={(field) => (
-                  <field.TextField label='Họ và tên' required placeholder='Nguyễn Văn A' />
+                  <field.TextField
+                    label={t('users.fields.fullName')}
+                    required
+                    placeholder={t('users.fields.fullNamePlaceholder')}
+                  />
                 )}
               />
 
@@ -117,7 +122,7 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
                 name='phone'
                 children={(field) => (
                   <field.TextField
-                    label='Số điện thoại'
+                    label={t('users.fields.phone')}
                     required
                     type='tel'
                     placeholder='0900000001'
@@ -130,11 +135,11 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
                   name='password'
                   children={(field) => (
                     <field.TextField
-                      label='Mật khẩu'
+                      label={t('users.fields.password')}
                       required
                       type='password'
                       autoComplete='new-password'
-                      description='Tối thiểu 8 ký tự.'
+                      description={t('users.fields.passwordDesc')}
                     />
                   )}
                 />
@@ -144,10 +149,14 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
                 name='role'
                 children={(field) => (
                   <field.SelectField
-                    label='Vai trò'
+                    label={t('users.fields.role')}
                     required
-                    options={ROLE_OPTIONS}
-                    placeholder='Chọn vai trò'
+                    options={[
+                      { label: t('roles.ADMIN'), value: 'ADMIN' },
+                      { label: t('roles.SHIFT_LEADER'), value: 'SHIFT_LEADER' },
+                      { label: t('roles.PART_TIME'), value: 'PART_TIME' }
+                    ]}
+                    placeholder={t('users.fields.rolePlaceholder')}
                   />
                 )}
               />
@@ -156,7 +165,7 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
                 name='maxHoursPerWeek'
                 children={(field) => (
                   <field.TextField
-                    label='Số giờ tối đa / tuần'
+                    label={t('users.fields.maxHoursPerWeek')}
                     type='number'
                     min={4}
                     max={168}
@@ -171,7 +180,7 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
 
         <SheetFooter>
           <Button type='button' variant='outline' onClick={() => onOpenChange(false)}>
-            Hủy
+            {t('actions.cancel')}
           </Button>
           <Button type='submit' form='user-form-sheet' disabled={isPending}>
             {isPending ? (
@@ -179,7 +188,7 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
             ) : (
               <Icons.check data-icon='inline-start' />
             )}
-            {isEdit ? 'Cập nhật' : 'Tạo mới'}
+            {isEdit ? t('actions.edit') : t('actions.save')}
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -188,12 +197,13 @@ export function UserFormSheet({ user, open, onOpenChange }: UserFormSheetProps) 
 }
 
 export function UserFormSheetTrigger() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <Button onClick={() => setOpen(true)}>
-        <Icons.add className='mr-2 h-4 w-4' /> Thêm nhân viên
+        <Icons.add className='mr-2 h-4 w-4' /> {t('users.addUser')}
       </Button>
       <UserFormSheet open={open} onOpenChange={setOpen} />
     </>

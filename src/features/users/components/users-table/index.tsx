@@ -1,15 +1,17 @@
-import { useDeferredValue } from 'react';
+import { useDeferredValue, useMemo } from 'react';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { useQueryStates } from 'nuqs';
 import { DataTable } from '@/components/data-table/data-table';
 import { useDataTable } from '@/hooks/use-data-table';
 import { UserDetail } from '../user-detail-panel';
 import { UsersToolbar } from '../users-toolbar';
-import { useSuspenseQuery } from '@tanstack/react-query';
-import { useQueryStates } from 'nuqs';
 import { usersQueryOptions } from '../../api/queries';
-import { columns } from './columns';
+import { getColumns } from './columns';
 import { getUserFilters, usersSearchParams } from './search-params';
 
 export function UsersTable() {
+  const { t } = useTranslation();
   const [search] = useQueryStates(usersSearchParams);
   // Query with the deferred params: a new filter keeps the current rows on
   // screen while its query suspends, instead of flashing the Suspense fallback.
@@ -18,6 +20,7 @@ export function UsersTable() {
   const { data } = useSuspenseQuery(usersQueryOptions(getUserFilters(deferredSearch)));
 
   const pageCount = Math.ceil(data.meta.total / deferredSearch.perPage);
+  const columns = useMemo(() => getColumns(t), [t]);
 
   const { table } = useDataTable({
     data: data.items,

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -44,6 +45,7 @@ function toStaff(items: UserAvailability[], weekDates: string[]): AvailabilitySt
 type Edits = Record<string, string[]>;
 
 export default function AvailabilityListing() {
+  const { t } = useTranslation();
   const [weekStart, setWeekStart] = useState(() => getWeekStart(new Date()));
   const [search, setSearch] = useState('');
   const [storeId, setStoreId] = useState('');
@@ -139,9 +141,9 @@ export default function AvailabilityListing() {
         // Runs after the list has been refetched, so the saved rows never flash back.
         onSuccess: () => {
           setEdits({});
-          toast.success('Đã lưu lịch rảnh.');
+          toast.success(t('availabilities.saveSuccess'));
         },
-        onError: (err) => toast.error(err.message || 'Không thể lưu lịch rảnh.')
+        onError: (err) => toast.error(err.message || t('availabilities.saveError'))
       }
     );
   };
@@ -203,13 +205,13 @@ export default function AvailabilityListing() {
           </tr>
         ) : isError ? (
           <tr>
-            <td colSpan={8} aria-label='Lỗi tải dữ liệu' className='px-3 py-6'>
+            <td colSpan={8} aria-label={t('errors.title')} className='px-3 py-6'>
               <div className='flex flex-col items-start gap-3'>
                 <p className='text-sm text-destructive'>
-                  {error.message || 'Không thể tải lịch rảnh nhân viên.'}
+                  {error.message || t('availabilities.loadError')}
                 </p>
                 <Button variant='outline' size='sm' onClick={() => void refetch()}>
-                  Thử lại
+                  {t('actions.retry')}
                 </Button>
               </div>
             </td>
@@ -217,9 +219,7 @@ export default function AvailabilityListing() {
         ) : staff.length === 0 ? (
           <tr>
             <td colSpan={8} className='py-6 text-center text-sm text-muted-foreground'>
-              {isFiltering
-                ? 'Không có nhân viên phù hợp với bộ lọc.'
-                : 'Chưa có nhân viên part-time nào.'}
+              {isFiltering ? t('availabilities.emptyFiltered') : t('availabilities.empty')}
             </td>
           </tr>
         ) : (

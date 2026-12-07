@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Icons } from '@/components/icons';
 import {
   Table,
@@ -21,10 +22,27 @@ export const SCHEDULE_PERIODS: Array<{
   key: ShiftPeriod;
   label: string;
   time: string;
+  chipClass: string;
 }> = [
-  { key: 'MORNING', label: 'Ca sáng', time: '08:00 - 12:00' },
-  { key: 'AFTERNOON', label: 'Ca chiều', time: '13:00 - 17:00' },
-  { key: 'EVENING', label: 'Ca tối', time: '18:00 - 22:00' }
+  {
+    key: 'MORNING',
+    label: 'Ca sáng',
+    time: '08:00 - 12:00',
+    chipClass: 'border-l-[3px] border-l-shift-morning bg-shift-morning-soft text-shift-morning-ink'
+  },
+  {
+    key: 'AFTERNOON',
+    label: 'Ca chiều',
+    time: '13:00 - 17:00',
+    chipClass:
+      'border-l-[3px] border-l-shift-afternoon bg-shift-afternoon-soft text-shift-afternoon-ink'
+  },
+  {
+    key: 'EVENING',
+    label: 'Ca tối',
+    time: '18:00 - 22:00',
+    chipClass: 'border-l-[3px] border-l-shift-evening bg-shift-evening-soft text-shift-evening-ink'
+  }
 ];
 
 export type CellAssignedPerson = {
@@ -50,6 +68,8 @@ export function SchedulesMatrix({
   onCellClick,
   onRemoveDraftStaff
 }: SchedulesMatrixProps) {
+  const { t } = useTranslation();
+
   return (
     <div className='flex flex-col gap-2.5'>
       <div className='overflow-x-auto rounded-lg border bg-card'>
@@ -57,7 +77,7 @@ export function SchedulesMatrix({
           <TableHeader>
             <TableRow>
               <TableHead className='sticky left-0 z-10 w-[108px] min-w-[108px] bg-card text-center text-xs tracking-wider uppercase sm:w-[125px] sm:min-w-[125px]'>
-                Ca
+                {t('schedules.matrix.shiftHeader')}
               </TableHead>
               {days.map((day) => (
                 <TableHead key={day.key} className='min-w-[120px] text-center sm:min-w-[135px]'>
@@ -73,8 +93,15 @@ export function SchedulesMatrix({
             {SCHEDULE_PERIODS.map((period) => (
               <TableRow key={period.key} className='align-top'>
                 <TableCell className='sticky left-0 z-10 bg-card pt-3.5'>
-                  <div className='flex flex-col'>
-                    <span className='font-medium'>{period.label}</span>
+                  <div className='flex flex-col items-start gap-1'>
+                    <span
+                      className={cn(
+                        'inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold',
+                        period.chipClass
+                      )}
+                    >
+                      {t(`periods.${period.key}`)}
+                    </span>
                     <span className='text-[11px] text-muted-foreground sm:text-xs'>
                       {period.time}
                     </span>
@@ -106,12 +133,11 @@ export function SchedulesMatrix({
                         }}
                         className={cn(
                           'flex min-h-[112px] cursor-pointer flex-col gap-2 rounded-md border p-2 transition-colors',
-                          isFull &&
-                            'border-emerald-500/50 bg-emerald-500/15 hover:bg-emerald-500/20',
-                          isPartial && 'border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/20',
+                          isFull && 'border-success/50 bg-success-soft/60 hover:bg-success-soft',
+                          isPartial && 'border-warning/50 bg-warning-soft/60 hover:bg-warning-soft',
                           !isFull &&
                             !isPartial &&
-                            'border-red-500/40 bg-red-500/15 hover:bg-red-500/20'
+                            'border-danger/60 bg-danger-soft/50 hover:bg-danger-soft'
                         )}
                       >
                         <div className='flex items-center justify-between text-xs font-semibold'>
@@ -119,15 +145,15 @@ export function SchedulesMatrix({
                             {assignedCount}/{required}
                           </span>
                           {isFull ? (
-                            <Icons.check className='h-3.5 w-3.5 text-emerald-500' />
+                            <Icons.check className='h-3.5 w-3.5 text-success' />
                           ) : (
                             <span
                               className={cn(
                                 'text-[11px] font-medium',
-                                isPartial ? 'text-amber-500' : 'text-red-400'
+                                isPartial ? 'text-warning' : 'text-danger'
                               )}
                             >
-                              thiếu {missing}
+                              {t('schedules.matrix.missing', { count: missing })}
                             </span>
                           )}
                         </div>
@@ -140,11 +166,13 @@ export function SchedulesMatrix({
                             >
                               <span className='truncate font-medium'>{person.fullName}</span>
                               {person.status === 'PUBLISHED' ? (
-                                <Icons.check className='h-3 w-3 shrink-0 text-emerald-500' />
+                                <Icons.check className='h-3 w-3 shrink-0 text-success' />
                               ) : (
                                 <button
                                   type='button'
-                                  aria-label={`Xóa ${person.fullName}`}
+                                  aria-label={t('schedules.matrix.removeStaffAria', {
+                                    name: person.fullName
+                                  })}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     onRemoveDraftStaff(day.key, period.key, person.userId);
@@ -169,18 +197,18 @@ export function SchedulesMatrix({
 
       <div className='flex flex-wrap items-center gap-4 px-1 text-xs text-muted-foreground'>
         <span className='flex items-center gap-1.5'>
-          <span className='h-3 w-3 rounded-sm border border-emerald-500/60 bg-emerald-500/20' />
-          <span>Đủ người</span>
+          <span className='h-3 w-3 rounded-sm border border-success/60 bg-success-soft' />
+          <span>{t('schedules.matrix.legendFull')}</span>
         </span>
         <span className='flex items-center gap-1.5'>
-          <span className='h-3 w-3 rounded-sm border border-amber-500/60 bg-amber-500/20' />
-          <span>Thiếu người</span>
+          <span className='h-3 w-3 rounded-sm border border-warning/60 bg-warning-soft' />
+          <span>{t('schedules.matrix.legendPartial')}</span>
         </span>
         <span className='flex items-center gap-1.5'>
-          <span className='h-3 w-3 rounded-sm border border-red-500/50 bg-red-500/20' />
-          <span>Chưa có ai</span>
+          <span className='h-3 w-3 rounded-sm border border-danger/60 bg-danger-soft' />
+          <span>{t('schedules.matrix.legendEmpty')}</span>
         </span>
-        <span className='text-muted-foreground/80'>Bấm vào ô để thêm/bớt nhân viên</span>
+        <span className='text-muted-foreground/80'>{t('schedules.matrix.legendHint')}</span>
       </div>
     </div>
   );

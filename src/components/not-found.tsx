@@ -1,4 +1,5 @@
 import { useRouter } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 
@@ -7,10 +8,8 @@ type NotFoundProps = {
   description?: string;
 };
 
-export function NotFound({
-  title = 'Không tìm thấy trang',
-  description = 'Xin lỗi, trang bạn đang tìm không tồn tại hoặc đã bị di chuyển.'
-}: NotFoundProps) {
+export function NotFound({ title, description }: NotFoundProps) {
+  const { t } = useTranslation();
   const router = useRouter();
 
   return (
@@ -18,14 +17,14 @@ export function NotFound({
       <span className='bg-linear-to-b from-foreground to-transparent bg-clip-text text-[10rem] leading-none font-extrabold text-transparent'>
         404
       </span>
-      <h2 className='font-heading my-2 text-2xl font-bold'>{title}</h2>
-      <p>{description}</p>
+      <h2 className='font-heading my-2 text-2xl font-bold'>{title ?? t('notFound.title')}</h2>
+      <p>{description ?? t('notFound.description')}</p>
       <div className='mt-8 flex justify-center gap-2'>
         <Button onClick={() => router.history.back()} variant='default' size='lg'>
-          Quay lại
+          {t('actions.goBack')}
         </Button>
         <Button onClick={() => router.navigate({ to: '/' })} variant='ghost' size='lg'>
-          Trang chủ
+          {t('actions.home')}
         </Button>
       </div>
     </div>

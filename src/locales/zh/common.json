@@ -1,0 +1,368 @@
+{
+  "brand": {
+    "name": "Mixue Scheduler",
+    "subtitle": "排班管理系统",
+    "tagline": "蜜雪冰城排班调度系统",
+    "quote": "在一个界面上轻松管理员工空闲时间、自动排班并协调各蜜雪冰城门店人力。"
+  },
+  "language": {
+    "label": "语言",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh": "中文"
+  },
+  "nav": {
+    "groups": {
+      "management": "管理"
+    },
+    "items": {
+      "stores": "门店",
+      "availabilities": "空闲时间",
+      "schedules": "排班",
+      "users": "员工"
+    }
+  },
+  "actions": {
+    "retry": "重试",
+    "retrying": "重试中...",
+    "goBack": "返回",
+    "home": "首页",
+    "save": "保存",
+    "saving": "保存中...",
+    "cancel": "取消",
+    "close": "关闭",
+    "done": "完成",
+    "edit": "编辑",
+    "delete": "删除",
+    "confirm": "确认",
+    "clearFilters": "清除筛选",
+    "openMenu": "打开菜单",
+    "menuTitle": "操作",
+    "discardChanges": "放弃更改"
+  },
+  "errors": {
+    "title": "出错了",
+    "description": "无法加载数据，请重试或返回首页。"
+  },
+  "notFound": {
+    "title": "未找到页面",
+    "description": "抱歉，您访问的页面不存在或已被移动。"
+  },
+  "roles": {
+    "ADMIN": "管理员",
+    "SHIFT_LEADER": "班长",
+    "PART_TIME": "兼职"
+  },
+  "days": {
+    "sun": "周日",
+    "mon": "周一",
+    "tue": "周二",
+    "wed": "周三",
+    "thu": "周四",
+    "fri": "周五",
+    "sat": "周六"
+  },
+  "periods": {
+    "MORNING": "早班",
+    "AFTERNOON": "中班",
+    "EVENING": "晚班",
+    "short": {
+      "MORNING": "早",
+      "AFTERNOON": "中",
+      "EVENING": "晚"
+    },
+    "title": {
+      "MORNING": "早班",
+      "AFTERNOON": "中班",
+      "EVENING": "晚班"
+    }
+  },
+  "routes": {
+    "availabilities": {
+      "title": "员工空闲时间",
+      "description": "兼职员工每周空闲时间表"
+    },
+    "schedules": {
+      "title": "多门店排班",
+      "description": "安排、核查人力定额并发布每周排班"
+    },
+    "stores": {
+      "title": "门店",
+      "description": "门店列表"
+    },
+    "users": {
+      "title": "员工",
+      "description": "员工管理"
+    }
+  },
+  "auth": {
+    "title": "登录",
+    "subtitle": "输入手机号和密码以登录",
+    "phone": "手机号",
+    "password": "密码",
+    "submit": "登录",
+    "networkError": "无法连接到服务器，请重试。"
+  },
+  "notifications": {
+    "title": "通知",
+    "description": "查看并管理您的所有通知。",
+    "newCount": "{{count}} 条未读",
+    "markAllRead": "全部标为已读",
+    "empty": "暂无通知",
+    "tabs": {
+      "all": "全部 ({{count}})",
+      "unread": "未读 ({{count}})",
+      "read": "已读 ({{count}})"
+    }
+  },
+  "availabilities": {
+    "allStores": "门店：全部",
+    "selectStoreAria": "选择门店",
+    "prevWeek": "上一周",
+    "nextWeek": "下一周",
+    "searchPlaceholder": "搜索姓名/手机号...",
+    "searchAria": "搜索员工",
+    "bulkImport": "批量导入",
+    "submitted": "已提交：",
+    "pending": "未提交：",
+    "staffCount": "{{submitted}}/{{total}} 人",
+    "pendingCount": "{{count}} 人",
+    "staffHeader": "员工（兼职）",
+    "saveAll": "全部保存",
+    "primarySuffix": "（主店）",
+    "registeredShifts": "已选：{{count}} 班",
+    "notSubmitted": "未提交排班",
+    "loadError": "无法加载员工空闲时间。",
+    "emptyFiltered": "没有符合筛选条件的员工。",
+    "empty": "暂无兼职员工。",
+    "saveSuccess": "已保存空闲时间。",
+    "saveError": "无法保存空闲时间。",
+    "pagination": {
+      "total": "共 {{total}} 名员工",
+      "rowsPerPage": "每页行数",
+      "rowsPerPageAria": "每页显示行数",
+      "pageOf": "第 {{page}} / {{totalPages}} 页",
+      "firstPage": "首页",
+      "prevPage": "上一页",
+      "nextPage": "下一页",
+      "lastPage": "末页"
+    },
+    "import": {
+      "title": "批量导入空闲时间",
+      "week": "第 {{weekLabel}} 周",
+      "step1": "第 1 步：下载 Excel 模板",
+      "exportTemplate": "导出 Excel 模板",
+      "exportError": "无法导出模板。",
+      "step2": "第 2 步：上传已填写的文件进行校验",
+      "pickHint": "点击选择 .xlsx 文件（最大 2MB）",
+      "onlyXlsx": "仅支持 .xlsx 文件。",
+      "tooLarge": "文件超过 2MB。",
+      "resultTitle": "校验结果",
+      "checking": "正在校验文件...",
+      "checkError": "无法校验文件。",
+      "emptyHint": "选择文件以查看校验结果。",
+      "confirm": "确认导入",
+      "appliedToast": "已导入 {{count}} 名员工的空闲时间，请点击“全部保存”进行保存。",
+      "validCount": "有效：",
+      "errorCount": "错误：",
+      "rowError": "第 {{row}} 行",
+      "columnError": " · 第 {{column}} 列",
+      "shiftsCount": "{{count}} 班"
+    }
+  },
+  "schedules": {
+    "status": {
+      "DRAFT": "草稿 (DRAFT)",
+      "PUBLISHED": "已发布 (PUBLISHED)"
+    },
+    "toolbar": {
+      "autoFillStore": "自动排班当前门店",
+      "autoFillMulti": "自动排班多门店",
+      "clearStore": "清空当前门店草稿",
+      "exportStore": "导出当前门店",
+      "exportAll": "导出全部"
+    },
+    "shortagesWarning": "警告：自动排班后仍有 {{count}} 个班次人手不足",
+    "shortageMissing": "（缺 {{count}} 人）",
+    "filledPositions": "已安排 {{filled}}/{{total}} 个岗位",
+    "saveDraft": "保存草稿",
+    "publish": "发布排班",
+    "matrix": {
+      "shiftHeader": "班次",
+      "missing": "缺 {{count}} 人",
+      "removeStaffAria": "移除 {{name}}",
+      "legendFull": "满员",
+      "legendPartial": "缺人",
+      "legendEmpty": "未安排",
+      "legendHint": "点击单元格添加或移除员工"
+    },
+    "staffHours": {
+      "title": "本周班次统计（全系统）",
+      "empty": "暂无员工。",
+      "shiftsCount": "{{count}} 班"
+    },
+    "cellDialog": {
+      "peopleCount": "{{selected}}/{{required}} 人",
+      "emptyStaff": "该门店尚未分配员工。",
+      "primaryBadge": " · 主店",
+      "supportBadge": " · 支援",
+      "published": "已发布",
+      "conflict": "班次冲突 · {{store}}",
+      "availablePrimary": "空闲 · 主店",
+      "available": "空闲",
+      "notAvailable": "未登记空闲"
+    },
+    "autoMultiDialog": {
+      "title": "多门店自动排班",
+      "description": "选择需要生成第 {{weekLabel}} 周排班建议的门店。结果将作为草稿展示，供您保存前核对。",
+      "selectedStores": "已选",
+      "storesSuffix": "/{{total}} 家门店",
+      "selectAll": "全选",
+      "deselectAll": "取消全选",
+      "defaultPerShift": "默认每班 {{count}} 人",
+      "running": "排班中...",
+      "submit": "开始自动排班"
+    },
+    "toasts": {
+      "syncError": "无法保存草稿排班。",
+      "syncSuccess": "草稿排班已保存。",
+      "publishError": "无法发布排班。",
+      "publishSuccess": "排班已发布。",
+      "autoGenError": "无法自动排班。",
+      "autoGenSuccess": "已生成排班建议，请点击“保存草稿”或“发布排班”确认。",
+      "autoGenMultiError": "无法自动排班多门店。",
+      "autoGenMultiSuccess": "已为 {{count}} 家门店生成排班建议。",
+      "exportAllError": "无法导出排班文件。",
+      "exportStoreError": "无法导出门店排班文件。"
+    }
+  },
+  "stores": {
+    "addStore": "添加门店",
+    "editStore": "编辑门店",
+    "addDescription": "填写信息以创建新门店。",
+    "editDescription": "更新门店信息。",
+    "fields": {
+      "name": "门店名称",
+      "namePlaceholder": "蜜雪冰城 1店 - 黎笋路",
+      "address": "地址",
+      "addressPlaceholder": "河内市还剑郡黎笋路 123 号",
+      "staffPerShift": "每班人数",
+      "staffCount": "员工总数",
+      "createdAt": "创建时间",
+      "updatedAt": "最后更新"
+    },
+    "searchPlaceholder": "搜索名称或地址...",
+    "tabs": {
+      "info": "基本信息",
+      "staff": "员工 ({{count}})",
+      "shiftRequirements": "班次定额"
+    },
+    "actions": {
+      "manageStaff": "管理员工",
+      "deleteTitle": "删除门店？",
+      "deleteDesc": "门店“{{name}}”将被删除，此操作无法撤销。"
+    },
+    "staffTab": {
+      "loadError": "无法加载员工列表。",
+      "emptyFiltered": "没有符合筛选条件的员工。",
+      "empty": "该门店暂无员工。",
+      "searchPlaceholder": "搜索姓名或手机号...",
+      "searchAria": "搜索员工",
+      "allRoles": "全部角色",
+      "allStatuses": "全部状态",
+      "active": "启用",
+      "inactive": "已锁定",
+      "allStores": "全部门店",
+      "primaryStore": "主店",
+      "otherStore": "非主店",
+      "columns": {
+        "fullName": "姓名",
+        "phone": "手机号",
+        "role": "角色",
+        "maxHours": "每周上限工时",
+        "primary": "主店",
+        "status": "状态"
+      }
+    },
+    "staffDialog": {
+      "title": "{{name}} 的员工",
+      "description": "选择在该门店工作的员工并标记其主店。",
+      "currentPrimary": "当前主店：{{name}}",
+      "primaryLabel": "主店",
+      "selectAria": "选择 {{name}}",
+      "saveSuccess": "已更新门店员工",
+      "saveError": "无法更新门店员工。",
+      "loadError": "无法加载员工列表。"
+    },
+    "shiftReq": {
+      "edit": "编辑",
+      "resetDefault": "恢复默认",
+      "defaultNote": "默认每班 {{count}} 人",
+      "saveSuccess": "已更新班次定额",
+      "saveError": "无法保存班次定额。",
+      "loadError": "无法加载班次定额。"
+    },
+    "toasts": {
+      "created": "门店已创建",
+      "createError": "创建门店失败",
+      "updated": "门店已更新",
+      "updateError": "更新门店失败",
+      "deleted": "门店已删除",
+      "deleteError": "删除门店失败"
+    }
+  },
+  "users": {
+    "addUser": "添加员工",
+    "editUser": "编辑员工",
+    "addDescription": "填写信息以创建新员工。",
+    "editDescription": "更新员工信息。",
+    "fields": {
+      "fullName": "姓名",
+      "fullNamePlaceholder": "张三",
+      "phone": "手机号",
+      "phoneShort": "手机号",
+      "password": "密码",
+      "passwordDesc": "至少 8 位字符。",
+      "role": "角色",
+      "rolePlaceholder": "选择角色",
+      "maxHoursPerWeek": "每周上限工时",
+      "status": "状态",
+      "stores": "所属门店",
+      "primaryTag": "（主店）"
+    },
+    "searchPlaceholder": "搜索姓名或手机号...",
+    "status": {
+      "active": "启用",
+      "inactive": "已锁定"
+    },
+    "actions": {
+      "resetPassword": "重置密码",
+      "lockAccount": "锁定账号",
+      "unlockAccount": "启用账号",
+      "lockTitle": "锁定账号？",
+      "unlockTitle": "启用账号？",
+      "lockDesc": "{{name}} 在重新启用前将无法登录。",
+      "unlockDesc": "{{name}} 将恢复登录权限。",
+      "lockConfirm": "锁定",
+      "unlockConfirm": "启用"
+    },
+    "resetPassword": {
+      "title": "重置密码",
+      "description": "为 {{name}} 输入新密码，请通过安全渠道发送给员工。",
+      "newPassword": "新密码",
+      "success": "已重置 {{name}} 的密码",
+      "error": "重置密码失败"
+    },
+    "toasts": {
+      "created": "员工已创建",
+      "createError": "创建员工失败",
+      "updated": "员工已更新",
+      "updateError": "更新员工失败",
+      "deleted": "员工已删除",
+      "deleteError": "删除员工失败",
+      "locked": "账号已锁定",
+      "unlocked": "账号已启用",
+      "actionError": "操作失败"
+    }
+  }
+}

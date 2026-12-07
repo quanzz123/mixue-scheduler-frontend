@@ -1,5 +1,6 @@
 import { noop } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import PageContainer from '@/components/layout/page-container';
 import { storesQueryOptions } from '@/features/stores/api/queries';
 import { StoreFormSheetTrigger } from '@/features/stores/components/store-form-sheet';
@@ -17,10 +18,12 @@ export const Route = createFileRoute('/_dashboard/stores')({
 });
 
 function StoresPage() {
+  const { t } = useTranslation();
+
   return (
     <PageContainer
-      pageTitle='Cửa hàng'
-      pageDescription='Danh sách cửa hàng'
+      pageTitle={t('routes.stores.title')}
+      pageDescription={t('routes.stores.description')}
       pageHeaderAction={<StoreFormSheetTrigger />}
     >
       <StoreListingPage />

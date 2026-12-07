@@ -30,6 +30,7 @@ import { useFilteredNavGroups } from '@/hooks/use-nav';
 import { cn } from '@/lib/utils';
 import type { NavItem } from '@/types';
 import { Link, useLocation, useRouteContext, useRouter } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { Icons } from '../icons';
 
 // Nav styling lives here so ui/sidebar.tsx stays identical to upstream.
@@ -46,6 +47,7 @@ const subItemClass =
 const railPadding = 'group-data-[collapsible=icon]:px-1';
 
 export default function AppSidebar() {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const filteredGroups = useFilteredNavGroups(navGroups);
 
@@ -62,9 +64,9 @@ export default function AppSidebar() {
                 <Icons.logo className='size-4' />
               </div>
               <div className='grid flex-1 text-left text-sm leading-tight'>
-                <span className='truncate font-medium'>Mixue Scheduler</span>
+                <span className='truncate font-medium'>{t('brand.name')}</span>
                 <span className='truncate text-xs text-muted-foreground'>
-                  Quản lý lịch làm việc
+                  {t('brand.subtitle')}
                 </span>
               </div>
             </SidebarMenuButton>
@@ -78,7 +80,7 @@ export default function AppSidebar() {
               // The rail hides labels by pulling them up over the previous group's last item
               // (-mt-8 + opacity-0); without pointer-events-none they swallow its clicks
               <SidebarGroupLabel className='group-data-[collapsible=icon]:pointer-events-none'>
-                {group.label}
+                {t(group.label)}
               </SidebarGroupLabel>
             )}
             <SidebarMenu className='gap-0.5'>
@@ -102,10 +104,12 @@ function isActivePath(pathname: string, url: string) {
 }
 
 function NavMainItem({ item, pathname }: { item: NavItem; pathname: string }) {
+  const { t } = useTranslation();
   const { state, isMobile, setOpenMobile } = useSidebar();
   const Icon = item.icon ? Icons[item.icon] : Icons.logo;
   const children = item.items ?? [];
   const closeMobile = () => setOpenMobile(false);
+  const title = t(item.title);
 
   if (children.length === 0) {
     const active = isActivePath(pathname, item.url);
@@ -113,19 +117,15 @@ function NavMainItem({ item, pathname }: { item: NavItem; pathname: string }) {
       <SidebarMenuItem>
         <SidebarMenuButton
           render={
-            <Link
-              to={item.url}
-              aria-label={item.title}
-              aria-current={active ? 'page' : undefined}
-            />
+            <Link to={item.url} aria-label={title} aria-current={active ? 'page' : undefined} />
           }
-          tooltip={item.title}
+          tooltip={title}
           isActive={active}
           className={itemClass}
           onClick={closeMobile}
         >
           <Icon />
-          <span>{item.title}</span>
+          <span>{title}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     );

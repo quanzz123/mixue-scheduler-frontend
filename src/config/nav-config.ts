@@ -4,14 +4,14 @@ import { NavGroup } from '@/types';
  * Navigation configuration
  *
  * This configuration is used for both the sidebar navigation and Cmd+K bar.
- * Items are organized into groups, each rendered with a SidebarGroupLabel.
+ * Labels and titles hold i18n keys (with plain-text fallback via `defaultValue`).
  */
 export const navGroups: NavGroup[] = [
   {
-    label: 'Quản lý',
+    label: 'nav.groups.management',
     items: [
       {
-        title: 'Cửa hàng',
+        title: 'nav.items.stores',
         url: '/stores',
         icon: 'store',
         shortcut: ['s', 's'],
@@ -19,7 +19,7 @@ export const navGroups: NavGroup[] = [
         items: []
       },
       {
-        title: 'Lịch rảnh',
+        title: 'nav.items.availabilities',
         url: '/availabilities',
         icon: 'calendar',
         shortcut: ['a', 'a'],
@@ -27,7 +27,7 @@ export const navGroups: NavGroup[] = [
         items: []
       },
       {
-        title: 'Xếp lịch',
+        title: 'nav.items.schedules',
         url: '/schedules',
         icon: 'calendar',
         shortcut: ['l', 'l'],
@@ -35,7 +35,7 @@ export const navGroups: NavGroup[] = [
         items: []
       },
       {
-        title: 'Nhân viên',
+        title: 'nav.items.users',
         url: '/users',
         icon: 'teams',
         shortcut: ['u', 'u'],

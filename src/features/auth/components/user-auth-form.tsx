@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRouter, useSearch } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FieldGroup } from '@/components/ui/field';
 import { useAppForm } from '@/lib/form';
 import { authKeys } from '../api/queries';
@@ -11,6 +12,7 @@ import { safeRedirectPath } from '../utils';
 
 /** Stores the signed-in user and continues to the page the guard redirected from. */
 function useCompleteAuth() {
+  const { t } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
   const { redirect } = useSearch({ from: '/auth' });
@@ -28,7 +30,7 @@ function useCompleteAuth() {
       queryClient.setQueryData(authKeys.user, result.user);
       await router.navigate({ href: safeRedirectPath(redirect) });
     } catch {
-      setError('Không thể kết nối tới máy chủ. Vui lòng thử lại.');
+      setError(t('auth.networkError'));
     }
   };
 
@@ -45,6 +47,7 @@ function FormError({ message }: { message: string | null }) {
 }
 
 export function SignInForm() {
+  const { t } = useTranslation();
   const signInFn = useServerFn(signIn);
   const { error, run } = useCompleteAuth();
 
@@ -67,19 +70,23 @@ export function SignInForm() {
         <form.AppField
           name='phone'
           children={(field) => (
-            <field.TextField label='Số điện thoại' type='tel' autoComplete='username' />
+            <field.TextField label={t('auth.phone')} type='tel' autoComplete='username' />
           )}
         />
         <form.AppField
           name='password'
           children={(field) => (
-            <field.TextField label='Mật khẩu' type='password' autoComplete='current-password' />
+            <field.TextField
+              label={t('auth.password')}
+              type='password'
+              autoComplete='current-password'
+            />
           )}
         />
       </FieldGroup>
       <FormError message={error} />
       <form.AppForm>
-        <form.SubmitButton className='w-full'>Đăng nhập</form.SubmitButton>
+        <form.SubmitButton className='w-full'>{t('auth.submit')}</form.SubmitButton>
       </form.AppForm>
     </form>
   );

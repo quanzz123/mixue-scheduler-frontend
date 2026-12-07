@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 export type SystemStaffShiftCount = {
@@ -12,11 +13,15 @@ interface SchedulesStaffHoursProps {
 }
 
 export function SchedulesStaffHours({ items }: SchedulesStaffHoursProps) {
+  const { t } = useTranslation();
+
   return (
     <div className='rounded-lg border bg-card p-3.5'>
-      <h3 className='mb-3 text-sm font-semibold'>Số ca trong tuần (toàn hệ thống)</h3>
+      <h3 className='mb-3 text-sm font-semibold'>{t('schedules.staffHours.title')}</h3>
       {items.length === 0 ? (
-        <p className='py-4 text-center text-xs text-muted-foreground'>Chưa có nhân viên nào.</p>
+        <p className='py-4 text-center text-xs text-muted-foreground'>
+          {t('schedules.staffHours.empty')}
+        </p>
       ) : (
         <div className='grid max-h-[340px] grid-cols-1 gap-x-4 divide-y divide-border/50 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-h-[420px] xl:grid-cols-1'>
           {items.map((item) => (
@@ -33,7 +38,7 @@ export function SchedulesStaffHours({ items }: SchedulesStaffHoursProps) {
                   item.shiftCount > 0 ? 'text-foreground' : 'text-muted-foreground'
                 )}
               >
-                {item.shiftCount} ca
+                {t('schedules.staffHours.shiftsCount', { count: item.shiftCount })}
               </span>
             </div>
           ))}

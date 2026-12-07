@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { AlertModal } from '@/components/modal/alert-modal';
 import { Badge } from '@/components/ui/badge';
@@ -29,14 +30,14 @@ interface StoreStaffDialogProps {
 }
 
 export function StoreStaffDialog({ store, open, onOpenChange }: StoreStaffDialogProps) {
+  const { t } = useTranslation();
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='sm:max-w-xl'>
         <DialogHeader>
-          <DialogTitle>Nhân viên của {store.name}</DialogTitle>
-          <DialogDescription>
-            Chọn nhân viên làm việc tại cửa hàng và đánh dấu cửa hàng chính của họ.
-          </DialogDescription>
+          <DialogTitle>{t('stores.staffDialog.title', { name: store.name })}</DialogTitle>
+          <DialogDescription>{t('stores.staffDialog.description')}</DialogDescription>
         </DialogHeader>
         {/* Mounted only while open, so the selection is re-seeded from fresh data each time. */}
         {open ? <StoreStaffPicker store={store} onClose={() => onOpenChange(false)} /> : null}
@@ -49,6 +50,7 @@ export function StoreStaffDialog({ store, open, onOpenChange }: StoreStaffDialog
 type Selection = Record<string, boolean>;
 
 function StoreStaffPicker({ store, onClose }: { store: Store; onClose: () => void }) {
+  const { t } = useTranslation();
   const usersQuery = useQuery(assignableUsersQueryOptions());
   const staffQuery = useQuery(storeStaffQueryOptions(store.id));
 
@@ -67,7 +69,7 @@ function StoreStaffPicker({ store, onClose }: { store: Store; onClose: () => voi
     return (
       <div className='flex flex-col items-start gap-3'>
         <p className='text-sm text-destructive'>
-          {error?.message || 'Không thể tải danh sách nhân viên.'}
+          {error?.message || t('stores.staffDialog.loadError')}
         </p>
         <Button
           variant='outline'
@@ -76,7 +78,7 @@ function StoreStaffPicker({ store, onClose }: { store: Store; onClose: () => voi
             void staffQuery.refetch();
           }}
         >
-          Thử lại
+          {t('actions.retry')}
         </Button>
       </div>
     );
@@ -105,6 +107,7 @@ function primaryElsewhere(user: AssignableUser, storeId: string) {
 }
 
 function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps) {
+  const { t } = useTranslation();
   const mutation = useMutation(syncStoreStaffMutation);
   const [search, setSearch] = useState('');
   // Turning on "primary" for someone who is primary elsewhere waits for confirmation.
@@ -162,10 +165,10 @@ function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps)
       },
       {
         onSuccess: () => {
-          toast.success('Đã cập nhật nhân viên của cửa hàng');
+          toast.success(t('stores.staffDialog.saveSuccess'));
           onClose();
         },
-        onError: (error) => toast.error(error.message || 'Cập nhật nhân viên thất bại')
+        onError: (error) => toast.error(error.message || t('stores.staffDialog.saveError'))
       }
     );
 
@@ -186,13 +189,13 @@ function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps)
       <Input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder='Tìm theo tên hoặc SĐT...'
-        aria-label='Tìm nhân viên'
+        placeholder={t('stores.staffTab.searchPlaceholder')}
+        aria-label={t('stores.staffTab.searchAria')}
       />
       <ul className='-mx-1 flex max-h-96 flex-col gap-1 overflow-y-auto px-1'>
         {visible.length === 0 ? (
           <li className='py-8 text-center text-sm text-muted-foreground'>
-            Không có nhân viên phù hợp.
+            {t('stores.staffTab.emptyFiltered')}
           </li>
         ) : (
           visible.map((user) => {
@@ -205,26 +208,28 @@ function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps)
                 <Checkbox
                   checked={checked}
                   onCheckedChange={(next) => toggle(user.id, next)}
-                  aria-label={`Chọn ${user.fullName}`}
+                  aria-label={t('stores.staffDialog.selectAria', { name: user.fullName })}
                 />
                 <div className='min-w-0 flex-1'>
                   <p className='truncate text-sm font-medium'>{user.fullName}</p>
                   <p className='text-xs text-muted-foreground'>{user.phone}</p>
                   {primaryElsewhere(user, storeId) ? (
-                    <p className='text-xs text-amber-600 dark:text-amber-500'>
-                      Quán chính hiện tại: {primaryElsewhere(user, storeId)}
+                    <p className='text-xs text-warning'>
+                      {t('stores.staffDialog.currentPrimary', {
+                        name: primaryElsewhere(user, storeId)
+                      })}
                     </p>
                   ) : null}
                 </div>
-                <Badge variant='outline'>{ROLE_LABELS[user.role]}</Badge>
+                <Badge variant='outline'>{t(`roles.${user.role}`)}</Badge>
                 <div className='flex items-center gap-2 text-xs text-muted-foreground'>
-                  Quán chính
+                  {t('stores.staffDialog.primaryLabel')}
                   <Switch
                     size='sm'
                     checked={selection[user.id] ?? false}
                     disabled={!checked}
                     onCheckedChange={(next) => requestPrimary(user, next)}
-                    aria-label={`Quán chính của ${user.fullName}`}
+                    aria-label={t('stores.staffDialog.primaryLabel')}
                   />
                 </div>
               </li>
@@ -233,14 +238,14 @@ function StaffSelection({ storeId, users, staff, onClose }: StaffSelectionProps)
         )}
       </ul>
       <DialogFooter className='items-center sm:justify-between'>
-        <span className='text-sm text-muted-foreground'>Đã chọn {selectedCount} nhân viên</span>
+        <span className='text-sm text-muted-foreground'>{selectedCount}</span>
         <div className='flex gap-2'>
           <Button type='button' variant='outline' onClick={onClose}>
-            Hủy
+            {t('actions.cancel')}
           </Button>
           <Button type='button' onClick={save} disabled={mutation.isPending}>
             {mutation.isPending && <Spinner data-icon='inline-start' />}
-            Lưu
+            {t('actions.save')}
           </Button>
         </div>
       </DialogFooter>

@@ -131,6 +131,42 @@
   --sidebar-accent-foreground: hsl(240 5.9% 10%);
   --sidebar-border: hsl(220 13% 91%);
   --sidebar-ring: hsl(217.2 91.2% 59.8%);
+
+  /* Semantic tokens (docs/THEME.md) */
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warning: #d97706;
+  --warning-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #0284c7;
+  --info-soft: #e0f2fe;
+
+  /* Shift tokens (docs/THEME.md) */
+  --shift-morning: #f59e0b;
+  --shift-morning-soft: #fef3c7;
+  --shift-morning-ink: #92400e;
+  --shift-afternoon: #0ea5e9;
+  --shift-afternoon-soft: #e0f2fe;
+  --shift-afternoon-ink: #075985;
+  --shift-evening: #7c3aed;
+  --shift-evening-soft: #ede9fe;
+  --shift-evening-ink: #5b21b6;
+  --shift-night: #334155;
+  --shift-night-soft: #e2e8f0;
+  --shift-night-ink: #1e293b;
+  --shift-office: #10b981;
+  --shift-office-soft: #d1fae5;
+  --shift-office-ink: #065f46;
+  --shift-ot: #ef4444;
+  --shift-ot-soft: #fee2e2;
+  --shift-ot-ink: #991b1b;
+  --shift-leave: #ec4899;
+  --shift-leave-soft: #fce7f3;
+  --shift-leave-ink: #9d174d;
+  --shift-unpaid: #94a3b8;
+  --shift-unpaid-soft: #f1f5f9;
+  --shift-unpaid-ink: #475569;
 }
 
 .dark {
@@ -142,6 +178,34 @@
   --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
   --sidebar-border: hsl(240 3.7% 15.9%);
   --sidebar-ring: hsl(217.2 91.2% 59.8%);
+
+  /* Semantic tokens (docs/THEME.md) */
+  --success: #4ade80;
+  --success-soft: #12301f;
+  --warning: #fbbf24;
+  --warning-soft: #33260d;
+  --danger: #f87171;
+  --danger-soft: #3a1518;
+  --info: #38bdf8;
+  --info-soft: #0c2a3b;
+
+  /* Shift tokens (docs/THEME.md) */
+  --shift-morning-soft: #33260d;
+  --shift-morning-ink: #fcd34d;
+  --shift-afternoon-soft: #0c2a3b;
+  --shift-afternoon-ink: #7dd3fc;
+  --shift-evening-soft: #2a1b4d;
+  --shift-evening-ink: #c4b5fd;
+  --shift-night-soft: #1e293b;
+  --shift-night-ink: #cbd5e1;
+  --shift-office-soft: #0f2e26;
+  --shift-office-ink: #6ee7b7;
+  --shift-ot-soft: #3a1518;
+  --shift-ot-ink: #fca5a5;
+  --shift-leave-soft: #3b1530;
+  --shift-leave-ink: #f9a8d4;
+  --shift-unpaid-soft: #1a2340;
+  --shift-unpaid-ink: #94a3b8;
 }
 
 @theme inline {
@@ -153,6 +217,40 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-shift-morning: var(--shift-morning);
+  --color-shift-morning-soft: var(--shift-morning-soft);
+  --color-shift-morning-ink: var(--shift-morning-ink);
+  --color-shift-afternoon: var(--shift-afternoon);
+  --color-shift-afternoon-soft: var(--shift-afternoon-soft);
+  --color-shift-afternoon-ink: var(--shift-afternoon-ink);
+  --color-shift-evening: var(--shift-evening);
+  --color-shift-evening-soft: var(--shift-evening-soft);
+  --color-shift-evening-ink: var(--shift-evening-ink);
+  --color-shift-night: var(--shift-night);
+  --color-shift-night-soft: var(--shift-night-soft);
+  --color-shift-night-ink: var(--shift-night-ink);
+  --color-shift-office: var(--shift-office);
+  --color-shift-office-soft: var(--shift-office-soft);
+  --color-shift-office-ink: var(--shift-office-ink);
+  --color-shift-ot: var(--shift-ot);
+  --color-shift-ot-soft: var(--shift-ot-soft);
+  --color-shift-ot-ink: var(--shift-ot-ink);
+  --color-shift-leave: var(--shift-leave);
+  --color-shift-leave-soft: var(--shift-leave-soft);
+  --color-shift-leave-ink: var(--shift-leave-ink);
+  --color-shift-unpaid: var(--shift-unpaid);
+  --color-shift-unpaid-soft: var(--shift-unpaid-soft);
+  --color-shift-unpaid-ink: var(--shift-unpaid-ink);
 }
 
 /* ============================================================

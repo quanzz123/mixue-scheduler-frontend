@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
@@ -19,20 +20,20 @@ import { syncStoreShiftRequirementsMutation } from '../api/mutations';
 import { storeShiftRequirementsQueryOptions } from '../api/queries';
 import type { ShiftPeriod, Store } from '../api/types';
 
-const DAYS_OF_WEEK: Array<{ dayOfWeek: number; label: string }> = [
-  { dayOfWeek: 1, label: 'Thứ 2' },
-  { dayOfWeek: 2, label: 'Thứ 3' },
-  { dayOfWeek: 3, label: 'Thứ 4' },
-  { dayOfWeek: 4, label: 'Thứ 5' },
-  { dayOfWeek: 5, label: 'Thứ 6' },
-  { dayOfWeek: 6, label: 'Thứ 7' },
-  { dayOfWeek: 0, label: 'Chủ nhật' }
+const DAYS_OF_WEEK: Array<{ dayOfWeek: number; key: string }> = [
+  { dayOfWeek: 1, key: 'mon' },
+  { dayOfWeek: 2, key: 'tue' },
+  { dayOfWeek: 3, key: 'wed' },
+  { dayOfWeek: 4, key: 'thu' },
+  { dayOfWeek: 5, key: 'fri' },
+  { dayOfWeek: 6, key: 'sat' },
+  { dayOfWeek: 0, key: 'sun' }
 ];
 
-const SHIFT_PERIODS: Array<{ period: ShiftPeriod; label: string; timeRange: string }> = [
-  { period: 'MORNING', label: 'Ca Sáng', timeRange: '08:00 - 12:00' },
-  { period: 'AFTERNOON', label: 'Ca Chiều', timeRange: '13:00 - 17:00' },
-  { period: 'EVENING', label: 'Ca Tối', timeRange: '18:00 - 22:00' }
+const SHIFT_PERIODS: Array<{ period: ShiftPeriod; timeRange: string }> = [
+  { period: 'MORNING', timeRange: '08:00 - 12:00' },
+  { period: 'AFTERNOON', timeRange: '13:00 - 17:00' },
+  { period: 'EVENING', timeRange: '18:00 - 22:00' }
 ];
 
 function slotKey(dayOfWeek: number, period: ShiftPeriod) {
@@ -41,6 +42,7 @@ function slotKey(dayOfWeek: number, period: ShiftPeriod) {
 
 /** Weekly matrix of required staff per shift for a store (falls back to `store.staffPerShift`). */
 export function StoreShiftRequirementsTab({ store }: { store: Store }) {
+  const { t } = useTranslation();
   const { data, isPending, isError, error, refetch } = useQuery(
     storeShiftRequirementsQueryOptions(store.id)
   );
@@ -51,11 +53,11 @@ export function StoreShiftRequirementsTab({ store }: { store: Store }) {
     ...syncStoreShiftRequirementsMutation,
     onSuccess: (...args) => {
       syncStoreShiftRequirementsMutation.onSuccess?.(...args);
-      toast.success('Đã cập nhật định mức ca làm việc');
+      toast.success(t('stores.shiftReq.saveSuccess'));
       setIsEditing(false);
     },
     onError: (err) => {
-      toast.error(err.message || 'Không thể lưu định mức ca làm việc.');
+      toast.error(err.message || t('stores.shiftReq.saveError'));
     }
   });
 
@@ -73,10 +75,10 @@ export function StoreShiftRequirementsTab({ store }: { store: Store }) {
     return (
       <div className='flex flex-col items-start gap-3'>
         <p className='text-sm text-destructive'>
-          {error.message || 'Không thể tải định mức ca làm việc.'}
+          {error.message || t('stores.shiftReq.loadError')}
         </p>
         <Button size='sm' variant='outline' onClick={() => refetch()}>
-          Thử lại
+          {t('actions.retry')}
         </Button>
       </div>
     );
@@ -120,7 +122,7 @@ export function StoreShiftRequirementsTab({ store }: { store: Store }) {
 
         const num = Number(raw);
         if (!Number.isInteger(num) || num < 1 || num > 20) {
-          toast.error(`${shift.label} (${day.label}): số nhân sự phải từ 1 đến 20.`);
+          toast.error(`${t(`periods.${shift.period}`)} (${t(`days.${day.key}`)}): 1–20`);
           return;
         }
         items.push({ dayOfWeek: day.dayOfWeek, period: shift.period, requiredStaff: num });
@@ -170,7 +172,7 @@ export function StoreShiftRequirementsTab({ store }: { store: Store }) {
                 onClick={resetAllToDefault}
                 disabled={syncMutation.isPending}
               >
-                Về mặc định
+                {t('stores.shiftReq.resetDefault')}
               </Button>
               <Button
                 type='button'
@@ -179,7 +181,7 @@ export function StoreShiftRequirementsTab({ store }: { store: Store }) {
                 onClick={() => setIsEditing(false)}
                 disabled={syncMutation.isPending}
               >
-                Hủy
+                {t('actions.cancel')}
               </Button>
               <Button
                 type='button'
@@ -188,13 +190,13 @@ export function StoreShiftRequirementsTab({ store }: { store: Store }) {
                 disabled={syncMutation.isPending}
               >
                 {syncMutation.isPending ? <Spinner className='mr-1.5 h-3.5 w-3.5' /> : null}
-                Lưu thay đổi
+                {t('actions.save')}
               </Button>
             </>
           ) : (
             <Button type='button' size='sm' variant='outline' onClick={startEditing}>
               <Icons.edit className='mr-1.5 h-3.5 w-3.5' />
-              Chỉnh sửa
+              {t('stores.shiftReq.edit')}
             </Button>
           )}
         </div>
@@ -204,10 +206,10 @@ export function StoreShiftRequirementsTab({ store }: { store: Store }) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className='min-w-[150px]'>Ca làm việc</TableHead>
+              <TableHead className='min-w-[150px]'>{t('schedules.matrix.shiftHeader')}</TableHead>
               {DAYS_OF_WEEK.map((day) => (
                 <TableHead key={day.dayOfWeek} className='min-w-[96px] text-center'>
-                  {day.label}
+                  {t(`days.${day.key}`)}
                 </TableHead>
               ))}
             </TableRow>
@@ -217,7 +219,7 @@ export function StoreShiftRequirementsTab({ store }: { store: Store }) {
               <TableRow key={shift.period}>
                 <TableCell>
                   <div className='flex flex-col'>
-                    <span className='font-medium'>{shift.label}</span>
+                    <span className='font-medium'>{t(`periods.${shift.period}`)}</span>
                     <span className='text-xs text-muted-foreground'>{shift.timeRange}</span>
                   </div>
                 </TableCell>

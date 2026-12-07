@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -30,14 +31,15 @@ export function AutoGenerateStoresDialog({
   isPending,
   onConfirm
 }: AutoGenerateStoresDialogProps) {
+  const { t } = useTranslation();
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='sm:max-w-md'>
         <DialogHeader>
-          <DialogTitle>Tự động xếp lịch nhiều cửa hàng</DialogTitle>
+          <DialogTitle>{t('schedules.autoMultiDialog.title')}</DialogTitle>
           <DialogDescription>
-            Chọn các cửa hàng cần gợi ý xếp lịch cho tuần {weekLabel}. Kết quả chỉ hiển thị bản nháp
-            để bạn kiểm tra trước khi lưu.
+            {t('schedules.autoMultiDialog.description', { weekLabel })}
           </DialogDescription>
         </DialogHeader>
         {open ? (
@@ -64,6 +66,7 @@ function StoreSelectorBody({
   onClose: () => void;
   onConfirm: (storeIds: string[]) => void;
 }) {
+  const { t } = useTranslation();
   const [selectedIds, setSelectedIds] = useState<string[]>(() => stores.map((s) => s.id));
 
   const allSelected = stores.length > 0 && selectedIds.length === stores.length;
@@ -82,11 +85,14 @@ function StoreSelectorBody({
     <div className='flex flex-col gap-3'>
       <div className='flex items-center justify-between text-xs'>
         <span className='text-muted-foreground'>
-          Đã chọn <strong className='text-foreground'>{selectedIds.length}</strong>/{stores.length}{' '}
-          cửa hàng
+          {t('schedules.autoMultiDialog.selectedStores')}{' '}
+          <strong className='text-foreground'>{selectedIds.length}</strong>
+          {t('schedules.autoMultiDialog.storesSuffix', { total: stores.length })}
         </span>
         <Button type='button' variant='ghost' size='sm' className='h-7 px-2' onClick={toggleAll}>
-          {allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
+          {allSelected
+            ? t('schedules.autoMultiDialog.deselectAll')
+            : t('schedules.autoMultiDialog.selectAll')}
         </Button>
       </div>
 
@@ -110,7 +116,7 @@ function StoreSelectorBody({
                 <span className='text-sm font-medium'>{store.name}</span>
               </div>
               <span className='text-xs text-muted-foreground'>
-                Mặc định {store.staffPerShift} người/ca
+                {t('schedules.autoMultiDialog.defaultPerShift', { count: store.staffPerShift })}
               </span>
             </label>
           );
@@ -119,7 +125,7 @@ function StoreSelectorBody({
 
       <DialogFooter className='pt-2'>
         <Button type='button' variant='outline' onClick={onClose} disabled={isPending}>
-          Hủy
+          {t('actions.cancel')}
         </Button>
         <Button
           type='button'
@@ -127,7 +133,9 @@ function StoreSelectorBody({
           onClick={() => onConfirm(selectedIds)}
         >
           {isPending ? <Spinner className='mr-1.5 h-4 w-4' /> : null}
-          Xếp tự động ({selectedIds.length} cửa hàng)
+          {isPending
+            ? t('schedules.autoMultiDialog.running')
+            : t('schedules.autoMultiDialog.submit')}
         </Button>
       </DialogFooter>
     </div>

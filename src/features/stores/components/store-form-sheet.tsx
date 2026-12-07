@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useRouteContext } from '@tanstack/react-router';
 import { useMutation } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,7 @@ interface StoreFormSheetProps {
 }
 
 export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProps) {
+  const { t } = useTranslation();
   const isEdit = !!store;
   const createMutation = useMutation(createStoreMutation);
   const updateMutation = useMutation(updateStoreMutation);
@@ -48,20 +50,20 @@ export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProp
           { id: store.id, values: value },
           {
             onSuccess: () => {
-              toast.success('Đã cập nhật cửa hàng');
+              toast.success(t('stores.toasts.updated'));
               onOpenChange(false);
             },
-            onError: (error) => toast.error(error.message || 'Cập nhật cửa hàng thất bại')
+            onError: (error) => toast.error(error.message || t('stores.toasts.updateError'))
           }
         );
       } else {
         await createMutation.mutateAsync(value, {
           onSuccess: () => {
-            toast.success('Đã tạo cửa hàng');
+            toast.success(t('stores.toasts.created'));
             form.reset();
             onOpenChange(false);
           },
-          onError: (error) => toast.error(error.message || 'Tạo cửa hàng thất bại')
+          onError: (error) => toast.error(error.message || t('stores.toasts.createError'))
         });
       }
     }
@@ -76,9 +78,9 @@ export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProp
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetContent className='flex flex-col'>
         <SheetHeader>
-          <SheetTitle>{isEdit ? 'Sửa cửa hàng' : 'Thêm cửa hàng'}</SheetTitle>
+          <SheetTitle>{isEdit ? t('stores.editStore') : t('stores.addStore')}</SheetTitle>
           <SheetDescription>
-            {isEdit ? 'Cập nhật thông tin cửa hàng.' : 'Nhập thông tin để tạo cửa hàng mới.'}
+            {isEdit ? t('stores.editDescription') : t('stores.addDescription')}
           </SheetDescription>
         </SheetHeader>
 
@@ -96,9 +98,9 @@ export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProp
                 name='name'
                 children={(field) => (
                   <field.TextField
-                    label='Tên cửa hàng'
+                    label={t('stores.fields.name')}
                     required
-                    placeholder='Mixue Cơ sở 1 - Lê Duẩn'
+                    placeholder={t('stores.fields.namePlaceholder')}
                   />
                 )}
               />
@@ -106,9 +108,9 @@ export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProp
                 name='address'
                 children={(field) => (
                   <field.TextField
-                    label='Địa chỉ'
+                    label={t('stores.fields.address')}
                     required
-                    placeholder='123 Lê Duẩn, Hoàn Kiếm, Hà Nội'
+                    placeholder={t('stores.fields.addressPlaceholder')}
                   />
                 )}
               />
@@ -116,7 +118,7 @@ export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProp
                 name='staffPerShift'
                 children={(field) => (
                   <field.TextField
-                    label='Nhân sự / ca'
+                    label={t('stores.fields.staffPerShift')}
                     required
                     type='number'
                     min={1}
@@ -131,7 +133,7 @@ export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProp
 
         <SheetFooter>
           <Button type='button' variant='outline' onClick={() => handleOpenChange(false)}>
-            Hủy
+            {t('actions.cancel')}
           </Button>
           <Button type='submit' form='store-form-sheet' disabled={isPending}>
             {isPending ? (
@@ -139,7 +141,7 @@ export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProp
             ) : (
               <Icons.check data-icon='inline-start' />
             )}
-            {isEdit ? 'Cập nhật' : 'Tạo mới'}
+            {isEdit ? t('actions.edit') : t('actions.save')}
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -148,6 +150,7 @@ export function StoreFormSheet({ store, open, onOpenChange }: StoreFormSheetProp
 }
 
 export function StoreFormSheetTrigger() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const { user } = useRouteContext({ from: '/_dashboard' });
 
@@ -157,7 +160,7 @@ export function StoreFormSheetTrigger() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>
-        <Icons.add className='mr-2 h-4 w-4' /> Thêm cửa hàng
+        <Icons.add className='mr-2 h-4 w-4' /> {t('stores.addStore')}
       </Button>
       <StoreFormSheet open={open} onOpenChange={setOpen} />
     </>

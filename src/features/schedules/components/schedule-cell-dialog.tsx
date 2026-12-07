@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -45,6 +46,7 @@ export function ScheduleCellDialog({
   conflictStoreByUser,
   onToggleUser
 }: ScheduleCellDialogProps) {
+  const { t } = useTranslation();
   const totalSelected = selectedDraftIds.length + publishedUserIds.size;
 
   return (
@@ -56,11 +58,15 @@ export function ScheduleCellDialog({
               {storeLabel} · {periodLabel}
             </DialogTitle>
             <DialogDescription>
-              {dayLabel} {dateLabel} · {totalSelected}/{requiredStaff} người
+              {dayLabel} {dateLabel} ·{' '}
+              {t('schedules.cellDialog.peopleCount', {
+                selected: totalSelected,
+                required: requiredStaff
+              })}
             </DialogDescription>
           </div>
           <Button type='button' variant='outline' size='sm' onClick={() => onOpenChange(false)}>
-            Xong
+            {t('actions.done')}
           </Button>
         </DialogHeader>
 
@@ -69,7 +75,7 @@ export function ScheduleCellDialog({
             Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className='h-12 w-full' />)
           ) : staffList.length === 0 ? (
             <p className='py-6 text-center text-sm text-muted-foreground'>
-              Cửa hàng này chưa có nhân viên nào được phân công.
+              {t('schedules.cellDialog.emptyStaff')}
             </p>
           ) : (
             staffList.map((staff) => {
@@ -102,41 +108,42 @@ export function ScheduleCellDialog({
                     <div className='flex flex-col'>
                       <span className='text-sm font-medium'>{staff.fullName}</span>
                       <span className='text-xs text-muted-foreground'>
-                        {staff.role === 'SHIFT_LEADER' ? 'Trưởng ca' : 'Part-time'}
-                        {staff.isPrimary ? ' · CS chính' : ' · Hỗ trợ'}
+                        {t(`roles.${staff.role}`)}
+                        {staff.isPrimary
+                          ? t('schedules.cellDialog.primaryBadge')
+                          : t('schedules.cellDialog.supportBadge')}
                       </span>
                     </div>
                   </div>
 
                   {isPublished ? (
-                    <Badge variant='default'>Đã công bố</Badge>
+                    <Badge variant='default'>{t('schedules.cellDialog.published')}</Badge>
                   ) : conflictStore ? (
                     <Badge
                       variant='outline'
-                      className='border-red-500/40 bg-red-500/15 text-red-400'
+                      className='border-danger/40 bg-danger-soft text-danger'
                     >
-                      Trùng ca · {conflictStore}
+                      {t('schedules.cellDialog.conflict', { store: conflictStore })}
                     </Badge>
                   ) : staff.role === 'SHIFT_LEADER' ? (
-                    <Badge
-                      variant='outline'
-                      className='border-blue-500/40 bg-blue-500/15 text-blue-400'
-                    >
-                      Trưởng ca
+                    <Badge variant='outline' className='border-info/40 bg-info-soft text-info'>
+                      {t('roles.SHIFT_LEADER')}
                     </Badge>
                   ) : isAvailable ? (
                     <Badge
                       variant='outline'
-                      className='border-emerald-500/40 bg-emerald-500/15 text-emerald-500'
+                      className='border-success/40 bg-success-soft text-success'
                     >
-                      {staff.isPrimary ? 'Rảnh · CS chính' : 'Rảnh'}
+                      {staff.isPrimary
+                        ? t('schedules.cellDialog.availablePrimary')
+                        : t('schedules.cellDialog.available')}
                     </Badge>
                   ) : (
                     <Badge
                       variant='outline'
-                      className='border-amber-500/40 bg-amber-500/15 text-amber-500'
+                      className='border-warning/40 bg-warning-soft text-warning'
                     >
-                      Không đăng ký rảnh
+                      {t('schedules.cellDialog.notAvailable')}
                     </Badge>
                   )}
                 </label>

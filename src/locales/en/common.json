@@ -1,0 +1,368 @@
+{
+  "brand": {
+    "name": "Mixue Scheduler",
+    "subtitle": "Work schedule management",
+    "tagline": "Mixue Shift Coordination System",
+    "quote": "Manage staff availability, auto-generate shifts, and coordinate employees across Mixue stores on a single screen."
+  },
+  "language": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh": "中文"
+  },
+  "nav": {
+    "groups": {
+      "management": "Management"
+    },
+    "items": {
+      "stores": "Stores",
+      "availabilities": "Availabilities",
+      "schedules": "Schedules",
+      "users": "Staff"
+    }
+  },
+  "actions": {
+    "retry": "Try again",
+    "retrying": "Retrying...",
+    "goBack": "Go back",
+    "home": "Home",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "close": "Close",
+    "done": "Done",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "clearFilters": "Clear filters",
+    "openMenu": "Open menu",
+    "menuTitle": "Actions",
+    "discardChanges": "Discard changes"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "description": "Unable to load data. Please try again or return to the home page."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "Sorry, the page you are looking for does not exist or has been moved."
+  },
+  "roles": {
+    "ADMIN": "Admin",
+    "SHIFT_LEADER": "Shift Leader",
+    "PART_TIME": "Part-time"
+  },
+  "days": {
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat"
+  },
+  "periods": {
+    "MORNING": "Morning",
+    "AFTERNOON": "Afternoon",
+    "EVENING": "Evening",
+    "short": {
+      "MORNING": "M",
+      "AFTERNOON": "A",
+      "EVENING": "E"
+    },
+    "title": {
+      "MORNING": "Morning",
+      "AFTERNOON": "Afternoon",
+      "EVENING": "Evening"
+    }
+  },
+  "routes": {
+    "availabilities": {
+      "title": "Staff Availability",
+      "description": "Weekly availability for part-time staff"
+    },
+    "schedules": {
+      "title": "Multi-Store Scheduling",
+      "description": "Arrange, check staffing requirements, and publish weekly schedules"
+    },
+    "stores": {
+      "title": "Stores",
+      "description": "Store directory"
+    },
+    "users": {
+      "title": "Staff",
+      "description": "Staff management"
+    }
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Enter your phone number and password to sign in",
+    "phone": "Phone number",
+    "password": "Password",
+    "submit": "Sign in",
+    "networkError": "Unable to connect to the server. Please try again."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "View and manage all your notifications.",
+    "newCount": "{{count}} new",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications yet",
+    "tabs": {
+      "all": "All ({{count}})",
+      "unread": "Unread ({{count}})",
+      "read": "Read ({{count}})"
+    }
+  },
+  "availabilities": {
+    "allStores": "Store: All",
+    "selectStoreAria": "Select store",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "searchPlaceholder": "Search name/phone...",
+    "searchAria": "Search staff",
+    "bulkImport": "Bulk import",
+    "submitted": "Submitted:",
+    "pending": "Pending:",
+    "staffCount": "{{submitted}}/{{total}} staff",
+    "pendingCount": "{{count}} staff",
+    "staffHeader": "STAFF (Part-time)",
+    "saveAll": "SAVE ALL",
+    "primarySuffix": "(Primary)",
+    "registeredShifts": "Selected: {{count}} shifts",
+    "notSubmitted": "Not submitted",
+    "loadError": "Unable to load staff availabilities.",
+    "emptyFiltered": "No staff match your filters.",
+    "empty": "No part-time staff yet.",
+    "saveSuccess": "Availabilities saved.",
+    "saveError": "Unable to save availabilities.",
+    "pagination": {
+      "total": "Total {{total}} staff",
+      "rowsPerPage": "Rows",
+      "rowsPerPageAria": "Rows per page",
+      "pageOf": "Page {{page}} / {{totalPages}}",
+      "firstPage": "First page",
+      "prevPage": "Previous page",
+      "nextPage": "Next page",
+      "lastPage": "Last page"
+    },
+    "import": {
+      "title": "Bulk import availabilities",
+      "week": "Week {{weekLabel}}",
+      "step1": "Step 1: Download Excel template",
+      "exportTemplate": "Export Excel template",
+      "exportError": "Unable to export template.",
+      "step2": "Step 2: Upload filled file to validate",
+      "pickHint": "Click to choose a .xlsx file (max 2MB)",
+      "onlyXlsx": "Only .xlsx files are supported.",
+      "tooLarge": "File exceeds 2MB.",
+      "resultTitle": "Validation result",
+      "checking": "Validating file...",
+      "checkError": "Unable to validate file.",
+      "emptyHint": "Select a file to view validation results.",
+      "confirm": "Confirm import",
+      "appliedToast": "Imported schedules for {{count}} staff. Click SAVE ALL to save.",
+      "validCount": "Valid:",
+      "errorCount": "Errors:",
+      "rowError": "Row {{row}}",
+      "columnError": " · column {{column}}",
+      "shiftsCount": "{{count}} shifts"
+    }
+  },
+  "schedules": {
+    "status": {
+      "DRAFT": "Draft (DRAFT)",
+      "PUBLISHED": "Published (PUBLISHED)"
+    },
+    "toolbar": {
+      "autoFillStore": "Auto-schedule this store",
+      "autoFillMulti": "Auto-schedule multiple stores",
+      "clearStore": "Clear this store's draft",
+      "exportStore": "Export this store",
+      "exportAll": "Export all"
+    },
+    "shortagesWarning": "Warning: {{count}} shifts still short on staff after auto-scheduling",
+    "shortageMissing": "(missing {{count}})",
+    "filledPositions": "Filled {{filled}}/{{total}} positions",
+    "saveDraft": "Save draft",
+    "publish": "PUBLISH SCHEDULE",
+    "matrix": {
+      "shiftHeader": "Shift",
+      "missing": "missing {{count}}",
+      "removeStaffAria": "Remove {{name}}",
+      "legendFull": "Full",
+      "legendPartial": "Understaffed",
+      "legendEmpty": "Unassigned",
+      "legendHint": "Click a cell to add or remove staff"
+    },
+    "staffHours": {
+      "title": "Weekly shifts (all stores)",
+      "empty": "No staff yet.",
+      "shiftsCount": "{{count}} shifts"
+    },
+    "cellDialog": {
+      "peopleCount": "{{selected}}/{{required}} staff",
+      "emptyStaff": "No staff assigned to this store yet.",
+      "primaryBadge": " · Primary",
+      "supportBadge": " · Support",
+      "published": "Published",
+      "conflict": "Conflict · {{store}}",
+      "availablePrimary": "Available · Primary",
+      "available": "Available",
+      "notAvailable": "Not available"
+    },
+    "autoMultiDialog": {
+      "title": "Auto-schedule multiple stores",
+      "description": "Select stores to auto-generate draft schedules for week {{weekLabel}}. Results are shown as drafts for review before saving.",
+      "selectedStores": "Selected",
+      "storesSuffix": "/{{total}} stores",
+      "selectAll": "Select all",
+      "deselectAll": "Deselect all",
+      "defaultPerShift": "Default {{count}} staff/shift",
+      "running": "Generating...",
+      "submit": "Auto-schedule"
+    },
+    "toasts": {
+      "syncError": "Unable to save draft schedule.",
+      "syncSuccess": "Draft schedule saved.",
+      "publishError": "Unable to publish schedule.",
+      "publishSuccess": "Schedule published.",
+      "autoGenError": "Unable to auto-schedule.",
+      "autoGenSuccess": "Draft schedule generated. Click Save draft or Publish to confirm.",
+      "autoGenMultiError": "Unable to auto-schedule multiple stores.",
+      "autoGenMultiSuccess": "Generated draft schedules for {{count}} stores.",
+      "exportAllError": "Unable to export schedules.",
+      "exportStoreError": "Unable to export store schedule."
+    }
+  },
+  "stores": {
+    "addStore": "Add store",
+    "editStore": "Edit store",
+    "addDescription": "Enter details to create a new store.",
+    "editDescription": "Update store information.",
+    "fields": {
+      "name": "Store name",
+      "namePlaceholder": "Mixue Store 1 - Le Duan",
+      "address": "Address",
+      "addressPlaceholder": "123 Le Duan, Hoan Kiem, Hanoi",
+      "staffPerShift": "Staff / shift",
+      "staffCount": "Total staff",
+      "createdAt": "Created at",
+      "updatedAt": "Last updated"
+    },
+    "searchPlaceholder": "Search by name or address...",
+    "tabs": {
+      "info": "Info",
+      "staff": "Staff ({{count}})",
+      "shiftRequirements": "Shift requirements"
+    },
+    "actions": {
+      "manageStaff": "Manage staff",
+      "deleteTitle": "Delete store?",
+      "deleteDesc": "Store \"{{name}}\" will be deleted. This action cannot be undone."
+    },
+    "staffTab": {
+      "loadError": "Unable to load staff list.",
+      "emptyFiltered": "No staff match your filters.",
+      "empty": "This store has no staff yet.",
+      "searchPlaceholder": "Search by name or phone...",
+      "searchAria": "Search staff",
+      "allRoles": "All roles",
+      "allStatuses": "All statuses",
+      "active": "Active",
+      "inactive": "Locked",
+      "allStores": "All stores",
+      "primaryStore": "Primary store",
+      "otherStore": "Non-primary store",
+      "columns": {
+        "fullName": "Full name",
+        "phone": "Phone",
+        "role": "Role",
+        "maxHours": "Max hours / week",
+        "primary": "Primary",
+        "status": "Status"
+      }
+    },
+    "staffDialog": {
+      "title": "Staff at {{name}}",
+      "description": "Select staff working at this store and mark their primary store.",
+      "currentPrimary": "Current primary store: {{name}}",
+      "primaryLabel": "Primary",
+      "selectAria": "Select {{name}}",
+      "saveSuccess": "Store staff updated",
+      "saveError": "Unable to update store staff.",
+      "loadError": "Unable to load staff list."
+    },
+    "shiftReq": {
+      "edit": "Edit",
+      "resetDefault": "Reset to default",
+      "defaultNote": "Default {{count}} staff/shift",
+      "saveSuccess": "Shift requirements updated",
+      "saveError": "Unable to save shift requirements.",
+      "loadError": "Unable to load shift requirements."
+    },
+    "toasts": {
+      "created": "Store created",
+      "createError": "Failed to create store",
+      "updated": "Store updated",
+      "updateError": "Failed to update store",
+      "deleted": "Store deleted",
+      "deleteError": "Failed to delete store"
+    }
+  },
+  "users": {
+    "addUser": "Add staff",
+    "editUser": "Edit staff",
+    "addDescription": "Enter details to create a new staff member.",
+    "editDescription": "Update staff information.",
+    "fields": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Nguyen Van A",
+      "phone": "Phone number",
+      "phoneShort": "Phone",
+      "password": "Password",
+      "passwordDesc": "Minimum 8 characters.",
+      "role": "Role",
+      "rolePlaceholder": "Select role",
+      "maxHoursPerWeek": "Max hours / week",
+      "status": "Status",
+      "stores": "Stores",
+      "primaryTag": " (primary)"
+    },
+    "searchPlaceholder": "Search by name or phone...",
+    "status": {
+      "active": "Active",
+      "inactive": "Locked"
+    },
+    "actions": {
+      "resetPassword": "Reset password",
+      "lockAccount": "Lock account",
+      "unlockAccount": "Activate",
+      "lockTitle": "Lock account?",
+      "unlockTitle": "Activate account?",
+      "lockDesc": "{{name}} will not be able to sign in until reactivated.",
+      "unlockDesc": "{{name}} will be able to sign in again.",
+      "lockConfirm": "Lock",
+      "unlockConfirm": "Activate"
+    },
+    "resetPassword": {
+      "title": "Reset password",
+      "description": "Enter a new password for {{name}}. Share it with the staff member securely.",
+      "newPassword": "New password",
+      "success": "Password reset for {{name}}",
+      "error": "Failed to reset password"
+    },
+    "toasts": {
+      "created": "Staff created",
+      "createError": "Failed to create staff",
+      "updated": "Staff updated",
+      "updateError": "Failed to update staff",
+      "deleted": "Staff deleted",
+      "deleteError": "Failed to delete staff",
+      "locked": "Account locked",
+      "unlocked": "Account activated",
+      "actionError": "Action failed"
+    }
+  }
+}

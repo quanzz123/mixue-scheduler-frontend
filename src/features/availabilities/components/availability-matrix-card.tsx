@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Spinner } from '@/components/ui/spinner';
-import { WEEKDAY_LABELS } from '../constants';
+
+const WEEKDAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 
 interface AvailabilityMatrixCardProps {
   /** Toolbar rendered in the card header. */
@@ -29,6 +31,8 @@ export function AvailabilityMatrixCard({
   onDiscard,
   onSave
 }: AvailabilityMatrixCardProps) {
+  const { t } = useTranslation();
+
   return (
     <Card>
       <CardHeader>{toolbar}</CardHeader>
@@ -37,13 +41,12 @@ export function AvailabilityMatrixCard({
           <table className='w-full min-w-3xl border-collapse text-sm'>
             <thead>
               <tr className='bg-muted/50'>
-                <th className='px-3 py-2 text-left text-xs font-semibold'>NHÂN VIÊN (Part-time)</th>
+                <th className='px-3 py-2 text-left text-xs font-semibold'>
+                  {t('availabilities.staffHeader')}
+                </th>
                 {dayDates.map((date, i) => (
-                  <th
-                    key={WEEKDAY_LABELS[i]}
-                    className='px-1 py-2 text-center text-xs font-semibold'
-                  >
-                    <div>{WEEKDAY_LABELS[i]}</div>
+                  <th key={WEEKDAY_KEYS[i]} className='px-1 py-2 text-center text-xs font-semibold'>
+                    <div>{t(`days.${WEEKDAY_KEYS[i]}`)}</div>
                     <div className='font-normal text-muted-foreground'>{date}</div>
                   </th>
                 ))}
@@ -57,11 +60,11 @@ export function AvailabilityMatrixCard({
         <div>{pagination}</div>
         <div className='ml-auto flex items-center gap-2'>
           <Button variant='outline' disabled={!isDirty || isSaving} onClick={onDiscard}>
-            Hủy thay đổi
+            {t('actions.discardChanges')}
           </Button>
           <Button disabled={!isDirty || isSaving} onClick={onSave}>
             {isSaving ? <Spinner className='mr-1 h-4 w-4' /> : null}
-            LƯU TẤT CẢ
+            {t('availabilities.saveAll')}
           </Button>
         </div>
       </CardFooter>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
@@ -43,7 +44,7 @@ import {
 import { SchedulesStaffHours } from './schedules-staff-hours';
 import { SchedulesToolbar, type ScheduleStatusFilter } from './schedules-toolbar';
 
-const DAY_NAMES = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 
 function downloadXlsxBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -58,6 +59,7 @@ function downloadXlsxBlob(blob: Blob, filename: string) {
 type EditsByStore = Record<string, Record<string, string[]>>;
 
 export default function ScheduleListing() {
+  const { t } = useTranslation();
   const [weekStart, setWeekStart] = useState(() => getWeekStart(new Date()));
   const [selectedStoreId, setSelectedStoreId] = useState('');
   const [statusFilter, setStatusFilter] = useState<ScheduleStatusFilter>('DRAFT');
@@ -74,10 +76,10 @@ export default function ScheduleListing() {
       getWeekDays(weekStart).map((d) => ({
         key: toIsoDate(d),
         dayOfWeek: d.getDay(),
-        label: DAY_NAMES[d.getDay()],
+        label: t(`days.${DAY_KEYS[d.getDay()]}`),
         date: formatDayMonth(d)
       })),
-    [weekStart]
+    [weekStart, t]
   );
 
   const startDate = days[0].key;
@@ -96,22 +98,22 @@ export default function ScheduleListing() {
 
   const syncMutation = useMutation({
     ...bulkSyncSchedulesMutation,
-    onError: (err) => toast.error(err.message || 'Không thể lưu lịch nháp.')
+    onError: (err) => toast.error(err.message || t('schedules.toasts.syncError'))
   });
 
   const publishMutation = useMutation({
     ...publishSchedulesMutation,
-    onError: (err) => toast.error(err.message || 'Không thể công bố lịch.')
+    onError: (err) => toast.error(err.message || t('schedules.toasts.publishError'))
   });
 
   const autoGenerateMutation = useMutation({
     ...autoGenerateSchedulesMutation,
-    onError: (err) => toast.error(err.message || 'Không thể tự động xếp lịch.')
+    onError: (err) => toast.error(err.message || t('schedules.toasts.autoGenError'))
   });
 
   const autoGenerateBulkMutation = useMutation({
     ...autoGenerateBulkSchedulesMutation,
-    onError: (err) => toast.error(err.message || 'Không thể tự động xếp lịch nhiều cửa hàng.')
+    onError: (err) => toast.error(err.message || t('schedules.toasts.autoGenMultiError'))
   });
 
   const exportAllMutation = useMutation(exportAllSchedulesMutation);
@@ -122,7 +124,7 @@ export default function ScheduleListing() {
       { startDate, endDate, status: statusFilter },
       {
         onSuccess: (blob) => downloadXlsxBlob(blob, `lich-lam-viec-${startDate}_${endDate}.xlsx`),
-        onError: (err) => toast.error(err.message || 'Không thể xuất file lịch làm việc.')
+        onError: (err) => toast.error(err.message || t('schedules.toasts.exportAllError'))
       }
     );
   };
@@ -134,7 +136,7 @@ export default function ScheduleListing() {
       {
         onSuccess: (blob) =>
           downloadXlsxBlob(blob, `lich-lam-viec-${activeStore.name}-${startDate}_${endDate}.xlsx`),
-        onError: (err) => toast.error(err.message || 'Không thể xuất file lịch cửa hàng.')
+        onError: (err) => toast.error(err.message || t('schedules.toasts.exportStoreError'))
       }
     );
   };
@@ -354,15 +356,15 @@ export default function ScheduleListing() {
 
   const handleSaveDraft = async () => {
     await saveDraftEdits();
-    toast.success('Đã lưu lịch nháp thành công');
+    toast.success(t('schedules.toasts.syncSuccess'));
   };
 
   const handlePublish = async () => {
     if (hasUnsavedChanges) {
       await saveDraftEdits();
     }
-    const res = await publishMutation.mutateAsync({ startDate, endDate });
-    toast.success(`Đã công bố ${res.publishedCount} ca làm việc`);
+    await publishMutation.mutateAsync({ startDate, endDate });
+    toast.success(t('schedules.toasts.publishSuccess'));
   };
 
   const handleAutoGenerate = async () => {
@@ -390,13 +392,9 @@ export default function ScheduleListing() {
     setShortages(res.shortages);
 
     if (res.shortages.length === 0) {
-      toast.success(
-        `Đã tạo gợi ý đủ nhân sự cho ${activeStore?.name ?? 'cửa hàng'}. Bấm Lưu nháp hoặc Công bố để lưu.`
-      );
+      toast.success(t('schedules.toasts.autoGenSuccess'));
     } else {
-      toast.warning(
-        `Đã tạo gợi ý, còn ${res.shortages.length} ca chưa đủ người. Bấm Lưu nháp hoặc Công bố để lưu.`
-      );
+      toast.warning(t('schedules.shortagesWarning', { count: res.shortages.length }));
     }
   };
 
@@ -429,13 +427,9 @@ export default function ScheduleListing() {
     setAutoMultiOpen(false);
 
     if (res.shortages.length === 0) {
-      toast.success(
-        `Đã tạo gợi ý đủ nhân sự cho ${storeIds.length} cửa hàng. Bấm Lưu nháp hoặc Công bố để lưu.`
-      );
+      toast.success(t('schedules.toasts.autoGenMultiSuccess', { count: storeIds.length }));
     } else {
-      toast.warning(
-        `Đã tạo gợi ý cho ${storeIds.length} cửa hàng, còn ${res.shortages.length} ca chưa đủ người.`
-      );
+      toast.warning(t('schedules.shortagesWarning', { count: res.shortages.length }));
     }
   };
 
@@ -509,11 +503,11 @@ export default function ScheduleListing() {
       />
 
       {shortages.length > 0 ? (
-        <div className='flex flex-col gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs'>
+        <div className='flex flex-col gap-2 rounded-lg border border-warning/40 bg-warning-soft p-3 text-xs'>
           <div className='flex items-center justify-between gap-2'>
-            <div className='flex items-center gap-1.5 font-semibold text-amber-500'>
+            <div className='flex items-center gap-1.5 font-semibold text-warning'>
               <Icons.warning className='h-4 w-4' />
-              <span>Cảnh báo: còn {shortages.length} ca thiếu nhân sự sau khi xếp tự động</span>
+              <span>{t('schedules.shortagesWarning', { count: shortages.length })}</span>
             </div>
             <button
               type='button'
@@ -525,14 +519,15 @@ export default function ScheduleListing() {
           </div>
           <div className='flex flex-wrap gap-1.5'>
             {shortages.map((s) => {
-              const pLabel = SCHEDULE_PERIODS.find((p) => p.key === s.period)?.label ?? s.period;
+              const pLabel = t(`periods.${s.period}`);
               return (
                 <Badge
                   key={`${s.storeId}|${s.workDate}|${s.period}`}
                   variant='outline'
-                  className='border-amber-500/40 bg-background/80 text-amber-500'
+                  className='border-warning/40 bg-background/80 text-warning'
                 >
-                  {s.storeName} · {s.workDate} · {pLabel} (thiếu {s.missingCount})
+                  {s.storeName} · {s.workDate} · {pLabel}{' '}
+                  {t('schedules.shortageMissing', { count: s.missingCount })}
                 </Badge>
               );
             })}
@@ -572,14 +567,14 @@ export default function ScheduleListing() {
             >
               <div className='flex items-center justify-between gap-2'>
                 <span className='text-sm font-semibold text-foreground'>{store.name}</span>
-                {isDirty ? <span className='h-2 w-2 rounded-full bg-amber-500' /> : null}
+                {isDirty ? <span className='h-2 w-2 rounded-full bg-warning' /> : null}
               </div>
               <span className='text-xs text-muted-foreground'>
-                Đã phủ {filled}/{denominator} vị trí
+                {t('schedules.filledPositions', { filled, total: denominator })}
               </span>
               <div className='h-1 w-full overflow-hidden rounded-full bg-muted'>
                 <div
-                  className='h-full rounded-full bg-emerald-500 transition-all'
+                  className='h-full rounded-full bg-success transition-all'
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -616,7 +611,7 @@ export default function ScheduleListing() {
               onClick={() => setEditsByStore({})}
               disabled={!hasUnsavedChanges || isMutating}
             >
-              Hủy thay đổi
+              {t('actions.discardChanges')}
             </Button>
             <Button
               type='button'
@@ -626,11 +621,11 @@ export default function ScheduleListing() {
               disabled={!hasUnsavedChanges || isMutating}
             >
               {syncMutation.isPending ? <Spinner className='mr-1.5 h-3.5 w-3.5' /> : null}
-              Lưu nháp
+              {t('schedules.saveDraft')}
             </Button>
             <Button type='button' size='sm' onClick={handlePublish} disabled={isMutating}>
               {publishMutation.isPending ? <Spinner className='mr-1.5 h-3.5 w-3.5' /> : null}
-              CÔNG BỐ LỊCH
+              {t('schedules.publish')}
             </Button>
           </div>
         </div>
@@ -644,7 +639,7 @@ export default function ScheduleListing() {
         storeLabel={activeStore?.name ?? ''}
         dayLabel={editingDay?.label ?? ''}
         dateLabel={editingDay?.date ?? ''}
-        periodLabel={editingPeriod?.label ?? ''}
+        periodLabel={editingPeriod ? t(`periods.${editingPeriod.key}`) : ''}
         requiredStaff={
           editingDay && editingCell
             ? (requirementMap[`${editingDay.dayOfWeek}|${editingCell.period}`] ??

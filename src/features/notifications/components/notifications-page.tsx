@@ -1,9 +1,10 @@
-﻿import { Icons } from '@/components/icons';
+import { Icons } from '@/components/icons';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import { NotificationCard } from '@/components/ui/notification-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useHydrated, useRouter } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useNotificationStore } from '../utils/store';
 
 const actionRoutes: Record<string, string> = {
@@ -15,6 +16,7 @@ const actionRoutes: Record<string, string> = {
 };
 
 export default function NotificationsPage() {
+  const { t } = useTranslation();
   const { notifications, markAsRead, markAllAsRead, unreadCount } = useNotificationStore();
   const router = useRouter();
   // Relative times ("5m ago") depend on the viewer's clock, and the mock
@@ -31,7 +33,7 @@ export default function NotificationsPage() {
       return (
         <div className='flex flex-col items-center justify-center py-16'>
           <Icons.notification className='mb-3 h-10 w-10 text-muted-foreground/40' />
-          <p className='text-sm text-muted-foreground'>No notifications</p>
+          <p className='text-sm text-muted-foreground'>{t('notifications.empty')}</p>
         </div>
       );
     }
@@ -63,21 +65,27 @@ export default function NotificationsPage() {
 
   return (
     <PageContainer
-      pageTitle='Notifications'
-      pageDescription='View and manage all your notifications.'
+      pageTitle={t('notifications.title')}
+      pageDescription={t('notifications.description')}
       pageHeaderAction={
         count > 0 ? (
           <Button variant='outline' size='sm' onClick={markAllAsRead}>
-            Mark all as read
+            {t('notifications.markAllRead')}
           </Button>
         ) : undefined
       }
     >
       <Tabs defaultValue='all'>
         <TabsList>
-          <TabsTrigger value='all'>All ({notifications.length})</TabsTrigger>
-          <TabsTrigger value='unread'>Unread ({unreadNotifications.length})</TabsTrigger>
-          <TabsTrigger value='read'>Read ({readNotifications.length})</TabsTrigger>
+          <TabsTrigger value='all'>
+            {t('notifications.tabs.all', { count: notifications.length })}
+          </TabsTrigger>
+          <TabsTrigger value='unread'>
+            {t('notifications.tabs.unread', { count: unreadNotifications.length })}
+          </TabsTrigger>
+          <TabsTrigger value='read'>
+            {t('notifications.tabs.read', { count: readNotifications.length })}
+          </TabsTrigger>
         </TabsList>
         <TabsContent value='all' className='mt-4'>
           {renderList(notifications)}
